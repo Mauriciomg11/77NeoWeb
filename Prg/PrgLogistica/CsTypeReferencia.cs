@@ -145,7 +145,7 @@ namespace _77NeoWeb.Prg.PrgLogistica
                             sqlCmd.ExecuteNonQuery();
                             transaction.Commit();
                         }
-                        catch (Exception Ex)
+                        catch (Exception)
                         {
                             transaction.Rollback();
                         }

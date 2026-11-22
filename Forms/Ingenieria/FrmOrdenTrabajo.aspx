@@ -994,8 +994,7 @@
                                 <asp:Label ID="LblNexDue" runat="server" CssClass="LblEtiquet" Text="Next Due:" Visible="false" />
                                 <asp:TextBox ID="TxtNexDue" runat="server" CssClass="Form-control-sm heightCampo" Width="55%" step="0.01" onkeypress="return Decimal(event);" Enabled="false" Visible="false" />
                             </asp:TableCell>
-                            <asp:TableCell>
-                               
+                            <asp:TableCell>                               
                             </asp:TableCell>
                         </asp:TableRow>
                         <asp:TableRow>

@@ -263,7 +263,6 @@ namespace _77NeoWeb.Forms.MRO
             CsInsertElementoAlmacen ClaseIEA = new CsInsertElementoAlmacen();
             ClaseIEA.FormOrigen(ViewState["PFileName"].ToString());
             ClaseIEA.Alimentar(ObjDetalle);
-
             string Mensj = ClaseIEA.GetMensj();
             if (!Mensj.Equals(""))
             {
@@ -274,6 +273,15 @@ namespace _77NeoWeb.Forms.MRO
                 { Mensj = row["Texto"].ToString().Trim(); }
                 ScriptManager.RegisterClientScriptBlock(this.Page, this.Page.GetType(), "alert", "alert('" + Mensj + "  " + VbPptMaster + "  " + VbPNMen + "');", true);
                 return;
+            }
+            string S_Correo = "", S_Asunto = "", S_Cuerpo = "";
+            S_Correo = ClaseIEA.GetCorreo();
+            S_Asunto = ClaseIEA.GetAsunto();
+            S_Cuerpo = ClaseIEA.GetCuerpo();
+            if (Mensj.ToString().Trim().Equals(""))// Se envia correo
+            {
+                string S_From = "Notificación 77NEO <" + "soporteneosystem@gmail.com" + ">";
+                Cnx.EnviarCorreo(S_From, S_Correo, S_Asunto, S_Cuerpo);
             }
             TxtObserv.Text = "";
             LblCliente.Text = ""; TxtObserv.Text = ""; DdlPpt.Text = "0"; DdlHk.Text = "0"; BtnIngresar.Enabled = false;

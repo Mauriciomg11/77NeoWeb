@@ -245,6 +245,15 @@ namespace _77NeoWeb.Forms.MRO
                 ScriptManager.RegisterClientScriptBlock(this.Page, this.Page.GetType(), "alert", "alert('" + Mensj + VblPn + VblSn + "');", true);
                 return;
             }
+            string S_Correo = "", S_Asunto = "", S_Cuerpo = "";
+            S_Correo = ClaseIEA.GetCorreo();
+            S_Asunto = ClaseIEA.GetAsunto();
+            S_Cuerpo = ClaseIEA.GetCuerpo();
+            if (Mensj.ToString().Trim().Equals(""))// Se envia correo
+            {
+                string S_From = "Notificación 77NEO <" + "soporteneosystem@gmail.com" + ">";
+                Cnx.EnviarCorreo(S_From, S_Correo, S_Asunto, S_Cuerpo);
+            }
             TxtObserv.Text = "";
             TblDetalle.Clear();
             BindDDetTmp();

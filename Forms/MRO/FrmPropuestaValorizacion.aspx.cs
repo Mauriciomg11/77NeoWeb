@@ -360,7 +360,6 @@ namespace _77NeoWeb.Forms.MRO
                     DateTime? VbFechUltComp;
                     if ((Row.FindControl("LblFechUlmCmp") as Label).Text.Trim().Equals("")) { VbFechUltComp = null; }
                     else { VbFechUltComp = Convert.ToDateTime(GrdDetValrzc.DataKeys[Row.RowIndex].Values["FecUltCotizDMY"]); }
-                    string borr = GrdDetValrzc.DataKeys[Row.RowIndex].Values["SNElementoV"].ToString().Trim();
                     var TypPropuestaValorizada = new CsTypPropuestaValorizada()
                     {
                         IdValorizacion = Convert.ToInt32(0),
@@ -403,7 +402,7 @@ namespace _77NeoWeb.Forms.MRO
                         CantRealPV = Convert.ToDouble((Row.FindControl("LblCntReal") as Label).Text.Trim()),
                         UndCompraPV = VbUndMedCompr,
                         EquivalenciaPV = VbEquvl,
-                        OTVal = Convert.ToInt32(VbOTVal.Equals("") ? "0" : VbOTVal),
+                        OTVal = VbOTVal,//Convert.ToInt32(VbOTVal.Equals("") ? "0" : VbOTVal),
                         CodAeronaveVal = Convert.ToInt32(GrdDetValrzc.DataKeys[Row.RowIndex].Values["CodAeronaveVal"].ToString().Trim()),
                         MatriculaVal = (Row.FindControl("LblMatric") as Label).Text.Trim(),
                         SNElementoV = GrdDetValrzc.DataKeys[Row.RowIndex].Values["SNElementoV"].ToString().Trim(),

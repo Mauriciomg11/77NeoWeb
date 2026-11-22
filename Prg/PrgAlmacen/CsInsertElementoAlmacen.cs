@@ -17,6 +17,9 @@ namespace _77NeoWeb.Prg.PrgAlmacen
         static public string PReferencia;
         static public string PFormOrign;
         static public string PPNumSolPed;
+        static public string S_Correo;
+        static public string S_Asunto;
+        static public string S_Cuerpo;
 
         public int IdIE { get; set; }
         public string CodElemento { get; set; }
@@ -198,6 +201,9 @@ namespace _77NeoWeb.Prg.PrgAlmacen
                                 PSN = HttpUtility.HtmlDecode(SDR["SN"].ToString().Trim());
                                 PLote = HttpUtility.HtmlDecode(SDR["Lote"].ToString().Trim());
                                 PPNumSolPed = HttpUtility.HtmlDecode(SDR["NumSolPed"].ToString().Trim());
+                                S_Correo = HttpUtility.HtmlDecode(SDR["Correo"].ToString().Trim());
+                                S_Asunto = HttpUtility.HtmlDecode(SDR["Asunto"].ToString().Trim());
+                                S_Cuerpo = HttpUtility.HtmlDecode(SDR["Cuerpo"].ToString().Trim());
                             }
                             SDR.Close();
                             transaction.Commit();
@@ -225,5 +231,8 @@ namespace _77NeoWeb.Prg.PrgAlmacen
         public string GetSn() { return PSN; }
         public string GetLote() { return PLote; }
         public string GetNumSolPed() { return PPNumSolPed; }
+        public string GetCorreo() { return S_Correo; }
+        public string GetAsunto() { return S_Asunto; }
+        public string GetCuerpo() { return S_Cuerpo; }
     }
 }

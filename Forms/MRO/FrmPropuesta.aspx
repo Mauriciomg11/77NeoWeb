@@ -53,7 +53,7 @@
             width: 100%;
             height: 190px;
         }
-       
+
         .Font_btnAlert {
             font-size: 11px;
             font-stretch: semi-condensed;
@@ -133,11 +133,11 @@
                 document.getElementById('<%= TxtModalBusq.ClientID %>').focus();
                 document.getElementById('<%= TxtModalBusq.ClientID %>').select();
             });
-         }
+        }
     </script>
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="TituloPagina" runat="server">
-   <asp:Label ID="TitForm" runat="server" CssClass="CsTitulo" />
+    <asp:Label ID="TitForm" runat="server" CssClass="CsTitulo" />
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="CuerpoPagina" runat="server">
     <div id="myModal" class="modal fade" role="dialog">
@@ -177,7 +177,7 @@
                         <asp:Label ID="LblTitModalBusqPN" runat="server" Text="P/N" /></h4>
                 </div>
                 <div class="modal-body">
-                    <table >
+                    <table>
                         <tr>
                             <td colspan="3">
                                 <asp:RadioButton ID="RdbMOdalBusqPN" runat="server" CssClass="LblEtiquet" Text="&nbsp P/N" GroupName="BusqPn" />&nbsp&nbsp&nbsp
@@ -388,7 +388,7 @@
                                 <asp:Button ID="BtnEditCondic" runat="server" CssClass="btn btn-success Font_btnCrud" Width="100%" OnClick="BtnEditCondic_Click" Text="condiciones" />
                             </div>
                             <div class="col-sm-1">
-                                <asp:Button ID="BtnDetalle" runat="server" CssClass="btn btn-success Font_btnCrud" Width="100%" OnClick="BtnDetalle_Click" OnClientClick="target ='';" Text="Trabajos" />
+                                <asp:Button ID="BtnDetalle" runat="server" CssClass="btn btn-success Font_btnCrud" Width="100%" OnClick="BtnDetalle_Click" Text="Trabajos" /> <%--OnClientClick="target ='';" --%>
                             </div>
                             <div class="col-sm-1">
                                 <asp:Button ID="BtnImprimir" runat="server" CssClass="btn btn-primary Font_btnCrud" Width="100%" OnClick="BtnImprimir_Click" OnClientClick="target ='';" Text="imprimir" />
@@ -619,7 +619,7 @@
                                 </table>
                                 <div class="ScrollDet1">
                                     <asp:GridView ID="GrdDet1" runat="server" AutoGenerateColumns="False" AutoGenerateSelectButton="False" ShowFooter="true"
-                                        DataKeyNames="IdDetPropuesta,IdDetPropSrv,IdServicio,Reporte,Posicion,OT"
+                                        DataKeyNames="IdDetPropuesta,IdDetPropSrv,IdServicio,Reporte,Posicion,OT,IdReporte"
                                         CssClass="DiseñoGrid table table-sm" GridLines="Both" Width="200%" EmptyDataText="No existen registros ..!"
                                         OnRowCommand="GrdDet1_RowCommand" OnRowEditing="GrdDet1_RowEditing" OnRowUpdating="GrdDet1_RowUpdating"
                                         OnRowCancelingEdit="GrdDet1_RowCancelingEdit" OnRowDeleting="GrdDet1_RowDeleting" OnRowDataBound="GrdDet1_RowDataBound">
@@ -655,7 +655,7 @@
                                                     <asp:Label ID="LblPos" Text='<%# Eval("Posicion") %>' runat="server" Width="100%" />
                                                 </EditItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="Aprob">
+                                            <asp:TemplateField AccessibleHeaderText="GrdAprob" HeaderText="Aprob">
                                                 <ItemTemplate>
                                                     <asp:CheckBox ID="CkbAprobP" Checked='<%# Eval("Aprobado").ToString()=="1" ? true : false %>' runat="server" Enabled="false" />
                                                 </ItemTemplate>
@@ -678,12 +678,12 @@
                                                     <asp:TextBox ID="TxtPNRFPP" runat="server" MaxLength="80" Width="100%" Enabled="false" Visible="false" />
                                                 </FooterTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="Referencia" HeaderStyle-Width="5%">
+                                            <asp:TemplateField AccessibleHeaderText="GrdRef" HeaderText="Referencia" HeaderStyle-Width="5%">
                                                 <ItemTemplate>
                                                     <asp:Label Text='<%# Eval("CodReferencia") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="Descripcion" HeaderStyle-Width="10%">
+                                            <asp:TemplateField AccessibleHeaderText="GrdDescSn" HeaderText="GrdDescSn" HeaderStyle-Width="10%">
                                                 <ItemTemplate>
                                                     <asp:Label Text='<%# Eval("Descripcion") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
@@ -691,7 +691,7 @@
                                                     <asp:TextBox ID="TxtDescPNPP" runat="server" MaxLength="80" Width="100%" />
                                                 </FooterTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="Cant. Sol" HeaderStyle-Width="3%">
+                                            <asp:TemplateField AccessibleHeaderText="GrdCantSol" HeaderText="Cant. Sol" HeaderStyle-Width="3%">
                                                 <ItemTemplate>
                                                     <asp:Label Text='<%# Eval("CantidadSol") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
@@ -702,7 +702,7 @@
                                                     <asp:TextBox ID="TxtCantSolPP" runat="server" Width="100%" TextMode="Number" step="0.01" onkeypress="return Decimal(event);" Text="0" />
                                                 </FooterTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="Cant Real" FooterStyle-Width="2%">
+                                            <asp:TemplateField AccessibleHeaderText="GrdCantReal" HeaderText="Cant Real" FooterStyle-Width="2%">
                                                 <ItemTemplate>
                                                     <asp:Label Text='<%# Eval("CantRealDP") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
@@ -710,7 +710,7 @@
                                                     <asp:TextBox ID="TxtCantReal" Text='<%# Eval("CantRealDP") %>' runat="server" Width="100%" TextMode="Number" step="0.01" onkeypress="return Decimal(event);" />
                                                 </EditItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="ValorUnd" FooterStyle-Width="4%">
+                                            <asp:TemplateField AccessibleHeaderText="GrdVlrUnd" HeaderText="ValorUnd" FooterStyle-Width="4%">
                                                 <ItemTemplate>
                                                     <asp:Label Text='<%# Eval("ValorUndT") %>' runat="server" Width="100%" CssClass="AlinearRight" />
                                                 </ItemTemplate>
@@ -721,7 +721,7 @@
                                                     <asp:TextBox ID="TxtVlrUndPP" runat="server" Width="100%" TextMode="Number" step="0.01" onkeypress="return Decimal(event);" Text="0" Enabled="false" />
                                                 </FooterTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="% utilidad" FooterStyle-Width="3%">
+                                            <asp:TemplateField AccessibleHeaderText="GrdUtili" HeaderText="% utilidad" FooterStyle-Width="3%">
                                                 <ItemTemplate>
                                                     <asp:Label Text='<%# Eval("PorcentajeUtilidad") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
@@ -729,7 +729,7 @@
                                                     <asp:TextBox ID="TxtPorcUtld" Text='<%# Eval("PorcentajeUtilidad") %>' runat="server" Width="100%" TextMode="Number" step="0.01" onkeypress="return Decimal(event);" />
                                                 </EditItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="costo Venta">
+                                            <asp:TemplateField AccessibleHeaderText="GrdCostV" HeaderText="costo Venta">
                                                 <ItemTemplate>
                                                     <asp:Label Text='<%# Eval("CostoVentaT") %>' runat="server" Width="100%" CssClass="AlinearRight" />
                                                 </ItemTemplate>
@@ -737,17 +737,17 @@
                                                     <asp:Label ID="LblCostVnta" Text='<%# Eval("CostoVenta") %>' runat="server" Width="100%" />
                                                 </EditItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="unid Med">
+                                            <asp:TemplateField AccessibleHeaderText="GrdUndMed" HeaderText="unid Med">
                                                 <ItemTemplate>
                                                     <asp:Label Text='<%# Eval("UnidadMedida") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="Und Compra">
+                                            <asp:TemplateField AccessibleHeaderText="GrdUndComp" HeaderText="Und Compra">
                                                 <ItemTemplate>
                                                     <asp:Label Text='<%# Eval("UndCompraDPV") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="CodMoneda">
+                                            <asp:TemplateField AccessibleHeaderText="GrdMon" HeaderText="CodMoneda">
                                                 <ItemTemplate>
                                                     <asp:Label Text='<%# Eval("CodMoneda") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
@@ -755,7 +755,7 @@
                                                     <asp:Label ID="LblMnd" Text='<%# Eval("CodMoneda") %>' runat="server" Width="100%" />
                                                 </EditItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="ValorMonedaProp">
+                                            <asp:TemplateField AccessibleHeaderText="GrdVlrMon" HeaderText="ValorMonedaProp">
                                                 <ItemTemplate>
                                                     <asp:Label Text='<%# Eval("VlrMonLocal") %>' runat="server" Width="100%" CssClass="AlinearRight" />
                                                 </ItemTemplate>
@@ -763,12 +763,12 @@
                                                     <asp:Label ID="LblVlrMndPpt" Text='<%# Eval("ValorMonedaProp") %>' runat="server" Width="100%" />
                                                 </EditItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="% impuesto">
+                                            <asp:TemplateField AccessibleHeaderText="GrdPorcImp" HeaderText="% impuesto">
                                                 <ItemTemplate>
                                                     <asp:Label Text='<%# Eval("IVA") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="Valor Con Impuesto">
+                                            <asp:TemplateField AccessibleHeaderText="GrdVlrConImp" HeaderText="Valor Con Impuesto">
                                                 <ItemTemplate>
                                                     <asp:Label Text='<%# Eval("ValorConImpuestoT") %>' runat="server" Width="100%" CssClass="AlinearRight" />
                                                 </ItemTemplate>
@@ -784,7 +784,7 @@
                                                     <asp:Label ID="LblVlrTtl" Text='<%# Eval("ValorTotal") %>' runat="server" Width="100%" />
                                                 </EditItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="Tiempo Entrega Dias">
+                                            <asp:TemplateField AccessibleHeaderText="GrdTimEntrD" HeaderText="Tiempo Entrega Dias">
                                                 <ItemTemplate>
                                                     <asp:Label Text='<%# Eval("TiempoEntregaDias") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
@@ -802,7 +802,7 @@
                                                     <asp:Label Text='<%# Eval("CodigoOT") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="Serv" HeaderStyle-Width="30%">
+                                            <asp:TemplateField AccessibleHeaderText="Serv" HeaderText="serv" HeaderStyle-Width="30%">
                                                 <ItemTemplate>
                                                     <asp:Label Text='<%# Eval("DescricionServicio") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
@@ -829,7 +829,7 @@
                     <asp:PostBackTrigger ControlID="BtnNotfCumpld" />
                     <asp:PostBackTrigger ControlID="BtnNotfCancel" />
                     <asp:PostBackTrigger ControlID="BtnNotfDevolc" />
-                    <asp:PostBackTrigger ControlID="BtnDetalle" />
+                   <asp:PostBackTrigger ControlID="BtnDetalle" /> <%----%>
                     <asp:PostBackTrigger ControlID="BtnEliminar" />
                     <asp:PostBackTrigger ControlID="BtnImprimir" />
                     <asp:PostBackTrigger ControlID="BtnExportPPT" />
@@ -898,7 +898,7 @@
                                             <asp:Label Text='<%# Eval("MatricuaPr") %>' runat="server" />
                                         </ItemTemplate>
                                     </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="SnElemento">
+                                    <asp:TemplateField AccessibleHeaderText="GrdSnElem" HeaderText="SnElemento">
                                         <ItemTemplate>
                                             <asp:Label Text='<%# Eval("SnElemento") %>' runat="server" />
                                         </ItemTemplate>
@@ -1102,7 +1102,8 @@
         <asp:View ID="Vw4Det2Elem_HK" runat="server">
             <asp:UpdatePanel ID="UpdatePanel4" runat="server" UpdateMode="Conditional">
                 <ContentTemplate>
-                    <br /><br />
+                    <br />
+                    <br />
                     <h6 class="TextoSuperior">
                         <asp:Label ID="LblTitTrabajos" runat="server" Text="propuesta Nro:" /></h6>
                     <div class="CentrarContndSn DivMarco">
@@ -1114,9 +1115,10 @@
                                 <div class="ScrollDet2">
                                     <asp:GridView ID="GrdElementos" runat="server" AutoGenerateColumns="False" AutoGenerateSelectButton="False" ShowFooter="true" DataKeyNames="IdDetPropHk"
                                         CssClass="DiseñoGrid table table-sm" GridLines="Both" Width="100%"
-                                        OnRowCommand="GrdElementos_RowCommand" OnRowDeleting="GrdElementos_RowDeleting" OnRowDataBound="GrdElementos_RowDataBound">
+                                        OnRowCommand="GrdElementos_RowCommand" OnRowDeleting="GrdElementos_RowDeleting" OnRowDataBound="GrdElementos_RowDataBound"
+                                         OnRowEditing ="GrdElementos_RowEditing" OnRowUpdating="GrdElementos_RowUpdating" OnRowCancelingEdit="GrdElementos_RowCancelingEdit">
                                         <Columns>
-                                            <asp:TemplateField HeaderText="filtro">
+                                            <asp:TemplateField AccessibleHeaderText="Fil" HeaderText="filtro">
                                                 <ItemTemplate>
                                                     <asp:UpdatePanel ID="UplFilter" runat="server" UpdateMode="Conditional">
                                                         <ContentTemplate>
@@ -1143,8 +1145,11 @@
                                                 <ItemTemplate>
                                                     <asp:Label Text='<%# Eval("SnElemento") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
+                                                <EditItemTemplate>
+                                                    <asp:TextBox ID="TxtSN" Text='<%# Eval("SnElemento") %>' runat="server" MaxLength="80" Width="100%" />
+                                                </EditItemTemplate>
                                                 <FooterTemplate>
-                                                    <asp:TextBox ID="TxtSNPP" runat="server" MaxLength="80" Width="100%" Enabled="false" />
+                                                    <asp:TextBox ID="TxtSNPP" runat="server" MaxLength="80" Width="100%" Enabled="true" />
                                                 </FooterTemplate>
                                             </asp:TemplateField>
                                             <asp:TemplateField HeaderText="Descripcion" HeaderStyle-Width="20%">
@@ -1163,11 +1168,15 @@
                                                     <asp:TextBox ID="TxtCantPP" runat="server" Width="100%" TextMode="Number" step="0.01" onkeypress="return solonumeros(event);" Text="0" />
                                                 </FooterTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField FooterStyle-Width="5%">
+                                            <asp:TemplateField ItemStyle-CssClass="AutoColunmGV">
                                                 <ItemTemplate>
-                                                    <%--<asp:ImageButton ID="IbtEdit" CssClass="BotonEditGrid" ImageUrl="~/images/Edit.png" runat="server" CommandName="Edit" ToolTip="Editar" />--%>
+                                                   <asp:ImageButton ID="IbtEdit" CssClass="BotonEditGrid" ImageUrl="~/images/Edit.png" runat="server" CommandName="Edit" ToolTip="Editar" /> <%----%>
                                                     <asp:ImageButton ID="IbtDelete" CssClass="BotonDeleteGrid" ImageUrl="~/images/deleteV3.png" runat="server" CommandName="Delete" ToolTip="Eliminar" OnClientClick="javascript:return confirm('¿Está seguro de querer eliminar el registro seleccionado?', 'Mensaje de sistema')" />
                                                 </ItemTemplate>
+                                                <EditItemTemplate>
+                                                    <asp:ImageButton ID="IbtUpdate" CssClass="BotonUpdateGrid" ImageUrl="~/images/Save.png" runat="server" CommandName="Update" ToolTip="Actualizar" />
+                                                    <asp:ImageButton ID="IbtCancel" CssClass="BotonCancelGrid" ImageUrl="~/images/Cancel.png" runat="server" CommandName="Cancel" ToolTip="Cancelar" />
+                                                </EditItemTemplate>
                                                 <FooterTemplate>
                                                     <asp:ImageButton ID="IbtAddNew" CssClass="BotonNewGrid" ImageUrl="~/images/AddNew.png" runat="server" CommandName="AddNew" ToolTip="Nuevo" />
                                                 </FooterTemplate>
@@ -1182,7 +1191,7 @@
                                         CssClass="DiseñoGrid table table-sm" GridLines="Both" Width="100%" Visible="false"
                                         OnRowCommand="GrdAeronave_RowCommand" OnRowDeleting="GrdAeronave_RowDeleting" OnRowDataBound="GrdAeronave_RowDataBound">
                                         <Columns>
-                                            <asp:TemplateField HeaderText="filtro">
+                                            <asp:TemplateField AccessibleHeaderText="Fil" HeaderText="filtro">
                                                 <ItemTemplate>
                                                     <asp:UpdatePanel ID="UplFilter" runat="server" UpdateMode="Conditional">
                                                         <ContentTemplate>
@@ -1194,7 +1203,7 @@
                                                     </asp:UpdatePanel>
                                                 </ItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="Aeronave" HeaderStyle-Width="30%">
+                                            <asp:TemplateField AccessibleHeaderText="GrdAerove" HeaderText="Aeronave" HeaderStyle-Width="30%">
                                                 <ItemTemplate>
                                                     <asp:Label ID="LblAeronave" Text='<%# Eval("Matricula") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
@@ -1202,12 +1211,12 @@
                                                     <asp:DropDownList ID="DdlAeronavePP" runat="server" Width="100%" Height="28px" />
                                                 </FooterTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="Modelo">
+                                            <asp:TemplateField AccessibleHeaderText="GrdModel" HeaderText="Modelo">
                                                 <ItemTemplate>
                                                     <asp:Label Text='<%# Eval("CodModelo") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="Descripcion">
+                                            <asp:TemplateField AccessibleHeaderText="GrdDesMod" HeaderText="Descripcion">
                                                 <ItemTemplate>
                                                     <asp:Label Text='<%# Eval("DescripcionModelo") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
@@ -1238,7 +1247,7 @@
                                         OnRowCommand="GrdServicios_RowCommand" OnRowEditing="GrdServicios_RowEditing" OnRowUpdating="GrdServicios_RowUpdating"
                                         OnRowCancelingEdit="GrdServicios_RowCancelingEdit" OnRowDeleting="GrdServicios_RowDeleting" OnRowDataBound="GrdServicios_RowDataBound">
                                         <Columns>
-                                            <asp:TemplateField HeaderText="filtro" HeaderStyle-Width="1%">
+                                            <asp:TemplateField AccessibleHeaderText="Fil" HeaderText="filtro" HeaderStyle-Width="1%">
                                                 <ItemTemplate>
                                                     <asp:UpdatePanel ID="UplFilter" runat="server" UpdateMode="Conditional">
                                                         <ContentTemplate>
@@ -1262,7 +1271,7 @@
                                             </asp:TemplateField>
                                             <asp:TemplateField HeaderText="Apd" HeaderStyle-Width="1%">
                                                 <HeaderTemplate>
-                                                    <asp:CheckBox ID="ChkAll" runat="server" Text="All" OnCheckedChanged="ChkAll_CheckedChanged1" AutoPostBack="true" />
+                                                    <asp:CheckBox ID="ChkAll" runat="server" Text="All" OnCheckedChanged="ChkAll_CheckedChanged1" AutoPostBack="true" Visible="false"/>
                                                 </HeaderTemplate>
                                                 <ItemTemplate>
                                                     <asp:CheckBox ID="CkbAprobP" Checked='<%# Eval("AprobadoDPSM").ToString()=="1" ? true : false %>' runat="server" Enabled="false" />
@@ -1312,7 +1321,7 @@
                                                     <asp:Label ID="LblRte" Text='<%# Eval("CodigoRTE") %>' runat="server" Width="100%" />
                                                 </EditItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="Externa" HeaderStyle-Width="1%">
+                                            <asp:TemplateField AccessibleHeaderText="GrdExtern" HeaderText="Externa" HeaderStyle-Width="1%">
                                                 <ItemTemplate>
                                                     <asp:CheckBox ID="CkbRExtP" Checked='<%# Eval("ReparacionExterna").ToString()=="1" ? true : false %>' runat="server" Enabled="false" />
                                                 </ItemTemplate>
@@ -1383,7 +1392,7 @@
                                     <asp:GridView ID="GrdMO" runat="server" EmptyDataText="No existen registros ..!" AutoGenerateColumns="false"
                                         CssClass="GridControl DiseñoGrid table table-sm" GridLines="Both">
                                         <Columns>
-                                            <asp:TemplateField HeaderText="Licencia">
+                                            <asp:TemplateField AccessibleHeaderText="GrdMOLic" HeaderText="Licencia">
                                                 <ItemTemplate>
                                                     <asp:Label ID="LblDescSvc" Text='<%# Eval("CodLicenciaDMO") %>' runat="server" />
                                                 </ItemTemplate>
@@ -1393,12 +1402,12 @@
                                                     <asp:Label Text='<%# Eval("DescLicencia") %>' runat="server" />
                                                 </ItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="estimado">
+                                            <asp:TemplateField AccessibleHeaderText="GrdEstmd" HeaderText="estimado">
                                                 <ItemTemplate>
                                                     <asp:Label Text='<%# Eval("TiempoEstimado") %>' runat="server" />
                                                 </ItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="valor">
+                                            <asp:TemplateField AccessibleHeaderText="GrdVlor" HeaderText="valor">
                                                 <ItemTemplate>
                                                     <asp:Label Text='<%# Eval("ValorHoraTL") %>' runat="server" />
                                                 </ItemTemplate>
@@ -1426,6 +1435,7 @@
         <asp:View ID="Vw5AsigSvcsLote_Elem_HK" runat="server">
             <asp:UpdatePanel ID="UpdatePanel5" runat="server" UpdateMode="Conditional">
                 <ContentTemplate>
+                    <br />
                     <br />
                     <h6 class="TextoSuperior">
                         <asp:Label ID="LblTitAsigSvcMasivo" runat="server" Text="asignar servicios " />
@@ -1462,17 +1472,17 @@
                                             <asp:Label ID="LblDescSvc" Text='<%# Eval("Descripcion") %>' runat="server" />
                                         </ItemTemplate>
                                     </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="NroDocumento">
+                                    <asp:TemplateField AccessibleHeaderText="GrdDocNro" HeaderText="NroDocumento">
                                         <ItemTemplate>
                                             <asp:Label Text='<%# Eval("NroDocumento") %>' runat="server" />
                                         </ItemTemplate>
                                     </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="CodServicioManto">
+                                    <asp:TemplateField AccessibleHeaderText="GrdCodSvc" HeaderText="CodServicioManto">
                                         <ItemTemplate>
                                             <asp:Label Text='<%# Eval("CodServicioManto") %>' runat="server" />
                                         </ItemTemplate>
                                     </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="ServicioPpal">
+                                    <asp:TemplateField AccessibleHeaderText="GrdSvcPpl" HeaderText="ServicioPpal">
                                         <ItemTemplate>
                                             <asp:Label Text='<%# Eval("ServicioPpal") %>' runat="server" />
                                         </ItemTemplate>
@@ -1515,7 +1525,7 @@
                                                     <asp:TextBox ID="TxtPosRF" Text='<%# Eval("Pos") %>' runat="server" Width="100%" Enabled="false" />
                                                 </ItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="Tipo" HeaderStyle-Width="9%">
+                                            <asp:TemplateField AccessibleHeaderText="GrdTipoElem" HeaderText="Tipo" HeaderStyle-Width="9%">
                                                 <ItemTemplate>
                                                     <asp:TextBox ID="TxtTipo" Text='<%# Eval("Tipo") %>' runat="server" Width="100%" Enabled="false" />
                                                 </ItemTemplate>
@@ -1550,7 +1560,7 @@
                                                     <asp:TextBox ID="TxtUndCompra" Text='<%# Eval("Unit_Purchase") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="Unidad Sistema" HeaderStyle-Width="20%">
+                                            <asp:TemplateField AccessibleHeaderText="GrdUndSist" HeaderText="Unidad Sistema" HeaderStyle-Width="20%">
                                                 <ItemTemplate>
                                                     <asp:TextBox ID="TxtUndCompraSys" Text='<%# Eval("UndCompra") %>' runat="server" Width="100%" Enabled="false" />
                                                 </ItemTemplate>

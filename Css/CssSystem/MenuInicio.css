@@ -31,8 +31,9 @@
     top: var(--grid-top, 70px); /* 70px es el valor por defecto */
     left: auto;
     width: var(--grid-width, 20%); /* 20% es el valor por defecto */
-    height: 400px; /* Altura específica */
-    min-height: 400px;
+    height: auto;
+    min-height: 0;
+    max-height: var(--grid-height, 400px); /* 400px valor por defecto */
     /* Opcional: Si el contenido del Grid supera los 400px, añade barra de desplazamiento */
     margin: 0 auto;
     overflow: auto;

@@ -64,6 +64,9 @@ namespace _77NeoWeb.Forms.InventariosCompras
             }
             ScriptManager.RegisterClientScriptBlock(this, GetType(), "none", "<script>myFuncionddl();</script>", false);
         }
+        protected string AnchoGrid = "90%"; // Asignas width  dinámicamente al estilo CentrarGridV2
+        protected string TopGrid = "15px"; // Asigna top  dinámicamente al estilo CentrarGridV2
+       protected string AltoGrid = "200px"; // Asigna Alto de la Div
         protected void ModSeguridad()
         {
             ViewState["VblIngMS"] = 1;
@@ -452,12 +455,12 @@ namespace _77NeoWeb.Forms.InventariosCompras
         protected void GenerarCodigo(string Grup, string Model, string ata)
         {
             DSTDdl = (DataSet)ViewState["DSTDdl"];
-              
+
             string VblGrupo = Grup.Trim();
             string VbCapit = ata.Trim();
 
             string VbCodModelo = DSTDdl.Tables["Modelo"].AsEnumerable().Where(x => x.Field<string>("CodModelo") == Model).Select(x => x.Field<string>("NomModelo")).FirstOrDefault();
-            
+
             if (VbCapit.Equals(""))
             {
                 VbCapit = "";
@@ -492,8 +495,8 @@ namespace _77NeoWeb.Forms.InventariosCompras
             Cnx.SelecBD();
             using (SqlConnection sqlCon = new SqlConnection(Cnx.GetConex()))
             {
-                string S_NucCrter=TxtCod.Text.Trim().Length.ToString();
-                string LtxtSql = String.Format("SELECT TOP 1 CodReferencia FROM TblReferencia WHERE SUBSTRing(RTRIM(CodReferencia),1,{0})='{1}' AND IdConfigCia = @ICC ORDER BY IdReferencia desc ", S_NucCrter,Ref);
+                string S_NucCrter = TxtCod.Text.Trim().Length.ToString();
+                string LtxtSql = String.Format("SELECT TOP 1 CodReferencia FROM TblReferencia WHERE SUBSTRing(RTRIM(CodReferencia),1,{0})='{1}' AND IdConfigCia = @ICC ORDER BY IdReferencia desc ", S_NucCrter, Ref);
                 SqlCommand Comando = new SqlCommand(LtxtSql, sqlCon);
                 Comando.Parameters.AddWithValue("@ICC", Session["!dC!@"]);
                 sqlCon.Open();
@@ -767,7 +770,7 @@ namespace _77NeoWeb.Forms.InventariosCompras
             BindDataAll("", "");
         }
         protected void DdlMod_TextChanged(object sender, EventArgs e)
-        {           
+        {
             GenerarCodigo(DdlGrupo.SelectedValue, DdlMod.Text.Trim(), DdlAta.SelectedValue);
             BindDataAll("", "");
         }
@@ -2372,7 +2375,7 @@ namespace _77NeoWeb.Forms.InventariosCompras
         protected void GrdCamUC_RowDataBound(object sender, GridViewRowEventArgs e)
         {
             Idioma = (DataTable)ViewState["TablaIdioma"];
-            DataRow[] Result;   
+            DataRow[] Result;
             PerfilesGrid();
             if (e.Row.RowType == DataControlRowType.Footer)
             {
@@ -2532,7 +2535,7 @@ namespace _77NeoWeb.Forms.InventariosCompras
                             sqlCmd.Parameters.AddWithValue("@IdCia", Session["!dC!@"].ToString().Trim());
                             sqlCmd.ExecuteNonQuery();
                             Transac.Commit();
-                            BindDataPN(TxtCod.Text.ToString(),"UPD");
+                            BindDataPN(TxtCod.Text.ToString(), "UPD");
                             ViewState["VbPNSI"] = "";
                             BindDataAll(TxtCod.Text, ViewState["VbPNSI"].ToString());
                             LblRefCambRef.Text = "";

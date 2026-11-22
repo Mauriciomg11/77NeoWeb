@@ -439,7 +439,6 @@
                 <asp:Panel ID="PnlBusq" runat="server" Visible="false">
                     <br />
                     <br />
-
                     <h6 class="TextoSuperior">
                         <asp:Label ID="LblTitOpcBusq" runat="server" Text="Opciones de búsqueda" /></h6>
                     <table class="TabOpcBusq">
@@ -466,7 +465,7 @@
                                 <asp:ImageButton ID="IbtCerrar" runat="server" ToolTip="Cerrar" CssClass="BtnCerrar" ImageUrl="~/images/CerrarV1.png" OnClick="IbtCerrar_Click" /></td>
                         </tr>
                     </table>
-                    <div class="DivGrid DivContendorGrid">
+                    <div class="CentrarGridV2" style="--grid-top: <%= TopGrid %>; --grid-width: <%= AnchoGrid %>; --grid-height: <%= AltoGrid %>;">
                         <asp:GridView ID="GrdDatos" runat="server" EmptyDataText="No existen registros ..!"
                             CssClass="GridControl DiseñoGrid table table-sm" GridLines="Both" AllowPaging="true" PageSize="7"
                             OnSelectedIndexChanged="GrdDatos_SelectedIndexChanged" OnPageIndexChanging="GrdDatos_PageIndexChanging" OnRowDataBound="GrdDatos_RowDataBound">

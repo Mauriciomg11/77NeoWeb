@@ -271,7 +271,7 @@
                                                             <asp:Label ID="LblDesc" Text='<%# Eval("Descripcion") %>' runat="server" />
                                                         </ItemTemplate>
                                                     </asp:TemplateField>
-                                                    <asp:TemplateField HeaderText="PN">
+                                                    <asp:TemplateField HeaderText="PN" ItemStyle-CssClass="AutoColunmGV">
                                                         <ItemTemplate>
                                                             <asp:Label Text='<%# Eval("Pn") %>' runat="server" Width="100%" Enabled="false" />
                                                         </ItemTemplate>
@@ -347,7 +347,7 @@
                                                     <asp:Label Text='<%# Eval("frecuencia2") %>' runat="server" Width="100%" Enabled="false" />
                                                 </EditItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="P/N">
+                                            <asp:TemplateField HeaderText="P/N" ItemStyle-CssClass="AutoColunmGV">
                                                 <ItemTemplate>
                                                     <asp:Label Text='<%# Eval("Pn") %>' runat="server" Width="100%" Enabled="false" />
                                                 </ItemTemplate>

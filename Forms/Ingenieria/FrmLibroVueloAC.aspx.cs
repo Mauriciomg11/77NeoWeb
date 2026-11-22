@@ -224,8 +224,9 @@ namespace _77NeoWeb.Forms.Ingenieria
             BtnDatos.Text = Trdctr.Mensaje("LblDatosGrales").Trim();
             IbtAdd.ToolTip = Trdctr.Mensaje("BotonIng").Trim(); BtnIngresar.Text = IbtAdd.ToolTip;//Ingresar
             IbtUpdate.ToolTip = Trdctr.Mensaje("BotonMod").Trim(); BtnModificar.Text = IbtUpdate.ToolTip;//Ingresar
-            TxtBusqueda.Attributes.Add("placeholder", Trdctr.Mensaje("placeholderDC").Trim());
-            TxtConsulPnRecurRte.Attributes.Add("placeholder", Trdctr.Mensaje("placeholderDC").Trim());
+            string S_PlcHl = Trdctr.Mensaje("placeholder").Trim();
+            TxtBusqueda.Attributes.Add("placeholder", S_PlcHl);
+            TxtConsulPnRecurRte.Attributes.Add("placeholder", S_PlcHl);
             IbtExpConsulRte.ToolTip = Trdctr.Mensaje("IbtExpConsulRte").Trim();
             LblOpcBusq.Text = Trdctr.Mensaje("Busqueda").Trim();
             LblOtRecurBusq.Text = LblOpcBusq.Text;

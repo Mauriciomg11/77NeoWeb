@@ -173,7 +173,8 @@
                                 <div class="ScrollDet1">
                                     <asp:GridView ID="GrdDetValrzc" runat="server" AutoGenerateColumns="False" AutoGenerateSelectButton="False" ShowFooter="false"
                                         DataKeyNames="IdServicio,CodReferencia,PnStock,CodIdUbicacion,Bodega,StockMinimo,CodTipoCotiza,SelectBodeg, CantidadSolicitud, ObservacionValorizar,
-                                                      NomBodega,IdReporte,UnidMinCompra,CodEstado,PnAlternoPV,IdDetPropSrv,RepaExterna,EquivalenciaPV,CodAeronaveVal,SNElementoV, FecUltCotizDMY"
+                                                      NomBodega,IdReporte,UnidMinCompra,CodEstado,PnAlternoPV,IdDetPropSrv,RepaExterna,EquivalenciaPV,CodAeronaveVal,SNElementoV, 
+                                                        FecUltCotizDMY, CodigoOT, OTVAL"
                                         CssClass="DiseñoGrid table table-sm" GridLines="Both" Width="120%" EmptyDataText="No existen registros ..!"
                                         OnRowDataBound="GrdDetValrzc_RowDataBound">
                                         <Columns>
@@ -209,7 +210,7 @@
                                             </asp:TemplateField>
                                             <asp:TemplateField HeaderText="OTVAL">
                                                 <ItemTemplate>
-                                                    <asp:Label ID="LblOtVal" Text='<%# Eval("OTVAL") %>' runat="server" Width="100%" />
+                                                    <asp:Label ID="LblOtVal" Text='<%# Eval("CodigoOT") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
                                             </asp:TemplateField>
                                             <asp:TemplateField HeaderText="NomServicio">

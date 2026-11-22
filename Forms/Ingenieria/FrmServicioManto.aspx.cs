@@ -3620,7 +3620,7 @@ namespace _77NeoWeb.Forms.Ingenieria
             DSTRcso = (DataSet)ViewState["DSTRcso"];
             if (DSTRcso.Tables[0].Rows.Count > 0)
             {
-                GrdRecursoF.DataSource = DSTRcso.Tables[0];
+                GrdRecursoF.DataSource = DSTRcso.Tables["Rsrva"];
                 GrdRecursoF.DataBind();
             }
             else

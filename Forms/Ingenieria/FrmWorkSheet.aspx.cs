@@ -48,6 +48,7 @@ namespace _77NeoWeb.Forms.Ingenieria
                 Page.Title = ViewState["PageTit"].ToString();
                 TitForm.Text = "Work Sheet";
                 PerfilesGrid();
+                BIndDWSAOpen("UPD");
             }
             ScriptManager.RegisterClientScriptBlock(this, GetType(), "none", "<script>myFuncionddl();</script>", false);
         }
@@ -271,7 +272,8 @@ namespace _77NeoWeb.Forms.Ingenieria
         }
         protected void BtnWSNew_Click(object sender, EventArgs e)
         {
-            if (!DdlWSHK.Text.Equals("0")) { MlVw.ActiveViewIndex = 1; DatosAsignarOT("", "0001"); BIndDSvcSinAsingar(); }
+            // if (!DdlWSHK.Text.Equals("0")) { MlVw.ActiveViewIndex = 1; DatosAsignarOT("", "0001"); BIndDSvcSinAsingar(); }
+            MlVw.ActiveViewIndex = 1; DatosAsignarOT("", "0001"); BIndDSvcSinAsingar();
             Page.Title = ViewState["PageTit"].ToString();
         }
         protected void BtnWSProces_Click(object sender, EventArgs e)
@@ -367,7 +369,8 @@ namespace _77NeoWeb.Forms.Ingenieria
         }
         protected void DdlWSHK_TextChanged(object sender, EventArgs e)
         {
-            if (!DdlWSHK.Text.Equals("0")) { BIndDWSAOpen("UPD"); }//DatosAsignarOT("", "0001");
+            //if (!DdlWSHK.Text.Equals("0")) { BIndDWSAOpen("UPD"); }//DatosAsignarOT("", "0001");       
+            BIndDWSAOpen("UPD");
         }
         protected void GrdWSAbiertas_RowCommand(object sender, GridViewCommandEventArgs e)
         {
@@ -452,7 +455,7 @@ namespace _77NeoWeb.Forms.Ingenieria
                     parameters[13] = new ReportParameter("RteCantDev", ViewState["RteCantDev"].ToString());
                     parameters[14] = new ReportParameter("RteFecha", ViewState["RteFecha"].ToString());
 
-                    using (SqlCommand SC = new SqlCommand("EXEC  SP_TallyDos @NWS, @Nt, @ICC", SCnx1))
+                    using (SqlCommand SC = new SqlCommand("EXEC SP_TallyDos @NWS, @Nt, @ICC", SCnx1))
                     {
                         SC.Parameters.AddWithValue("@NWS", vbcod);
                         SC.Parameters.AddWithValue("@Nt", Session["Nit77Cia"]);
@@ -653,8 +656,8 @@ namespace _77NeoWeb.Forms.Ingenieria
             GrdServicios.Visible = true;
 
             DataTable DT = new DataTable();
-            DT = DST.Tables[2].Clone();
-            DataRow[] DR = DST.Tables[2].Select("CodHKRva = " + DdlWSHK.Text.Trim() + " AND CodigoOT LIKE '%" + TxtAsigOT_RTE.Text.Trim() + "%'");
+            DT = DST.Tables["SvcSinAsingr"].Clone();
+            DataRow[] DR = DST.Tables["SvcSinAsingr"].Select("CodHKRva = " + DdlWSHK.Text.Trim() + " AND CodigoOT LIKE '%" + TxtAsigOT_RTE.Text.Trim() + "%'");
             if (IsIENumerableLleno(DR)) { DT = DR.CopyToDataTable(); }
 
             if (DT.Rows.Count > 0) { GrdServicios.DataSource = DT; GrdServicios.DataBind(); }
@@ -678,7 +681,7 @@ namespace _77NeoWeb.Forms.Ingenieria
             {
                 if (e.CommandName.Equals("Asignar"))
                 {
-                    if (DdlWSHK.Text.Trim().Equals("0")) { return; }
+                    //if (DdlWSHK.Text.Trim().Equals("0")) { return; }
                     Cnx.SelecBD();
                     using (SqlConnection sqlCon = new SqlConnection(Cnx.GetConex()))
                     {
@@ -786,8 +789,7 @@ namespace _77NeoWeb.Forms.Ingenieria
             {
                 if (e.CommandName.Equals("Asignar"))
                 {
-                    if (DdlWSHK.Text.Trim().Equals("0"))
-                    { return; }
+                    //if (DdlWSHK.Text.Trim().Equals("0")) { return; }
                     Cnx.SelecBD();
                     using (SqlConnection sqlCon = new SqlConnection(Cnx.GetConex()))
                     {
@@ -893,8 +895,8 @@ namespace _77NeoWeb.Forms.Ingenieria
             string VblOT = "0", VblRte = "0";
             try
             {
-                if (DdlWSHK.Text.Trim().Equals("0"))
-                { return; }
+                //if (DdlWSHK.Text.Trim().Equals("0")) { return; }
+
                 Cnx.SelecBD();
                 using (SqlConnection sqlCon = new SqlConnection(Cnx.GetConex()))
                 {

@@ -55,7 +55,7 @@ namespace _77NeoWeb.Prg.prgMro
         public double CantRealPV { get; set; }
         public string UndCompraPV { get; set; }
         public double? EquivalenciaPV { get; set; }
-        public int OTVal { get; set; }
+        public string OTVal { get; set; }
         public int CodAeronaveVal { get; set; }
         public string MatriculaVal { get; set; }
         public string SNElementoV { get; set; }
@@ -104,7 +104,7 @@ namespace _77NeoWeb.Prg.prgMro
             TblPropuestaValorizada.Columns.Add("CantRealPV", typeof(double));
             TblPropuestaValorizada.Columns.Add("UndCompraPV", typeof(string));
             TblPropuestaValorizada.Columns.Add("EquivalenciaPV", typeof(double));
-            TblPropuestaValorizada.Columns.Add("OTVal", typeof(int));
+            TblPropuestaValorizada.Columns.Add("OTVal", typeof(string));
             TblPropuestaValorizada.Columns.Add("CodAeronaveVal", typeof(int));
             TblPropuestaValorizada.Columns.Add("MatriculaVal", typeof(string));
             TblPropuestaValorizada.Columns.Add("SNElementoV", typeof(string));

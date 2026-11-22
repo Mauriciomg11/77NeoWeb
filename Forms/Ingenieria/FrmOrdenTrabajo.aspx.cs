@@ -2122,6 +2122,7 @@ namespace _77NeoWeb.Forms.Ingenieria
                 sqlCon.Open();
                 using (SqlTransaction Transac = sqlCon.BeginTransaction())
                 {
+                    string S_Correo = "", S_Asunto = "", S_Cuerpo = "";
                     string VBQuery = string.Format("EXEC SP_PANTALLA_OrdenTrabajo2 7,@Usu,'','','','',@OT,0,0,@ICC,'01-01-01','01-01-01','01-01-01'");
                     using (SqlCommand SC = new SqlCommand(VBQuery, sqlCon, Transac))
                     {
@@ -2135,6 +2136,14 @@ namespace _77NeoWeb.Forms.Ingenieria
                             if (SDR.Read())
                             {
                                 Mensj = HttpUtility.HtmlDecode(SDR["Mensj"].ToString().Trim());
+                                S_Correo = HttpUtility.HtmlDecode(SDR["Correo"].ToString().Trim());
+                                S_Asunto = HttpUtility.HtmlDecode(SDR["Asunto"].ToString().Trim());
+                                S_Cuerpo = HttpUtility.HtmlDecode(SDR["Cuerpo"].ToString().Trim());
+                                if (Mensj.ToString().Trim().Equals(""))// Se envia correo
+                                {
+                                    string S_From = "Notificación 77NEO <" + "soporteneosystem@gmail.com" + ">";
+                                    Cnx.EnviarCorreo(S_From, S_Correo, S_Asunto, S_Cuerpo);
+                                }
                             }
                             SDR.Close();
                             Transac.Commit();
@@ -4986,7 +4995,7 @@ namespace _77NeoWeb.Forms.Ingenieria
                 {
                     ActivarBtnRpt(true, false, false, false, false);
                     ViewState["Accion"] = "INSERT";
-                    LimpiarCamposRte();
+                    LimpiarCamposRte();                   
                     DdlAeroRte.Text = DdlOTAero.Text;
                     TxtRteFecDet.Text = String.Format("{0:dd/MM/yyyy}", DateTime.Now);
                     TxtFecPry.Text = TxtRteFecDet.Text;
@@ -5009,6 +5018,7 @@ namespace _77NeoWeb.Forms.Ingenieria
                     ViewState["PasoOT"] = ViewState["OrigRte"].ToString().Equals("PA") ? ViewState["PasoActual"].ToString() : "";
                     ViewState["CodPrioridad"] = "";
                     ViewState["BloquearDetalleRte"] = 0;
+                    if (!TxtOtPN.Text.Trim().Equals("")) { DdlPnRte.Text = TxtOtPN.Text.Trim(); TxtSnRte.Text = TxtAplicab.Text.Trim(); }
                     DataRow[] Result = Idioma.Select("Objeto= 'BotonIngOk'");
                     foreach (DataRow row in Result)
                     { BtnIngresar.Text = row["Texto"].ToString().Trim(); }

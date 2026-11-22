@@ -118,19 +118,31 @@ namespace _77NeoWeb.Forms.MRO
             IbtConsultarDet1.ToolTip = Trdctr.Mensaje("IbtConsultarTTMst").Trim(); IbtBusqueda.ToolTip = IbtConsultarDet1.ToolTip; IbtModalBusq.ToolTip = IbtConsultarDet1.ToolTip;
             BtnImprimir.Text = Trdctr.Mensaje("BtnImprimirGrl").Trim();
             IbtCerrarImpr.ToolTip = Trdctr.Mensaje("CerrarVentana").Trim();
+            LblFechTRM.Text = Trdctr.Mensaje("LblFechTRMMstr").Trim();
             IbtCerrarSubMaxivo.ToolTip = IbtCerrarImpr.ToolTip; IbtClosAsigSvcMasivo.ToolTip = IbtCerrarImpr.ToolTip; IbtClosDetElemHK.ToolTip = IbtCerrarImpr.ToolTip;
             IbtClosePNoValorizado.ToolTip = IbtCerrarImpr.ToolTip; IbtClseCondic.ToolTip = IbtCerrarImpr.ToolTip; IbtCerrarBusq.ToolTip = IbtCerrarImpr.ToolTip;
+            //**************************************** Parametrizacion Condicion****************************************
+            LblCondTiempEntregPpt.Text = LblCondTiempEntreg.Text;
+            LblCondFormPagoPpt.Text = LblCondFormPago.Text;
+            LblCondDanoOcultPpt.Text = LblCondDanoOcult.Text;
+            LblCondGarantPpt.Text = LblCondGarant.Text;
             //**************************************** Alerta Modal ****************************************
             LblTituloModal.Text = Trdctr.Mensaje("TitMensjMdlMstr").Trim();
             BtnSiModl.Text = Trdctr.Mensaje("BtnSiMdlMstr").Trim();
             //***************************************** Titulos ****************************************
+            string S_BtnDet = Trdctr.Mensaje("BtnDetalle").Trim();
             LblTitCondiciones.Text = BtnEditCondic.ToolTip;
             BtnImprDet.Text = Trdctr.Mensaje("LblTitDetalleGrl").Trim();
             LblTitImpresion.Text = Trdctr.Mensaje("LblTitImpresionMstr").Trim();
             LblTitDetalleMH.Text = Trdctr.Mensaje("lblVlrMnObr").Trim();
-            LblTitOt.Text = Trdctr.Mensaje("BtnDetalle").Trim();
+            LblTitOt.Text = S_BtnDet;
             LblTitOpcBusqueda.Text = Trdctr.Mensaje("LblTitOTOpcBusqueda").Trim();
             LblTitDetalleGrl.Text = BtnImprDet.Text;
+            //***************************************** placeholder ****************************************
+            string S_PlcHl = Trdctr.Mensaje("placeholder").Trim();
+            TxtBusqueda.Attributes.Add("placeholder", S_PlcHl);
+            TxtBusqDet1.Attributes.Add("placeholder", S_PlcHl);
+            TxtModalBusq.Attributes.Add("placeholder", S_PlcHl);
             //***************************************** OnClick ****************************************
             IbtReturnEstado.OnClientClick = string.Format("return confirm('" + Trdctr.Mensaje("OnClRegresarEstado").Trim() + "');");
             IbtDesaprobar.OnClientClick = string.Format("return confirm('" + Trdctr.Mensaje("OnClDesaprobarPPT").Trim() + "');");
@@ -147,297 +159,127 @@ namespace _77NeoWeb.Forms.MRO
             IbtGuardarCargaMax.OnClientClick = string.Format("return confirm('" + Trdctr.Mensaje("GuardarCargaMaxClientClick").Trim() + "');");
             IbtAprDet1All.OnClientClick = string.Format("return confirm('" + Trdctr.Mensaje("IbtAprDet1AllOnCl").Trim() + "');");
             IbtDesAprDet1All.OnClientClick = string.Format("return confirm('" + Trdctr.Mensaje("IbtDesAprDet1AllOnCl").Trim() + "');");
-
-            /* Idioma.Columns.Add("Objeto", typeof(string));
-             Idioma.Columns.Add("Texto", typeof(string));
-             using (SqlConnection sqlCon = new SqlConnection(Cnx.BaseDatosPrmtr()))
-             {
-                 string LtxtSql = "EXEC Idioma @I,@F1,@F2,@F3,@F4";
-                 SqlCommand SC = new SqlCommand(LtxtSql, sqlCon);
-                 SC.Parameters.AddWithValue("@I", Session["77IDM"].ToString().Trim());
-                 SC.Parameters.AddWithValue("@F1", ViewState["PFileName"]);
-                 SC.Parameters.AddWithValue("@F2", "");
-                 SC.Parameters.AddWithValue("@F3", "");
-                 SC.Parameters.AddWithValue("@F4", "");
-                 sqlCon.Open();
-                 SqlDataReader tbl = SC.ExecuteReader();
-                 while (tbl.Read())  //Todos los objetos
-                 {
-                     string bO = tbl["Objeto"].ToString().Trim();
-                     string bT = tbl["Texto"].ToString().Trim();
-                     Idioma.Rows.Add(bO, bT);
-                     if (bO.Equals("Caption"))
-                     { Page.Title = bT; ViewState["PageTit"] = bT; }
-                     TitForm.Text = bO.Equals("Titulo") ? bT : TitForm.Text;
-                     BtnNotfPCP.ToolTip = bO.Equals("BtnNotfPCPTT") ? bT : BtnNotfPCP.ToolTip;
-                     BtnNotfPCP.Text = bO.Equals("BtnNotfPCP") ? bT : BtnNotfPCP.Text;
-                     BtnNotfLog.Text = bO.Equals("BtnNotfLog") ? bT : BtnNotfLog.Text;
-                     BtnNotfLog.ToolTip = bO.Equals("BtnNotfLogTT") ? bT : BtnNotfLog.ToolTip;
-                     BtnNotfAprob.Text = bO.Equals("BtnNotfAprob") ? bT : BtnNotfAprob.Text;
-                     BtnNotfCumpld.Text = bO.Equals("BtnNotfCumpld") ? bT : BtnNotfCumpld.Text;
-                     BtnNotfCancel.Text = bO.Equals("BtnNotfCancel") ? bT : BtnNotfCancel.Text;
-                     BtnNotfDevolc.Text = bO.Equals("BtnNotfDevolc") ? bT : BtnNotfDevolc.Text;
-                     BtnNotfNoAprob.Text = bO.Equals("BtnNotfNoAprob") ? bT : BtnNotfNoAprob.Text;
-                     LblNumPpt.Text = bO.Equals("LblNumPpt") ? bT + ":" : LblNumPpt.Text;
-                     BtnIngresar.Text = bO.Equals("IbtAddNew") ? bT : BtnIngresar.Text;
-                     BtnModificar.Text = bO.Equals("BtnModificar") ? bT : BtnModificar.Text;
-                     BtnEliminar.Text = bO.Equals("BtnEliminar") ? bT : BtnEliminar.Text;
-                     BtnEditCondic.Text = bO.Equals("BtnEditCondic") ? bT : BtnEditCondic.Text;
-                     BtnEditCondic.ToolTip = bO.Equals("BtnEditCondicTT") ? bT : BtnEditCondic.ToolTip;
-                     BtnDetalle.Text = bO.Equals("BtnDetalle") ? bT : BtnDetalle.Text;
-                     BtnDetalle.ToolTip = bO.Equals("BtnDetalleTT") ? bT : BtnDetalle.ToolTip;
-                     BtnConsultar.Text = bO.Equals("BtnConsultarGral") ? bT : BtnConsultar.Text;
-                     BtnImprimir.Text = bO.Equals("BtnImprimirGrl") ? bT : BtnImprimir.Text;
-                     BtnImprimir.ToolTip = bO.Equals("BtnImprimirTT") ? bT : BtnImprimir.ToolTip;
-                     BtnExportPPT.Text = bO.Equals("BtnExportPPT") ? bT : BtnExportPPT.Text;
-                     BtnExportDet.Text = bO.Equals("BtnExportDet") ? bT : BtnExportDet.Text;
-                    
-                     LblTipo.Text = bO.Equals("LblTipo") ? bT : LblTipo.Text;
-                     LblCliente.Text = bO.Equals("LblCliente") ? bT : LblCliente.Text;
-                     LblFormPag.Text = bO.Equals("LblFormPag") ? bT : LblFormPag.Text;
-                     LblPptSuper.Text = bO.Equals("LblPptSuper") ? bT : LblPptSuper.Text;
-                     LbPptComerc.Text = bO.Equals("LbPptComerc") ? bT : LbPptComerc.Text;
-                     LblNumContrat.Text = bO.Equals("LblNumContrat") ? bT : LblNumContrat.Text;
-                     LblMoned.Text = bO.Equals("LblMoned") ? bT : LblMoned.Text;
-                     LblFechTRM.Text = bO.Equals("LblFechTRMMstr") ? bT : LblFechTRM.Text;
-                     LblValorTrm.Text = bO.Equals("LblValorTrm") ? bT : LblValorTrm.Text;
-                     LblEstado.Text = bO.Equals("LblEstado") ? bT : LblEstado.Text;
-                     IbtReturnEstado.ToolTip = bO.Equals("IbtReturnEstado") ? bT : IbtReturnEstado.ToolTip;
-                     LblFechAprob.Text = bO.Equals("LblFechAprob") ? bT : LblFechAprob.Text;
-                     IbtDesaprobar.ToolTip = bO.Equals("IbtDesaprobar") ? bT : IbtDesaprobar.ToolTip;
-                     LblFechEntreg.Text = bO.Equals("LblFechEntreg") ? bT : LblFechEntreg.Text;
-                     LblFechValidez.Text = bO.Equals("LblFechValidez") ? bT : LblFechValidez.Text;
-                     LblFechEntregTrab.Text = bO.Equals("LblFechEntregTrab") ? bT : LblFechEntregTrab.Text;
-                     LblTipoSol.Text = bO.Equals("LblTipoSol") ? bT : LblTipoSol.Text;
-                     RdbSinDanOcul.Text = bO.Equals("RdbSinDanOcul") ? bT : RdbSinDanOcul.Text;
-                     RdbDanOcul.Text = bO.Equals("RdbDanOcul") ? bT : RdbDanOcul.Text;
-                     LblSubTtl.Text = bO.Equals("LblSubTtl") ? bT : LblSubTtl.Text;
-                     LblImpuest.Text = bO.Equals("LblImpuest") ? bT : LblImpuest.Text;
-                     LblTotal.Text = bO.Equals("LblTotal") ? bT : LblTotal.Text;
-                     LblAjusVent.Text = bO.Equals("LblAjusVent") ? bT : LblAjusVent.Text;
-                     LblMotvAjust.Text = bO.Equals("LblMotvAjust") ? bT : LblMotvAjust.Text;
-                     LblVlrRecurso.Text = bO.Equals("LblVlrRecurso") ? bT : LblVlrRecurso.Text;
-                     lblVlrMnObr.Text = bO.Equals("lblVlrMnObr") ? bT : lblVlrMnObr.Text;
-                     CkbAplicImpuesto.Text = bO.Equals("CkbAplicImpuesto") ? bT : CkbAplicImpuesto.Text;
-                     LblObserv.Text = bO.Equals("LblObserv") ? bT : LblObserv.Text;
-                     LblGarant.Text = bO.Equals("LblGarant") ? bT : LblGarant.Text;
-                     LblGanacInter.Text = bO.Equals("LblGanacInter") ? bT : LblGanacInter.Text;
-                     LblGanacNacional.Text = bO.Equals("LblGanacNacional") ? bT : LblGanacNacional.Text;
-                     //******************************* DETALLE DET1*****************************
-                     LblTitDetalleGrl.Text = bO.Equals("LblTitDetalleGrl") ? bT : LblTitDetalleGrl.Text;
-                     RdbDet1BuqAll.Text = bO.Equals("RdbDet1BuqAll") ? "&nbsp" + bT : RdbDet1BuqAll.Text;
-                     IbtAprDet1All.ToolTip = bO.Equals("IbtAprDet1All") ? bT : IbtAprDet1All.ToolTip;
-                     IbtDesAprDet1All.ToolTip = bO.Equals("IbtDesAprDet1All") ? bT : IbtDesAprDet1All.ToolTip;
-                     RdbDet1BuqOT.Text = bO.Equals("RdbDet1BuqOT") ? "&nbsp" + bT : RdbDet1BuqOT.Text;
-                     RdbDet1BuqRte.Text = bO.Equals("RdbDet1BuqRte") ? "&nbsp" + bT : RdbDet1BuqRte.Text;
-                     RdbDet1BuqSvc.Text = bO.Equals("RdbDet1BuqSvc") ? "&nbsp" + bT : RdbDet1BuqSvc.Text;
-                     CkbAplicOT.Text = bO.Equals("CkbAplicOT") ? "&nbsp" + bT : CkbAplicOT.Text;
-                     IbtConsultarDet1.ToolTip = bO.Equals("IbtConsultarTTMst") ? bT : IbtConsultarDet1.ToolTip;
-                     IbtBusqueda.ToolTip = bO.Equals("IbtConsultarTTMst") ? bT : IbtBusqueda.ToolTip;
-                     GrdDet1.EmptyDataText = bO.Equals("SinRegistros") ? bT : GrdDet1.EmptyDataText;
-                     GrdDet1.Columns[2].HeaderText = bO.Equals("GrdAprob") ? bT : GrdDet1.Columns[2].HeaderText;
-                     GrdDet1.Columns[4].HeaderText = bO.Equals("GrdRef") ? bT : GrdDet1.Columns[4].HeaderText;
-                     GrdDet1.Columns[5].HeaderText = bO.Equals("GrdDescSn") ? bT : GrdDet1.Columns[5].HeaderText;
-                     GrdDet1.Columns[6].HeaderText = bO.Equals("GrdCantSol") ? bT : GrdDet1.Columns[6].HeaderText;
-                     GrdDet1.Columns[7].HeaderText = bO.Equals("GrdCantReal") ? bT : GrdDet1.Columns[7].HeaderText;
-                     GrdDet1.Columns[8].HeaderText = bO.Equals("GrdVlrUnd") ? bT : GrdDet1.Columns[8].HeaderText;
-                     GrdDet1.Columns[9].HeaderText = bO.Equals("GrdUtili") ? bT : GrdDet1.Columns[9].HeaderText;
-                     GrdDet1.Columns[10].HeaderText = bO.Equals("GrdCostV") ? bT : GrdDet1.Columns[10].HeaderText;
-                     GrdDet1.Columns[11].HeaderText = bO.Equals("GrdUndMed") ? bT : GrdDet1.Columns[11].HeaderText;
-                     GrdDet1.Columns[12].HeaderText = bO.Equals("GrdUndComp") ? bT : GrdDet1.Columns[12].HeaderText;
-                     GrdDet1.Columns[13].HeaderText = bO.Equals("GrdMon") ? bT : GrdDet1.Columns[13].HeaderText;
-                     GrdDet1.Columns[14].HeaderText = bO.Equals("GrdVlrMon") ? bT : GrdDet1.Columns[14].HeaderText;
-                     GrdDet1.Columns[15].HeaderText = bO.Equals("GrdPorcImp") ? bT : GrdDet1.Columns[15].HeaderText;
-                     GrdDet1.Columns[16].HeaderText = bO.Equals("GrdVlrConImp") ? bT : GrdDet1.Columns[16].HeaderText;
-                     GrdDet1.Columns[18].HeaderText = bO.Equals("GrdTimEntrD") ? bT : GrdDet1.Columns[18].HeaderText;
-                     GrdDet1.Columns[19].HeaderText = bO.Equals("RdbDet1BuqRte") ? bT : GrdDet1.Columns[19].HeaderText;
-                     GrdDet1.Columns[20].HeaderText = bO.Equals("RdbDet1BuqOT") ? bT : GrdDet1.Columns[20].HeaderText;
-                     GrdDet1.Columns[21].HeaderText = bO.Equals("RdbDet1BuqSvc") ? bT : GrdDet1.Columns[21].HeaderText;
-                     if (bO.Equals("placeholder"))
-                     { TxtBusqueda.Attributes.Add("placeholder", bT); TxtBusqDet1.Attributes.Add("placeholder", bT); TxtModalBusq.Attributes.Add("placeholder", bT); }
-                     //**************************************** Busqueda //****************************************
-                     IbtCerrarBusq.ToolTip = bO.Equals("CerrarVentana") ? bT : IbtCerrarBusq.ToolTip;
-                     LblBusqueda.Text = bO.Equals("MstrLblBusq") ? bT + ":" : LblBusqueda.Text;
-                     LblTitOpcBusqueda.Text = bO.Equals("LblTitOTOpcBusqueda") ? bT : LblTitOpcBusqueda.Text;
-                     RdbBusqGnrlPpt.Text = bO.Equals("Caption") ? bT + ":" : RdbBusqGnrlPpt.Text;
-                     RdbBusqGnrlHk.Text = bO.Equals("RdbBusqGnrlHk") ? bT + ":" : RdbBusqGnrlHk.Text;
-                     RdbBusqGnrlOT.Text = bO.Equals("RdbDet1BuqOT") ? bT + ":" : RdbBusqGnrlOT.Text;
-                     RdbBusqGnrlRte.Text = bO.Equals("RdbDet1BuqRte") ? bT + ":" : RdbBusqGnrlRte.Text;
-                     GrdBusq.EmptyDataText = bO.Equals("SinRegistros") ? bT : GrdBusq.EmptyDataText;
-                     GrdBusq.Columns[1].HeaderText = bO.Equals("LblNumPpt") ? bT : GrdBusq.Columns[1].HeaderText;
-                     GrdBusq.Columns[2].HeaderText = bO.Equals("RdbBusqGnrlHk") ? bT : GrdBusq.Columns[2].HeaderText;
-                     GrdBusq.Columns[3].HeaderText = bO.Equals("GrdSnElem") ? bT : GrdBusq.Columns[3].HeaderText;
-                     GrdBusq.Columns[5].HeaderText = bO.Equals("LblCliente") ? bT : GrdBusq.Columns[5].HeaderText;
-                     GrdBusq.Columns[6].HeaderText = bO.Equals("LblEstado") ? bT : GrdBusq.Columns[6].HeaderText;
-                     //**************************************** Parametrizacion Condicion****************************************
-                     IbtClseCondic.ToolTip = bO.Equals("CerrarVentana") ? bT : IbtClseCondic.ToolTip;
-                     LblTitCondiciones.Text = bO.Equals("BtnEditCondicTT") ? bT : LblTitCondiciones.Text;
-                     LblCondTiempEntreg.Text = bO.Equals("LblCondTiempEntreg") ? bT : LblCondTiempEntreg.Text;
-                     LblCondTiempEntregPpt.Text = bO.Equals("LblCondTiempEntreg") ? bT : LblCondTiempEntregPpt.Text;
-                     LblCondFormPago.Text = bO.Equals("LblCondFormPago") ? bT : LblCondFormPago.Text;
-                     LblCondFormPagoPpt.Text = bO.Equals("LblCondFormPago") ? bT : LblCondFormPagoPpt.Text;
-                     LblCondDanoOcult.Text = bO.Equals("LblCondDanoOcult") ? bT : LblCondDanoOcult.Text;
-                     LblCondDanoOcultPpt.Text = bO.Equals("LblCondDanoOcult") ? bT : LblCondDanoOcultPpt.Text;
-                     LblCondGarant.Text = bO.Equals("LblCondGarant") ? bT : LblCondGarant.Text;
-                     LblCondGarantPpt.Text = bO.Equals("LblCondGarant") ? bT : LblCondGarantPpt.Text;
-                     BtnUpdateCond.Text = bO.Equals("BtnUpdateCond") ? bT : BtnUpdateCond.Text;
-                     BtnUpdateCondPpt.Text = bO.Equals("BtnUpdateCondPpt") ? bT : BtnUpdateCondPpt.Text;
-                     //**************************************** Alerta Modal ****************************************
-                     LblTituloModal.Text = bO.Equals("TitMensjMdlMstr") ? bT : LblTituloModal.Text;
-                     BtnSiModl.Text = bO.Equals("BtnSiMdlMstr") ? bT : BtnSiModl.Text;
-                     //**************************************** Panel PN no encontrados en la valorización ****************************************
-                     IbtClosePNoValorizado.ToolTip = bO.Equals("CerrarVentana") ? bT : IbtClosePNoValorizado.ToolTip;
-                     LblTitEleNoValorizado.Text = bO.Equals("LblTitEleNoValorizado") ? bT : LblTitEleNoValorizado.Text;
-                     GrdPnNoValorizado.EmptyDataText = bO.Equals("SinRegistros") ? bT : GrdPnNoValorizado.EmptyDataText;
-                     GrdPnNoValorizado.Columns[0].HeaderText = bO.Equals("RdbDet1BuqRte") ? bT : GrdPnNoValorizado.Columns[0].HeaderText;
-                     GrdPnNoValorizado.Columns[1].HeaderText = bO.Equals("RdbDet1BuqOT") ? bT : GrdPnNoValorizado.Columns[1].HeaderText;
-                     GrdPnNoValorizado.Columns[2].HeaderText = bO.Equals("GrdRef") ? bT : GrdPnNoValorizado.Columns[2].HeaderText;
-                     GrdPnNoValorizado.Columns[4].HeaderText = bO.Equals("GrdFecRva") ? bT : GrdPnNoValorizado.Columns[4].HeaderText;
-                     GrdPnNoValorizado.Columns[5].HeaderText = bO.Equals("GrdCreaPN") ? bT : GrdPnNoValorizado.Columns[5].HeaderText;
-                     GrdPnNoValorizado.Columns[6].HeaderText = bO.Equals("GrdFechNotf") ? bT : GrdPnNoValorizado.Columns[6].HeaderText;
-                     GrdPnNoValorizado.Columns[7].HeaderText = bO.Equals("GrdFechValoriza") ? bT : GrdPnNoValorizado.Columns[7].HeaderText;
-                     //**************************************** Panel PN y Aeronaves a Reparar ****************************************
-                     IbtClosDetElemHK.ToolTip = bO.Equals("CerrarVentana") ? bT : IbtClosDetElemHK.ToolTip;
-                     GrdElementos.Columns[0].HeaderText = bO.Equals("FiltroMst") ? bT : GrdElementos.Columns[0].HeaderText;
-                     GrdElementos.Columns[3].HeaderText = bO.Equals("GrdDescSn") ? bT : GrdElementos.Columns[3].HeaderText;
-                     GrdAeronave.Columns[1].HeaderText = bO.Equals("GrdAerove") ? bT : GrdAeronave.Columns[1].HeaderText;
-                     GrdAeronave.Columns[2].HeaderText = bO.Equals("GrdModel") ? bT : GrdAeronave.Columns[2].HeaderText;
-                     GrdAeronave.Columns[3].HeaderText = bO.Equals("GrdDesMod") ? bT : GrdAeronave.Columns[3].HeaderText;
-                     //**************************************** Modal Asignar PN ****************************************
-                     RdbMOdalBusqDesc.Text = bO.Equals("GrdDescSn") ? bT : RdbMOdalBusqDesc.Text;
-                     LblModalBusq.Text = bO.Equals("MstrLblBusq") ? bT : LblModalBusq.Text;
-                     IbtModalBusq.ToolTip = bO.Equals("IbtConsultarTTMst") ? bT : IbtModalBusq.ToolTip;
-                     BtnCloseModalBusqPN.Text = bO.Equals("BtnCerrarMst") ? bT : BtnCloseModalBusqPN.Text;
-                     GrdModalBusqPN.EmptyDataText = bO.Equals("SinRegistros") ? bT : GrdModalBusqPN.EmptyDataText;
-                     GrdModalBusqPN.Columns[3].HeaderText = bO.Equals("GrdDescSn") ? bT : GrdModalBusqPN.Columns[3].HeaderText;
-                     //**************************************** Panel servicios ****************************************
-                     LblTitOt.Text = bO.Equals("BtnDetalle") ? bT : LblTitOt.Text;
-                     GrdServicios.Columns[0].HeaderText = bO.Equals("FiltroMst") ? bT : GrdServicios.Columns[0].HeaderText;
-                     GrdServicios.Columns[2].HeaderText = bO.Equals("BtnDetalle") ? bT : GrdServicios.Columns[2].HeaderText;
-                     GrdServicios.Columns[4].HeaderText = bO.Equals("RdbDet1BuqOT") ? bT : GrdServicios.Columns[4].HeaderText;
-                     GrdServicios.Columns[5].HeaderText = bO.Equals("RdbDet1BuqRte") ? bT : GrdServicios.Columns[5].HeaderText;
-                     GrdServicios.Columns[6].HeaderText = bO.Equals("GrdExtern") ? bT : GrdServicios.Columns[6].HeaderText;
-                     //****************************************  Partes sugeridos ****************************************
-                     LblTitPnSugerido.Text = bO.Equals("LblTitPnSugerido") ? bT : LblTitPnSugerido.Text;
-                     GrdPnSugerd.EmptyDataText = bO.Equals("SinRegistros") ? bT : GrdPnSugerd.EmptyDataText;
-                     GrdPnSugerd.Columns[1].HeaderText = bO.Equals("GrdDescSn") ? bT : GrdPnSugerd.Columns[1].HeaderText;
-                     GrdPnSugerd.Columns[2].HeaderText = bO.Equals("GrdCantSN") ? bT : GrdPnSugerd.Columns[2].HeaderText;
-                     LblTitDetalleMH.Text = bO.Equals("lblVlrMnObr") ? bT : LblTitDetalleMH.Text;
-                     GrdMO.EmptyDataText = bO.Equals("SinRegistros") ? bT : GrdMO.EmptyDataText;
-                     GrdMO.Columns[0].HeaderText = bO.Equals("GrdMOLic") ? bT : GrdMO.Columns[0].HeaderText;
-                     GrdMO.Columns[1].HeaderText = bO.Equals("GrdDescSn") ? bT : GrdMO.Columns[1].HeaderText;
-                     GrdMO.Columns[2].HeaderText = bO.Equals("GrdEstmd") ? bT : GrdMO.Columns[2].HeaderText;
-                     GrdMO.Columns[3].HeaderText = bO.Equals("GrdVlor") ? bT : GrdMO.Columns[3].HeaderText;
-                     //**************************************** Panel Asignar trabajos masivamente  ****************************************
-                     LblTitAsigSvcMasivo.Text = bO.Equals("LblTitAsigSvcMasivo") ? bT : LblTitAsigSvcMasivo.Text;
-                     BtnAsigSvcMasivo.Text = bO.Equals("LblAsigMstr") ? bT : BtnAsigSvcMasivo.Text;
-                     IbtClosAsigSvcMasivo.ToolTip = bO.Equals("CerrarVentana") ? bT : IbtClosAsigSvcMasivo.ToolTip;
-                     GrdSvcsMasivo.EmptyDataText = bO.Equals("SinRegistros") ? bT : GrdSvcsMasivo.EmptyDataText;
-                     GrdSvcsMasivo.Columns[1].HeaderText = bO.Equals("RdbDet1BuqRte") ? bT : GrdSvcsMasivo.Columns[1].HeaderText;
-                     GrdSvcsMasivo.Columns[2].HeaderText = bO.Equals("RdbDet1BuqOT") ? bT : GrdSvcsMasivo.Columns[2].HeaderText;
-                     GrdSvcsMasivo.Columns[3].HeaderText = bO.Equals("RdbDet1BuqSvc") ? bT : GrdSvcsMasivo.Columns[4].HeaderText;
-                     GrdSvcsMasivo.Columns[4].HeaderText = bO.Equals("GrdDocNro") ? bT : GrdSvcsMasivo.Columns[5].HeaderText;
-                     GrdSvcsMasivo.Columns[5].HeaderText = bO.Equals("GrdCodSvc") ? bT : GrdSvcsMasivo.Columns[4].HeaderText;
-                     GrdSvcsMasivo.Columns[6].HeaderText = bO.Equals("GrdSvcPpl") ? bT : GrdSvcsMasivo.Columns[6].HeaderText;
-                     //**************************************** Plantilla Masiva  ****************************************
-                     LblTitPlntllMasiv.Text = bO.Equals("LblTitPlntllMasiv") ? bT : LblTitPlntllMasiv.Text;
-                     IbtGuardarCargaMax.ToolTip = tbl["Objeto"].ToString().Trim().Equals("IbtGuardarCargaMax") ? tbl["Texto"].ToString().Trim() : IbtGuardarCargaMax.ToolTip;
-                     IbtCerrarSubMaxivo.ToolTip = bO.Equals("CerrarVentana") ? bT : IbtCerrarSubMaxivo.ToolTip;
-                     GrdCargaMax.EmptyDataText = bO.Equals("SinRegistros") ? bT : GrdCargaMax.EmptyDataText;
-                     GrdCargaMax.Columns[1].HeaderText = bO.Equals("GrdTipoElem") ? bT : GrdCargaMax.Columns[1].HeaderText;
-                     GrdCargaMax.Columns[3].HeaderText = bO.Equals("GrdRef") ? bT : GrdCargaMax.Columns[3].HeaderText;
-                     GrdCargaMax.Columns[4].HeaderText = bO.Equals("GrdDescSn") ? bT : GrdCargaMax.Columns[4].HeaderText;
-                     GrdCargaMax.Columns[5].HeaderText = bO.Equals("GrdCantSN") ? bT : GrdCargaMax.Columns[5].HeaderText;
-                     GrdCargaMax.Columns[6].HeaderText = bO.Equals("GrdUndMed") ? bT : GrdCargaMax.Columns[6].HeaderText;
-                     GrdCargaMax.Columns[7].HeaderText = bO.Equals("GrdUndComp") ? bT : GrdCargaMax.Columns[7].HeaderText;
-                     GrdCargaMax.Columns[8].HeaderText = bO.Equals("GrdUndSist") ? bT : GrdCargaMax.Columns[8].HeaderText;
-                     LblTitPnNoExiste.Text = bO.Equals("LblTitPnNoExiste") ? bT : LblTitPnNoExiste.Text;
-                     GrdPnNew.EmptyDataText = bO.Equals("SinRegistros") ? bT : GrdPnNew.EmptyDataText;
-                     GrdPnNew.Columns[2].HeaderText = bO.Equals("GrdDescSn") ? bT : GrdPnNew.Columns[2].HeaderText;
-                     GrdPnNew.Columns[3].HeaderText = bO.Equals("GrdCantSN") ? bT : GrdPnNew.Columns[3].HeaderText;
-                     LblTitIncosistnc.Text = bO.Equals("LblTitIncosistnc") ? bT : LblTitIncosistnc.Text;
-                     GrdInconsist.EmptyDataText = bO.Equals("SinRegistros") ? bT : GrdInconsist.EmptyDataText;
-                     GrdInconsist.Columns[1].HeaderText = bO.Equals("GrdRef") ? bT : GrdInconsist.Columns[1].HeaderText;
-                     GrdInconsist.Columns[3].HeaderText = bO.Equals("GrdDescSn") ? bT : GrdInconsist.Columns[3].HeaderText;
-                     GrdInconsist.Columns[4].HeaderText = bO.Equals("GrdCantSN") ? bT : GrdInconsist.Columns[4].HeaderText;
-                     GrdInconsist.Columns[5].HeaderText = bO.Equals("GrdUndComp") ? bT : GrdInconsist.Columns[5].HeaderText;
-                     GrdInconsist.Columns[6].HeaderText = bO.Equals("GrdUndSist") ? bT : GrdInconsist.Columns[6].HeaderText;
-                     //**************************************** Imprimir  ****************************************
-                     LblTitImpresion.Text = bO.Equals("LblTitImpresionMstr") ? bT : LblTitImpresion.Text;
-                     IbtCerrarImpr.ToolTip = bO.Equals("CerrarVentana") ? bT : IbtCerrarImpr.ToolTip;
-                     BtnImprPpal.Text = bO.Equals("BtnImprPpal") ? bT : BtnImprPpal.Text;
-                     BtnImprDet.Text = bO.Equals("LblTitDetalleGrl") ? bT : BtnImprDet.Text;
-                     //**************************************** ALERTAS  ****************************************
-                     LblTitAlrt.Text = bO.Equals("LblTitAlrt") ? bT : LblTitAlrt.Text;
-                     LblTitAlertaOTDuplicadas.Text = bO.Equals("LblTitAlertaOTDuplicadas") ? bT : LblTitAlertaOTDuplicadas.Text;
-                     GrdAlrtOtDuplicada.EmptyDataText = bO.Equals("SinRegistros") ? bT : GrdAlrtOtDuplicada.EmptyDataText;
-                     GrdAlrtOtDuplicada.Columns[0].HeaderText = bO.Equals("LblNumPpt") ? bT : GrdAlrtOtDuplicada.Columns[0].HeaderText;
-                     GrdAlrtOtDuplicada.Columns[1].HeaderText = bO.Equals("RdbDet1BuqOT") ? bT : GrdAlrtOtDuplicada.Columns[1].HeaderText;
-                     LblTitAlertaSinDetAprob.Text = bO.Equals("LblTitAlertaSinDetAprob") ? bT : LblTitAlertaSinDetAprob.Text;
-                     GrdAlrtDetSinAprb.EmptyDataText = bO.Equals("SinRegistros") ? bT : GrdAlrtDetSinAprb.EmptyDataText;
-                     GrdAlrtDetSinAprb.Columns[1].HeaderText = bO.Equals("LblNumPpt") ? bT : GrdAlrtDetSinAprb.Columns[1].HeaderText;
-                     BtnCerrarAlerta.Text = bO.Equals("BtnCerrarMst") ? bT : BtnCerrarAlerta.Text;
-                 }
-                 DataRow[] Result = Idioma.Select("Objeto= 'OnClRegresarEstado'");
-                 foreach (DataRow row in Result) { IbtReturnEstado.OnClientClick = string.Format("return confirm('" + row["Texto"].ToString().Trim() + "');"); }
-
-                 Result = Idioma.Select("Objeto= 'OnClDesaprobarPPT'");
-                 foreach (DataRow row in Result) { IbtDesaprobar.OnClientClick = string.Format("return confirm('" + row["Texto"].ToString().Trim() + "');"); }
-
-                 Result = Idioma.Select("Objeto= 'OnClGnrNotifc'");
-                 foreach (DataRow row in Result)
-                 {
-                     BtnNotfPCP.OnClientClick = "return confirm('" + row["Texto"].ToString().Trim() + "');";
-                     BtnNotfLog.OnClientClick = "return confirm('" + row["Texto"].ToString().Trim() + "');";
-                     BtnNotfAprob.OnClientClick = "return confirm('" + row["Texto"].ToString().Trim() + "');";
-                     BtnNotfCumpld.OnClientClick = "return confirm('" + row["Texto"].ToString().Trim() + "');";
-                     BtnNotfCancel.OnClientClick = "return confirm('" + row["Texto"].ToString().Trim() + "');";
-                     BtnNotfDevolc.OnClientClick = "return confirm('" + row["Texto"].ToString().Trim() + "');";
-                     BtnNotfNoAprob.OnClientClick = "return confirm('" + row["Texto"].ToString().Trim() + "');";
-                 }
-
-                 Result = Idioma.Select("Objeto= 'MensConfEli'");
-                 foreach (DataRow row in Result) { BtnEliminar.OnClientClick = "return confirm('" + row["Texto"].ToString().Trim() + "');"; }
-
-                 Result = Idioma.Select("Objeto= 'BtnAsigSvcMasivoOnCl'");
-                 foreach (DataRow row in Result) { BtnAsigSvcMasivo.OnClientClick = "return confirm('" + row["Texto"].ToString().Trim() + "');"; }
-
-                 Result = Idioma.Select("Objeto= 'GuardarCargaMaxClientClick'");
-                 foreach (DataRow row in Result) { IbtGuardarCargaMax.OnClientClick = string.Format("return confirm('" + row["Texto"].ToString().Trim() + "');"); }
-
-                 Result = Idioma.Select("Objeto= 'IbtAprDet1AllOnCl'");
-                 foreach (DataRow row in Result) { IbtAprDet1All.OnClientClick = string.Format("return confirm('" + row["Texto"].ToString().Trim() + "');"); }
-
-                 Result = Idioma.Select("Objeto= 'IbtDesAprDet1AllOnCl'");
-                 foreach (DataRow row in Result) { IbtDesAprDet1All.OnClientClick = string.Format("return confirm('" + row["Texto"].ToString().Trim() + "');"); }
-
-                 sqlCon.Close();
-                 ViewState["TablaIdioma"] = Idioma;
-             }
-         */
+            //***************************************** String ****************************************
+            string S_Ref = Trdctr.Mensaje("GrdDet1.GrdRef").Trim();
+            string S_Desc = Trdctr.Mensaje("GrdDet1.GrdDescSn").Trim();
+            string S_UnMd = Trdctr.Mensaje("GrdDet1.GrdUndMed").Trim();
+            string S_UnCp = Trdctr.Mensaje("GrdDet1.GrdUndComp").Trim();
+            string S_Rte = Trdctr.Mensaje("RdbDet1BuqRte").Trim();
+            string S_OT = Trdctr.Mensaje("RdbDet1BuqOT").Trim();
+            string S_Svc = Trdctr.Mensaje("RdbDet1BuqSvc").Trim();
+            string S_SinRg = Trdctr.Mensaje("SinRegistros").Trim();
+            string S_LblBsq = Trdctr.Mensaje("MstrLblBusq").Trim();
+            string S_CrMs = Trdctr.Mensaje("BtnCerrarMst").Trim();
+            string S_CntSN = Trdctr.Mensaje("GrdCantSN").Trim();
+            string S_AsgMst = Trdctr.Mensaje("LblAsigMstr").Trim();
+            //***************************************** GRID Detalle ****************************************
+            string S_Filt = Trdctr.Mensaje("FiltroMst");
+            var Gr_Rc = Trdctr.BuscarColumna(GrdServicios, "Fil"); if (Gr_Rc != null) Gr_Rc.HeaderText = S_Filt;
+            var Gr_EF = Trdctr.BuscarColumna(GrdElementos, "Fil"); if (Gr_EF != null) Gr_EF.HeaderText = S_Filt;
+            var Gr_EA = Trdctr.BuscarColumna(GrdAeronave, "Fil"); if (Gr_EA != null) Gr_EA.HeaderText = S_Filt;
+            GrdDet1.EmptyDataText = S_SinRg;
+            GrdDet1.Columns[19].HeaderText = S_Rte;
+            GrdDet1.Columns[20].HeaderText = S_OT;
+            GrdDet1.Columns[21].HeaderText = S_Svc;
+            //**************************************** Busqueda //****************************************
+            LblBusqueda.Text = S_LblBsq;
+            RdbBusqGnrlPpt.Text = ViewState["PageTit"].ToString();
+            RdbBusqGnrlOT.Text = S_OT;
+            RdbBusqGnrlRte.Text = S_Rte;
+            GrdBusq.EmptyDataText = S_SinRg;
+            GrdBusq.Columns[1].HeaderText = LblNumPpt.Text;
+            GrdBusq.Columns[2].HeaderText = RdbBusqGnrlHk.Text;
+            GrdBusq.Columns[5].HeaderText = LblCliente.Text;
+            GrdBusq.Columns[6].HeaderText = LblEstado.Text;
+            //**************************************** Modal Asignar PN ****************************************
+            RdbMOdalBusqDesc.Text = S_Desc;
+            LblModalBusq.Text = S_LblBsq;
+            BtnCloseModalBusqPN.Text = S_CrMs;
+            GrdModalBusqPN.EmptyDataText = S_SinRg;
+            GrdModalBusqPN.Columns[3].HeaderText = S_CntSN;
+            //**************************************** Panel servicios ****************************************
+            LblTitOt.Text = S_BtnDet;
+            GrdServicios.Columns[0].HeaderText = S_Filt;
+            GrdServicios.Columns[2].HeaderText = S_BtnDet;
+            GrdServicios.Columns[4].HeaderText = S_OT;
+            GrdServicios.Columns[5].HeaderText = S_Rte;
+            //****************************************  Partes sugeridos ****************************************     
+            GrdPnSugerd.EmptyDataText = S_SinRg;
+            GrdPnSugerd.Columns[1].HeaderText = S_Desc;
+            GrdPnSugerd.Columns[2].HeaderText = S_CntSN;
+            //LblTitDetalleMH.Text = bO.Equals("lblVlrMnObr") ? bT : LblTitDetalleMH.Text;
+            GrdMO.EmptyDataText = S_SinRg;
+            GrdMO.Columns[1].HeaderText = S_Desc;
+            //**************************************** Panel Asignar trabajos masivamente  ****************************************
+            BtnAsigSvcMasivo.Text = S_AsgMst;
+            GrdSvcsMasivo.EmptyDataText = S_SinRg;
+            GrdSvcsMasivo.Columns[1].HeaderText = S_Rte;
+            GrdSvcsMasivo.Columns[2].HeaderText = S_OT;
+            GrdSvcsMasivo.Columns[3].HeaderText = S_Svc;
+            //**************************************** Panel PN no encontrados en la valorización ****************************************
+            GrdPnNoValorizado.EmptyDataText = S_SinRg;
+            GrdPnNoValorizado.Columns[0].HeaderText = S_Rte;
+            GrdPnNoValorizado.Columns[1].HeaderText = S_OT;
+            GrdPnNoValorizado.Columns[2].HeaderText = S_Ref;
+            GrdPnNoValorizado.Columns[4].HeaderText = Trdctr.Mensaje("GrdFecRva").Trim();
+            GrdPnNoValorizado.Columns[5].HeaderText = Trdctr.Mensaje("GrdCreaPN").Trim();
+            GrdPnNoValorizado.Columns[6].HeaderText = Trdctr.Mensaje("GrdFechNotf").Trim();
+            GrdPnNoValorizado.Columns[7].HeaderText = Trdctr.Mensaje("GrdFechValoriza").Trim();
+            //**************************************** Panel PN y Aeronaves a Reparar ****************************************
+            GrdElementos.Columns[0].HeaderText = S_Filt;
+            GrdElementos.Columns[3].HeaderText = S_Desc;
+            //**************************************** Plantilla Masiva  ****************************************
+            IbtGuardarCargaMax.ToolTip = Trdctr.Mensaje("IbtGuardarCargaMax").Trim();
+            GrdCargaMax.EmptyDataText = S_SinRg;
+            GrdCargaMax.Columns[3].HeaderText = S_Ref;
+            GrdCargaMax.Columns[4].HeaderText = S_Desc;
+            GrdCargaMax.Columns[5].HeaderText = S_CntSN;
+            GrdCargaMax.Columns[6].HeaderText = S_UnMd;
+            GrdCargaMax.Columns[7].HeaderText = S_UnCp;
+            GrdPnNew.EmptyDataText = S_SinRg;
+            GrdPnNew.Columns[2].HeaderText = S_Desc;
+            GrdPnNew.Columns[3].HeaderText = S_CntSN;
+            GrdInconsist.EmptyDataText = S_SinRg;
+            GrdInconsist.Columns[1].HeaderText = S_Ref;
+            GrdInconsist.Columns[3].HeaderText = S_Desc;
+            GrdInconsist.Columns[4].HeaderText = S_CntSN;
+            GrdInconsist.Columns[5].HeaderText = S_UnCp;
+            GrdInconsist.Columns[6].HeaderText = Trdctr.Mensaje("GrdCargaMax.GrdUndSist").Trim();
+            //**************************************** Imprimir  ****************************************
+            LblTitImpresion.Text = LblTitImpresion.Text;
+            BtnImprDet.Text = BtnImprDet.Text;
+            //**************************************** ALERTAS  **************************************** 
+            GrdAlrtOtDuplicada.EmptyDataText = S_SinRg;
+            GrdAlrtOtDuplicada.Columns[0].HeaderText = LblNumPpt.Text;
+            GrdAlrtOtDuplicada.Columns[1].HeaderText = S_OT;
+            GrdAlrtDetSinAprb.EmptyDataText = S_SinRg;
+            GrdAlrtDetSinAprb.Columns[1].HeaderText = LblNumPpt.Text;
+            BtnCerrarAlerta.Text = S_CrMs;
         }
-        protected void PerfilesGrid()
+        protected void PerfilesGrid(string Vble)
         {
 
             if (!TxtFechAprob.Text.Trim().Equals(""))
             {
-                foreach (GridViewRow Row in GrdDet1.Rows)
-                {
+                foreach (GridViewRow Row in GrdDet1.Rows) if(Vble == "DetPt" || Vble == "ALL")
+                    {
                     ImageButton imgE = Row.FindControl("IbtEdit") as ImageButton;
                     if (imgE != null) { Row.Cells[0].Controls.Remove(imgE); }
                 }
-                foreach (GridViewRow Row in GrdElementos.Rows)
-                {
+                foreach (GridViewRow Row in GrdElementos.Rows) if (Vble == "DetElm")
+                    {
+                    ImageButton imgE = Row.FindControl("IbtEdit") as ImageButton;
+                    if (imgE != null) { Row.Cells[5].Controls.Remove(imgE); }
                     ImageButton imgD = Row.FindControl("IbtDelete") as ImageButton;
                     if (imgD != null) { Row.Cells[5].Controls.Remove(imgD); }
                 }
-                foreach (GridViewRow Row in GrdAeronave.Rows)
-                {
+                foreach (GridViewRow Row in GrdAeronave.Rows) if (Vble == "DetAer")
+                    {
                     ImageButton imgD = Row.FindControl("IbtDelete") as ImageButton;
                     if (imgD != null) { Row.Cells[4].Controls.Remove(imgD); }
                 }
-                foreach (GridViewRow Row in GrdServicios.Rows)
-                {
+                foreach (GridViewRow Row in GrdServicios.Rows) if (Vble == "DetSvc")
+                    {
                     ImageButton imgE = Row.FindControl("IbtEdit") as ImageButton;
                     if (imgE != null) { Row.Cells[7].Controls.Remove(imgE); }
                     ImageButton imgD = Row.FindControl("IbtDelete") as ImageButton;
@@ -446,8 +288,8 @@ namespace _77NeoWeb.Forms.MRO
             }
             else
             {
-                foreach (GridViewRow Row in GrdDet1.Rows)
-                {
+                foreach (GridViewRow Row in GrdDet1.Rows) if (Vble == "DetPt" || Vble == "ALL")
+                    {
 
                     if ((int)ViewState["VblModMS"] == 0)
                     {
@@ -460,24 +302,29 @@ namespace _77NeoWeb.Forms.MRO
                         }
                     }
                 }
-                foreach (GridViewRow Row in GrdElementos.Rows)
-                {
+                foreach (GridViewRow Row in GrdElementos.Rows) if (Vble == "DetElm" || Vble == "ALL")
+                    {
+                    if ((int)ViewState["VblModMS"] == 0)
+                    {
+                        ImageButton imgE = Row.FindControl("IbtEdit") as ImageButton;
+                        if (imgE != null) { Row.Cells[5].Controls.Remove(imgE); }
+                    }
                     if ((int)ViewState["VblEliMS"] == 0)
                     {
                         ImageButton imgD = Row.FindControl("IbtDelete") as ImageButton;
                         if (imgD != null) { Row.Cells[5].Controls.Remove(imgD); }
                     }
                 }
-                foreach (GridViewRow Row in GrdAeronave.Rows)
-                {
+                foreach (GridViewRow Row in GrdAeronave.Rows) if (Vble == "DetAer" || Vble == "ALL")
+                    {
                     if ((int)ViewState["VblEliMS"] == 0)
                     {
                         ImageButton imgD = Row.FindControl("IbtDelete") as ImageButton;
                         if (imgD != null) { Row.Cells[4].Controls.Remove(imgD); }
                     }
                 }
-                foreach (GridViewRow Row in GrdServicios.Rows)
-                {
+                foreach (GridViewRow Row in GrdServicios.Rows) if (Vble == "DetSvc" || Vble == "ALL")
+                    {
                     if ((int)ViewState["VblModMS"] == 0)
                     {
                         ImageButton imgE = Row.FindControl("IbtEdit") as ImageButton;
@@ -674,8 +521,7 @@ namespace _77NeoWeb.Forms.MRO
             DtDdlPptPpal = (DataTable)ViewState["DtDdlPptPpal"];
             DataTable PptPpl = new DataTable();
             VbCodAnt = DdlPptSuper.Text.Trim();
-            PptPpl = DtDdlPptPpal.Clone();
-            string borr = "IdCliente = " + (Cod.Trim().Equals("") ? "0" : Cod.Trim() + ""); //"IdCliente = "  + 
+            PptPpl = DtDdlPptPpal.Clone();            
             PptPpl.Rows.Add(" - ", "", 0, "");
             DataRow[] Result = DtDdlPptPpal.Select("IdCliente = " + (Cod.Trim().Equals("") ? "0" : Cod.Trim()));
             foreach (DataRow Row in Result)
@@ -1021,7 +867,6 @@ namespace _77NeoWeb.Forms.MRO
         protected void BtnSiModl_Click(object sender, EventArgs e)
         {
             Page.Title = ViewState["PageTit"].ToString().Trim();
-
             switch (ViewState["Notificacion"])
             {
                 case "APROBACION":
@@ -1040,6 +885,7 @@ namespace _77NeoWeb.Forms.MRO
                     ExportarEnc("", "ENC");// Exportar encabezado todos
                     break;
             }
+            PerfilesGrid("DetPt");
         }
         protected void BtnNoModl_Click(object sender, EventArgs e)
         {
@@ -1059,6 +905,7 @@ namespace _77NeoWeb.Forms.MRO
             }
             CheckBox ChkBoxHeader = (CheckBox)GrdServicios.HeaderRow.FindControl("ChkAll");
             ChkBoxHeader.Checked = ChkBoxHeader.Checked == false ? true : false;
+            PerfilesGrid("DetPt");
         }
         protected void BtnNotfPCP_Click(object sender, EventArgs e)
         {
@@ -1270,6 +1117,7 @@ namespace _77NeoWeb.Forms.MRO
                 return;
             }
             else { BIndDPnSinValorizar(TxtNumPpt.Text.Trim()); }
+            PerfilesGrid("DetPt");
         }
         protected void BtnNotfCumpld_Click(object sender, EventArgs e)
         {
@@ -1310,6 +1158,7 @@ namespace _77NeoWeb.Forms.MRO
                     }
                 }
             }
+            PerfilesGrid("DetPt");
         }
         protected void BtnNotfCancel_Click(object sender, EventArgs e)
         {
@@ -1350,6 +1199,7 @@ namespace _77NeoWeb.Forms.MRO
                     }
                 }
             }
+            PerfilesGrid("DetPt");
         }
         protected void BtnNotfDevolc_Click(object sender, EventArgs e)
         {
@@ -1390,6 +1240,7 @@ namespace _77NeoWeb.Forms.MRO
                     }
                 }
             }
+            PerfilesGrid("DetPt");
         }
         protected void BtnNotfNoAprob_Click(object sender, EventArgs e)
         {
@@ -1435,7 +1286,7 @@ namespace _77NeoWeb.Forms.MRO
         {
             try
             {
-                PerfilesGrid();
+                PerfilesGrid("All");
                 if (ViewState["Accion"].ToString().Equals(""))
                 {
                     GrdDet1.DataSource = null; GrdDet1.DataBind();
@@ -1601,7 +1452,7 @@ namespace _77NeoWeb.Forms.MRO
 
             try
             {
-                PerfilesGrid();
+                PerfilesGrid("ALL");
                 if (ViewState["Accion"].ToString().Equals(""))
                 {
                     ActivarBtn(false, true, false);
@@ -1774,13 +1625,14 @@ namespace _77NeoWeb.Forms.MRO
             }
         }
         protected void BtnEditCondic_Click(object sender, EventArgs e)
-        { MultVw.ActiveViewIndex = 2; Page.Title = ViewState["PageTit"].ToString().Trim(); }
+        { MultVw.ActiveViewIndex = 2; Page.Title = ViewState["PageTit"].ToString().Trim();PerfilesGrid("DetPt"); }
         protected void BtnDetalle_Click(object sender, EventArgs e)
         {
             Page.Title = ViewState["PageTit"].ToString().Trim();
             if (TxtNumPpt.Text.Trim().Equals("")) { return; }
             LblTitTrabajos.Text = Trdctr.Mensaje("Mens43PPT").Trim() + " [" + TxtCodigoPpt.Text.Trim() + "]  [" + DdlTipo.SelectedItem.Text.Trim() + "]";//Propuesta Nro:
             MultVw.ActiveViewIndex = 4;
+            PerfilesGrid("DetElm");  PerfilesGrid("DetAer"); PerfilesGrid("DetSvc");
         }
         protected void BtnConsultar_Click(object sender, EventArgs e)
         { MultVw.ActiveViewIndex = 1; Page.Title = ViewState["PageTit"].ToString().Trim(); TxtBusqueda.Text = ""; TxtBusqueda.Focus(); }
@@ -1800,6 +1652,7 @@ namespace _77NeoWeb.Forms.MRO
             ViewState["Notificacion"] = "EXPORTARPPT";
             LblTexMensjModl.Text = Trdctr.Mensaje("Mens66PPT").Trim();
             ScriptManager.RegisterStartupScript(Page, Page.GetType(), "myModal", "$('#myModal').modal();", true);
+            PerfilesGrid("DetPt");
         }
         protected void BtnExportDet_Click(object sender, EventArgs e)
         {
@@ -1867,6 +1720,7 @@ namespace _77NeoWeb.Forms.MRO
                     }
                 }
             }
+            PerfilesGrid("DetPt");
         }
         protected void DdlTipo_TextChanged(object sender, EventArgs e)
         {
@@ -1914,7 +1768,6 @@ namespace _77NeoWeb.Forms.MRO
                 return;
             }
             ActivarBtn(false, false, false);
-
             Cnx.SelecBD();
             using (SqlConnection sqlConB = new SqlConnection(Cnx.GetConex()))
             {
@@ -1946,6 +1799,7 @@ namespace _77NeoWeb.Forms.MRO
                     }
                 }
             }
+            PerfilesGrid("DetPt");
         }
         protected void IbtActualizarEstado_Click(object sender, ImageClickEventArgs e)
         {
@@ -2023,7 +1877,6 @@ namespace _77NeoWeb.Forms.MRO
                         SC.Parameters.AddWithValue("@ICC", Session["!dC!@"]);
                         try
                         {
-                            //SC.ExecuteNonQuery();
                             SqlDataReader SDR = SC.ExecuteReader();
                             if (SDR.Read())
                             {
@@ -2068,28 +1921,36 @@ namespace _77NeoWeb.Forms.MRO
                     switch (Filtro)
                     {
                         case "ALL":
-                            GrdDet1.DataSource = DtDet1All;
+                            DataTable DT = new DataTable();
+                            DT = DtDet1All.Clone();
+                            Result = DtDet1All.Select("PN<> 'N/A'");
+                            foreach (DataRow Row in Result)
+                            { DT.ImportRow(Row); }
+                            DataView DV = DT.DefaultView;
+                            DV.Sort = "Posicion ASC";
+                            DT = DV.ToTable();
+                            GrdDet1.DataSource = DT;
                             break;
                         case "PN":
-                            Result = DtDet1All.Select("PN LIKE'%" + TxtBusqDet1.Text.Trim() + "%'");
+                            Result = DtDet1All.Select("PN<> 'N/A' AND PN LIKE'%" + TxtBusqDet1.Text.Trim() + "%'");
                             foreach (DataRow Row in Result)
                             { DtDet1.ImportRow(Row); } /**/
                             GrdDet1.DataSource = DtDet1;
                             break;
                         case "OT":
-                            Result = DtDet1All.Select("CodigoOT LIKE '%" + TxtBusqDet1.Text.Trim() + "%'");
+                            Result = DtDet1All.Select("PN<> 'N/A' AND CodigoOT LIKE '%" + TxtBusqDet1.Text.Trim() + "%'");
                             foreach (DataRow Row in Result)
                             { DtDet1.ImportRow(Row); } /**/
                             GrdDet1.DataSource = DtDet1;
                             break;
                         case "RTE":
-                            Result = DtDet1All.Select("CodigoRTE LIKE '%" + TxtBusqDet1.Text.Trim() + "%'");
+                            Result = DtDet1All.Select("PN<> 'N/A' AND CodigoRTE LIKE '%" + TxtBusqDet1.Text.Trim() + "%'");
                             foreach (DataRow Row in Result)
                             { DtDet1.ImportRow(Row); } /**/
                             GrdDet1.DataSource = DtDet1;
                             break;
                         case "SVC":
-                            Result = DtDet1All.Select("DescricionServicio LIKE'%" + TxtBusqDet1.Text.Trim() + "%'");
+                            Result = DtDet1All.Select("PN<> 'N/A' AND DescricionServicio LIKE'%" + TxtBusqDet1.Text.Trim() + "%'");
                             foreach (DataRow Row in Result)
                             { DtDet1.ImportRow(Row); } /**/
                             GrdDet1.DataSource = DtDet1;
@@ -2114,7 +1975,17 @@ namespace _77NeoWeb.Forms.MRO
                             {
                                 DAB.SelectCommand = SC;
                                 DAB.Fill(DtDet1All);
-                                if (DtDet1All.Rows.Count > 0) { GrdDet1.DataSource = DtDet1All; GrdDet1.DataBind(); }
+                                if (DtDet1All.Rows.Count > 0) {
+                                    DataRow[] Result;
+                                    DataTable DT = new DataTable();
+                                    DT = DtDet1All.Clone();
+                                    Result = DtDet1All.Select("PN<> 'N/A'");
+                                    foreach (DataRow Row in Result)
+                                    { DT.ImportRow(Row); }
+                                    DataView DV = DT.DefaultView;
+                                    DV.Sort = "Posicion ASC";
+                                    DT = DV.ToTable();
+                                    GrdDet1.DataSource = DT; GrdDet1.DataBind(); }
                                 else
                                 {
                                     DtDet1All.Rows.Add(DtDet1All.NewRow());
@@ -2207,11 +2078,8 @@ namespace _77NeoWeb.Forms.MRO
 
         }
         protected void UpdateAproAll(int VlrAprob)
-        {
-            PerfilesGrid();
+        {            
             Page.Title = ViewState["PageTit"].ToString().Trim();
-
-
             if (TxtNumPpt.Text.Trim().Equals("")) { return; }
             if (!DdlTipo.Text.Trim().Equals("00001")) { return; }
             if (!TxtFechAprob.Text.Trim().Equals(""))
@@ -2264,6 +2132,7 @@ namespace _77NeoWeb.Forms.MRO
                     }
                 }
             }
+            PerfilesGrid("DetPt");
         }
         protected void IbtAprDet1All_Click(object sender, ImageClickEventArgs e)
         { UpdateAproAll(1); }
@@ -2274,7 +2143,7 @@ namespace _77NeoWeb.Forms.MRO
         protected void DdlPNRFPP_TextChanged(object sender, EventArgs e)
         {
             Page.Title = ViewState["PageTit"].ToString().Trim();
-            PerfilesGrid();
+            PerfilesGrid("DetPt");
             DataRow[] Result;
             DTPNMat = (DataTable)ViewState["DTPNMat"];
 
@@ -2311,7 +2180,7 @@ namespace _77NeoWeb.Forms.MRO
                 this.Master.SetObjMensj(Trdctr.Mensaje("Mens14PPT").Trim());//La propuesta se encuentra cumplida, cancelada, en estado devolución o marcada como no aprobada.
                 return;
             }
-            PerfilesGrid();
+            PerfilesGrid("DetPt");
 
             if (e.CommandName.Equals("AddNew"))
             {
@@ -2395,13 +2264,14 @@ namespace _77NeoWeb.Forms.MRO
         {
             ViewState["Accion"] = "";
 
-            PerfilesGrid();
+            PerfilesGrid("DetPt");
             Page.Title = ViewState["PageTit"].ToString().Trim();
 
             string VbId = GrdDet1.DataKeys[e.RowIndex].Values[0].ToString().Trim();
             string VbIdDetPropSrv = GrdDet1.DataKeys[e.RowIndex].Values[1].ToString().Trim();
             string VbIdSvc = GrdDet1.DataKeys[e.RowIndex].Values[2].ToString().Trim();
-            string VbIRpt = GrdDet1.DataKeys[e.RowIndex].Values[3].ToString().Trim();
+            //string VbIRpt = GrdDet1.DataKeys[e.RowIndex].Values[3].ToString().Trim();
+            string VbIRpt = GrdDet1.DataKeys[e.RowIndex].Values["IdReporte"].ToString().Trim();
             string VbAprbd = (GrdDet1.Rows[e.RowIndex].FindControl("CkbAprob") as CheckBox).Checked == true ? "1" : "0";
             string VbCanSol = (GrdDet1.Rows[e.RowIndex].FindControl("TxtCantSol") as TextBox).Text.Trim().Equals("") ? "0" : (GrdDet1.Rows[e.RowIndex].FindControl("TxtCantSol") as TextBox).Text.Trim();
             string VbPcUt = (GrdDet1.Rows[e.RowIndex].FindControl("TxtPorcUtld") as TextBox).Text.Trim().Equals("") ? "0" : (GrdDet1.Rows[e.RowIndex].FindControl("TxtPorcUtld") as TextBox).Text.Trim();
@@ -2470,7 +2340,7 @@ namespace _77NeoWeb.Forms.MRO
         { GrdDet1.EditIndex = -1; BIndDDet1("SELECT", TxtNumPpt.Text); ActivarBtn(true, true, true); }
         protected void GrdDet1_RowDeleting(object sender, GridViewDeleteEventArgs e)
         {
-            PerfilesGrid();
+            PerfilesGrid("DetPt");
             Page.Title = ViewState["PageTit"].ToString().Trim();
 
 
@@ -2527,7 +2397,7 @@ namespace _77NeoWeb.Forms.MRO
         {
 
 
-            PerfilesGrid();
+            PerfilesGrid("DetPt");
 
             if (e.Row.RowType == DataControlRowType.Footer)
             {
@@ -2620,7 +2490,7 @@ namespace _77NeoWeb.Forms.MRO
             }
         }
         protected void IbtCerrarBusq_Click(object sender, ImageClickEventArgs e)
-        { MultVw.ActiveViewIndex = 0; Page.Title = ViewState["PageTit"].ToString().Trim(); }
+        { MultVw.ActiveViewIndex = 0; Page.Title = ViewState["PageTit"].ToString().Trim(); PerfilesGrid("DetPt"); }
         protected void IbtBusqueda_Click(object sender, ImageClickEventArgs e)
         {
             string Filtro = "1";
@@ -2649,7 +2519,7 @@ namespace _77NeoWeb.Forms.MRO
                 BindDataDdlPptPpal(VbCodCli, "SELECT");
                 ActivarGrd(VbCodTipo);
                 Traerdatos(vbcod);
-                PerfilesGrid();
+                PerfilesGrid("ALL");
                 IbtAprDet1All.Visible = false; IbtDesAprDet1All.Visible = false;
                 if ((int)ViewState["VblIngMS"] == 1 && TxtFechAprob.Text.Equals("") && VbCodTipo.Trim().Equals("00001")) { IbtAprDet1All.Visible = true; IbtDesAprDet1All.Visible = true; }
                 ViewState["IdDetPropHk"] = "0";
@@ -2698,7 +2568,7 @@ namespace _77NeoWeb.Forms.MRO
             }
         }
         protected void IbtClseCondic_Click(object sender, ImageClickEventArgs e)
-        { MultVw.ActiveViewIndex = 0; Page.Title = ViewState["PageTit"].ToString().Trim(); }
+        { MultVw.ActiveViewIndex = 0; Page.Title = ViewState["PageTit"].ToString().Trim(); PerfilesGrid("DetPt"); }
         protected void BtnUpdateCond_Click(object sender, EventArgs e)
         {
             Cnx.SelecBD();
@@ -2721,6 +2591,7 @@ namespace _77NeoWeb.Forms.MRO
                     }
                 }
             }
+            PerfilesGrid("DetPt");
         }
         protected void BtnUpdateCondPpt_Click(object sender, EventArgs e)
         {
@@ -2751,12 +2622,11 @@ namespace _77NeoWeb.Forms.MRO
                     }
                 }
             }
+            PerfilesGrid("DetPt");
         }
         //************************** P/N no  valorizados ***********************************************
         protected void BIndDPnSinValorizar(string Opc)
         {
-
-
             Cnx.SelecBD();
             using (SqlConnection sqlConB = new SqlConnection(Cnx.GetConex()))
             {
@@ -2784,10 +2654,10 @@ namespace _77NeoWeb.Forms.MRO
             }
         }
         protected void IbtClosePNoValorizado_Click(object sender, ImageClickEventArgs e)
-        { MultVw.ActiveViewIndex = 0; Page.Title = ViewState["PageTit"].ToString().Trim(); }
+        { MultVw.ActiveViewIndex = 0; Page.Title = ViewState["PageTit"].ToString().Trim(); PerfilesGrid("DetPt"); }
         //************************** Detalle Elementos / trabajos ***********************************************
         protected void IbtClosDetElemHK_Click(object sender, ImageClickEventArgs e)
-        { MultVw.ActiveViewIndex = 0; Page.Title = ViewState["PageTit"].ToString().Trim(); }
+        { MultVw.ActiveViewIndex = 0; Page.Title = ViewState["PageTit"].ToString().Trim(); PerfilesGrid("DetPt"); }
         protected void BindElementosRepa(string Accion)
         {
             if (Accion.Equals("UPDATE"))
@@ -2826,7 +2696,7 @@ namespace _77NeoWeb.Forms.MRO
         protected void GrdElementos_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             Page.Title = ViewState["PageTit"].ToString().Trim();
-            PerfilesGrid();
+            PerfilesGrid("DetElm");
 
 
             if (e.CommandName.Equals("Filter"))// filtra solo los servicios del PN
@@ -2924,11 +2794,51 @@ namespace _77NeoWeb.Forms.MRO
                 }
             }
         }
+        protected void GrdElementos_RowEditing(object sender, GridViewEditEventArgs e)
+        { ViewState["Accion"] = "Editar"; GrdElementos.EditIndex = e.NewEditIndex; BindElementosRepa("SEL"); }
+        protected void GrdElementos_RowUpdating(object sender, GridViewUpdateEventArgs e)
+        {
+            ViewState["Accion"] = "";
+
+            string S_SN = (GrdElementos.Rows[e.RowIndex].FindControl("TxtSN") as TextBox).Text.Trim(); 
+            string S_Id = GrdElementos.DataKeys[e.RowIndex].Values["IdDetPropHk"].ToString(); // index
+            Cnx.SelecBD();
+            using (SqlConnection sqlCon = new SqlConnection(Cnx.GetConex()))
+            {
+                sqlCon.Open();
+                using (SqlTransaction Transac = sqlCon.BeginTransaction())
+                {
+                    string VBQuery = "EXEC SP_TablasMRO 7,'',@Us,'','',@Sn,'','','UPDATE','',@PP,0,@Id,0,0,@ICC,'01-01-1','02-01-1','03-01-1'";
+                    using (SqlCommand SC = new SqlCommand(VBQuery, sqlCon, Transac))
+                    {
+                        try
+                        {                           
+                            SC.Parameters.AddWithValue("@Us", Session["C77U"].ToString()); 
+                            SC.Parameters.AddWithValue("@Sn", S_SN);
+                            SC.Parameters.AddWithValue("@PP", TxtNumPpt.Text.Trim());
+                            SC.Parameters.AddWithValue("@Id", S_Id);
+                            SC.Parameters.AddWithValue("@ICC", Session["!dC!@"]);
+                            var Mensj = SC.ExecuteScalar();
+                            if (!Mensj.ToString().Trim().Equals(""))
+                            {
+                                this.Master.SetObjMensj(Trdctr.Mensaje(Mensj.ToString().Trim()));
+                                Transac.Rollback();
+                                return;
+                            }
+                            Transac.Commit();
+                            GrdElementos.EditIndex = -1;
+                            BindElementosRepa("UPDATE");
+                        }
+                        catch (Exception) { Transac.Rollback(); }
+                    }
+                }
+            }
+        }
+        protected void GrdElementos_RowCancelingEdit(object sender, GridViewCancelEditEventArgs e)
+        { ViewState["Accion"] = ""; GrdElementos.EditIndex = -1; BindElementosRepa("SEL"); }
         protected void GrdElementos_RowDeleting(object sender, GridViewDeleteEventArgs e)
         {
-            PerfilesGrid();
-
-
+            PerfilesGrid("DetElm");
             string VbId = GrdElementos.DataKeys[e.RowIndex].Value.ToString();
             Cnx.SelecBD();
             using (SqlConnection sqlCon = new SqlConnection(Cnx.GetConex()))
@@ -2962,10 +2872,8 @@ namespace _77NeoWeb.Forms.MRO
         }
         protected void GrdElementos_RowDataBound(object sender, GridViewRowEventArgs e)
         {
-
-
-            PerfilesGrid();
-
+            PerfilesGrid("DetElm");
+            DataRowView DRV = e.Row.DataItem as DataRowView;
             if (e.Row.RowType == DataControlRowType.Footer)
             {
                 ImageButton IbtAddNew = (e.Row.FindControl("IbtAddNew") as ImageButton);
@@ -2973,15 +2881,29 @@ namespace _77NeoWeb.Forms.MRO
                 ImageButton IbtPN = (e.Row.FindControl("IbtPN") as ImageButton);
                 IbtPN.ToolTip = Trdctr.Mensaje("IbtPNTT").Trim();
             }
+            if ((e.Row.RowState & DataControlRowState.Edit) > 0)
+            {
+                ImageButton IbtUpdate = (e.Row.FindControl("IbtUpdate") as ImageButton);
+                IbtUpdate.ToolTip = Trdctr.Mensaje("IbtUpdate").Trim();
+
+                ImageButton IbtCancel = (e.Row.FindControl("IbtCancel") as ImageButton);
+                IbtCancel.ToolTip = Trdctr.Mensaje("IbtCancel").Trim();                
+                TextBox TxtSN = (e.Row.FindControl("TxtSN") as TextBox);
+                if (!DRV["IdentificadorElem"].ToString().Equals("SN")) { TxtSN.Enabled = false; TxtSN.ToolTip= Trdctr.Mensaje("Mens69PPT").Trim(); }
+            }
             if (e.Row.RowType == DataControlRowType.DataRow)
             {
 
                 ImageButton IbtFilter = (e.Row.FindControl("IbtFilter") as ImageButton);
                 ImageButton imgD = e.Row.FindControl("IbtDelete") as ImageButton;
-
                 if (IbtFilter != null)
                 {
                     IbtFilter.ToolTip = Trdctr.Mensaje("FiltroMst").Trim();
+                }
+                ImageButton imgE = e.Row.FindControl("IbtEdit") as ImageButton;
+                if (imgE != null)
+                {
+                    imgE.ToolTip = Trdctr.Mensaje("IbtEdit").Trim();
                 }
                 if (imgD != null)
                 {
@@ -3028,7 +2950,7 @@ namespace _77NeoWeb.Forms.MRO
         protected void GrdAeronave_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             Page.Title = ViewState["PageTit"].ToString().Trim();
-            PerfilesGrid();
+            PerfilesGrid("DetAer");
 
 
             if (e.CommandName.Equals("Filter"))// filtra solo los servicios del PN
@@ -3120,7 +3042,7 @@ namespace _77NeoWeb.Forms.MRO
         }
         protected void GrdAeronave_RowDeleting(object sender, GridViewDeleteEventArgs e)
         {
-            PerfilesGrid();
+            PerfilesGrid("DetAer");
             string VbId = GrdAeronave.DataKeys[e.RowIndex].Value.ToString();
             Cnx.SelecBD();
             using (SqlConnection sqlCon = new SqlConnection(Cnx.GetConex()))
@@ -3156,7 +3078,7 @@ namespace _77NeoWeb.Forms.MRO
         {
             DataRow[] Result;
             DSDdl = (DataSet)ViewState["DSDdl"];
-            PerfilesGrid();
+            PerfilesGrid("DetAer");
 
             if (e.Row.RowType == DataControlRowType.Footer)
             {
@@ -3199,6 +3121,7 @@ namespace _77NeoWeb.Forms.MRO
         //************************** MODAL buscar PN para asignar en la PPT ***********************************************
         protected void BindModalBusqPN()
         {
+            string VbTxtSql = "";
             string VbPn = RdbMOdalBusqPN.Checked == true ? TxtModalBusq.Text.Trim() : "";
             string VbSn = RdbMOdalBusqSN.Checked == true ? TxtModalBusq.Text.Trim() : "";
             string VbDes = RdbMOdalBusqDesc.Checked == true ? TxtModalBusq.Text.Trim() : "";
@@ -3206,7 +3129,8 @@ namespace _77NeoWeb.Forms.MRO
             Cnx.SelecBD();
             using (SqlConnection sqlConB = new SqlConnection(Cnx.GetConex()))
             {
-                string VbTxtSql = "EXEC SP_PANTALLA_Propuesta 46,@P,'',@S,@D,@PP,0,0,@CC,'01-1-2009','01-01-1900','01-01-1900'";
+                if (RdbSinDanOcul.Checked == true) { VbTxtSql = "EXEC SP_PANTALLA_Propuesta 46,@P,'',@S,@D,@PP,0,0,@CC,'01-1-2009','01-01-1900','01-01-1900'"; }
+                    if (RdbDanOcul.Checked == true) { VbTxtSql = "EXEC SP_PANTALLA_Propuesta 47,@P,'',@S,@D,@PP,0,0,@CC,'01-1-2009','01-01-1900','01-01-1900'"; }                     
 
                 sqlConB.Open();
                 using (SqlCommand SC = new SqlCommand(VbTxtSql, sqlConB))
@@ -3327,10 +3251,9 @@ namespace _77NeoWeb.Forms.MRO
         protected void GrdServicios_RowCommand(object sender, GridViewCommandEventArgs e)
         {
             Page.Title = ViewState["PageTit"].ToString().Trim();
-            PerfilesGrid();
-
+            PerfilesGrid("DetSvc");
             string VbMensje = DdlTipo.Text.Trim().Equals("00003") ? "Mens37PPT" : "Mens60PPT";
-
+            string S_Correo = "", S_Asunto = "", S_Cuerpo = "";
 
 
             if (e.CommandName.Equals("AddNew"))// ingreso por registro
@@ -3353,7 +3276,7 @@ namespace _77NeoWeb.Forms.MRO
                     IdDetPropSrv = 0,
                     IdDetPropHk = Convert.ToInt32(ViewState["IdDetPropHk"].ToString().Trim()),
                     IdPropuesta = Convert.ToInt32(TxtNumPpt.Text.ToString().Trim()),
-                    AprobadoDPSM = 0, //(GrdServicios.FooterRow.FindControl("CkbAprob") as CheckBox).Checked == true ? 1 : 0,
+                    AprobadoDPSM = 1, //(GrdServicios.FooterRow.FindControl("CkbAprob") as CheckBox).Checked == true ? 1 : 0,
                     IdSvcManto = 0,
                     IdReporte = 0,
                     CodOTPrta = 0,
@@ -3431,14 +3354,20 @@ namespace _77NeoWeb.Forms.MRO
                                 SC.Parameters.AddWithValue("@CodSvcManto", VbCodSvcM.Trim());
                                 SC.Parameters.AddWithValue("@Usu", Session["C77U"].ToString());
                                 SC.Parameters.AddWithValue("@ICC", Session["!dC!@"]);
-                                // SC.Parameters.AddWithValue("@CC", Session["!dC!@"]);
-
                                 SqlDataReader SDR = SC.ExecuteReader();
                                 if (SDR.Read())
                                 {
                                     Mensj = HttpUtility.HtmlDecode(SDR["Mensj"].ToString().Trim());
                                     VbOT = HttpUtility.HtmlDecode(SDR["OT"].ToString().Trim());
                                     VbApliPlano = HttpUtility.HtmlDecode(SDR["AplicaPlano"].ToString().Trim());
+                                    S_Correo = SDR["Correo"].ToString().Trim();
+                                    S_Asunto = SDR["Asunto"].ToString().Trim();
+                                    S_Cuerpo = SDR["Cuerpo"].ToString().Trim();
+                                    if (!S_Correo.ToString().Trim().Equals(""))// Se envia correo
+                                    {
+                                        string S_From = "Notificación 77NEO <" + "soporteneosystem@gmail.com" + ">";
+                                        Cnx.EnviarCorreo(S_From, S_Correo, S_Asunto, S_Cuerpo);
+                                    }
                                 }
                                 SDR.Close();
                                 if (!Mensj.ToString().Trim().Equals(""))
@@ -3532,7 +3461,6 @@ namespace _77NeoWeb.Forms.MRO
         {
             ViewState["Accion"] = "";
 
-
             string OT = GrdServicios.DataKeys[e.RowIndex].Values["Ot"].ToString(); //(GrdServicios.Rows[e.RowIndex].FindControl("LblOT") as Label).Text.Trim();
             int VbRpExt = (GrdServicios.Rows[e.RowIndex].FindControl("CkbRExt") as CheckBox).Checked == true ? 1 : 0;
 
@@ -3560,7 +3488,7 @@ namespace _77NeoWeb.Forms.MRO
                         {
                             // string borr = ViewState["IdDetPropHk"].ToString();
                             //int borr1 = (GrdServicios.Rows[e.RowIndex].FindControl("CkbAprob") as CheckBox).Checked == true ? 1 : 0;
-
+                            string borr = GrdServicios.DataKeys[e.RowIndex].Value.ToString();
                             SC.Parameters.AddWithValue("@TP", DdlTipo.Text.Trim());
                             SC.Parameters.AddWithValue("@Us", Session["C77U"].ToString());
                             SC.Parameters.AddWithValue("@RpExt", VbRpExt);
@@ -3650,14 +3578,11 @@ namespace _77NeoWeb.Forms.MRO
         }
         protected void GrdServicios_RowDataBound(object sender, GridViewRowEventArgs e)
         {
-
-
-            PerfilesGrid();
-
+            PerfilesGrid("DetSvc");
             if (e.Row.RowType == DataControlRowType.Header)
             {
 
-                CheckBox ChkAll = (e.Row.FindControl("ChkAll") as CheckBox);
+                /*CheckBox ChkAll = (e.Row.FindControl("ChkAll") as CheckBox);
                 ChkAll.Checked = false;
                 if ((int)ViewState["VblModMS"] == 1)
                 {
@@ -3670,7 +3595,7 @@ namespace _77NeoWeb.Forms.MRO
                     }
                     else { ChkAll.Visible = false; }
                 }
-                else { ChkAll.Visible = false; }
+                else { ChkAll.Visible = false; }*/
             }
             if (e.Row.RowType == DataControlRowType.Footer)
             {
@@ -3685,7 +3610,7 @@ namespace _77NeoWeb.Forms.MRO
                     IbtAddNew.ToolTip = Trdctr.Mensaje("IbtAddNewSvcF").Trim();//No aplica a daño oculto.
                 }
                 ImageButton IbtAddMas = (e.Row.FindControl("IbtAddMas") as ImageButton);
-                IbtAddMas.ToolTip = Trdctr.Mensaje("IbtAddMasTT").Trim();
+                IbtAddMas.ToolTip = Trdctr.Mensaje("IbtAddMas").Trim();
 
             }
             if ((e.Row.RowState & DataControlRowState.Edit) > 0)
@@ -3747,8 +3672,6 @@ namespace _77NeoWeb.Forms.MRO
         protected void AprobAllSvcs()// aprobar todos los servicios
         {
             Page.Title = ViewState["PageTit"].ToString().Trim();
-
-
             Cnx.SelecBD();
             using (SqlConnection sqlCon = new SqlConnection(Cnx.GetConex()))
             {
@@ -3786,9 +3709,7 @@ namespace _77NeoWeb.Forms.MRO
         }
         protected void ChkAll_CheckedChanged1(object sender, EventArgs e)
         {
-
-
-            CheckBox ChkBoxHeader = (CheckBox)GrdServicios.HeaderRow.FindControl("ChkAll");
+            /*CheckBox ChkBoxHeader = (CheckBox)GrdServicios.HeaderRow.FindControl("ChkAll");
             if (!TxtFechAprob.Text.Trim().Equals(""))
             {
                 this.Master.SetObjMensj(Trdctr.Mensaje("Mens13PPT").Trim());//La propuesta se encuentra aprobada.
@@ -3810,7 +3731,7 @@ namespace _77NeoWeb.Forms.MRO
                 ScriptManager.RegisterStartupScript(Page, Page.GetType(), "myModal", "$('#myModal').modal();", true);
                 return;
             }
-            else { }
+            else { }*/
         }
         //************************** Servicios Masivos ***********************************************
         protected void BindAsigSvcsMasivo()
@@ -3821,7 +3742,7 @@ namespace _77NeoWeb.Forms.MRO
             using (SqlConnection sqlConB = new SqlConnection(Cnx.GetConex()))
             {
                 if (RdbSinDanOcul.Checked == true) { VbTxtSql = "EXEC  SP_PANTALLA_PROPUESTA_V2 12,@P,@TiP,'','','WEB',0,@IdD,0,@ICC,'01-01-01','02-01-01','03-01-01'"; }
-                else { VbTxtSql = "EXEC SP_PANTALLA_Propuesta 13,'','','','',@SubP,0,0,0,'01-1-2009','01-01-1900','01-01-1900'"; }
+                else { VbTxtSql = "EXEC SP_PANTALLA_Propuesta 13,'','','','',@SubP,@IdD,0,@ICC,'01-1-2009','01-01-1900','01-01-1900'"; }
 
                 sqlConB.Open();
                 using (SqlCommand SC = new SqlCommand(VbTxtSql, sqlConB))
@@ -3844,7 +3765,7 @@ namespace _77NeoWeb.Forms.MRO
             }
         }
         protected void IbtClosAsigSvcMasivo_Click(object sender, ImageClickEventArgs e)
-        { MultVw.ActiveViewIndex = 4; Page.Title = ViewState["PageTit"].ToString().Trim(); }
+        { MultVw.ActiveViewIndex = 4; Page.Title = ViewState["PageTit"].ToString().Trim(); PerfilesGrid("DetPt"); }
         protected void BtnAsigSvcMasivo_Click(object sender, EventArgs e)
         {
             Page.Title = ViewState["PageTit"].ToString().Trim();
@@ -3866,7 +3787,7 @@ namespace _77NeoWeb.Forms.MRO
                         IdDetPropSrv = 0,
                         IdDetPropHk = Convert.ToInt32(ViewState["IdDetPropHk"].ToString().Trim()),
                         IdPropuesta = Convert.ToInt32(TxtNumPpt.Text.ToString().Trim()),
-                        AprobadoDPSM = 0, //(GrdServicios.FooterRow.FindControl("CkbAprob") as CheckBox).Checked == true ? 1 : 0,
+                        AprobadoDPSM = 1, //(GrdServicios.FooterRow.FindControl("CkbAprob") as CheckBox).Checked == true ? 1 : 0,
                         IdSvcManto = Convert.ToInt32(VbIdSvc),
                         IdReporte = Convert.ToInt32(GrdSvcsMasivo.DataKeys[Row.RowIndex].Values[2].ToString().Trim()),
                         CodOTPrta = VbCodOt,
@@ -3894,6 +3815,7 @@ namespace _77NeoWeb.Forms.MRO
             }
             BindServicios("UPDATE", ViewState["IdDetPropHk"].ToString());
             MultVw.ActiveViewIndex = 4;
+            PerfilesGrid("DetPt");
         }
         //************************** Detalles de los PN sugeridos  y valor de mano de  obra configurado ***********************************************
         protected void BindPnSugeridos(string Pn, string IdSvc, string IdDetPropSrv, string IdRte)
@@ -3940,15 +3862,13 @@ namespace _77NeoWeb.Forms.MRO
             GrdPnNew.DataSource = null; GrdPnNew.DataBind();
             GrdInconsist.DataSource = null; GrdInconsist.DataBind();
             IbtGuardarCargaMax.Visible = false;
+            PerfilesGrid("DetPt");
         }
         protected void IbtSubirCargaMax_Click(object sender, ImageClickEventArgs e)
         {
-
             try
             {
                 Page.Title = ViewState["PageTit"].ToString().Trim();
-
-
                 if (TxtNumPpt.Text.Trim().Equals("")) { return; }
                 if (FileUpPPT.Visible == false) { FileUpPPT.Visible = true; }
                 else
@@ -3979,6 +3899,7 @@ namespace _77NeoWeb.Forms.MRO
                         return;
                     }
                 }
+                PerfilesGrid("DetPt");
             }
             catch (Exception Ex)
             {
@@ -4083,10 +4004,11 @@ namespace _77NeoWeb.Forms.MRO
                 return;
             }
             else { GuardarPlantillaMasiva(); }
+            PerfilesGrid("DetPt");
         }
         //************************** Imprimir ***********************************************
         protected void IbtCerrarImpr_Click(object sender, ImageClickEventArgs e)
-        { MultVw.ActiveViewIndex = 0; Page.Title = ViewState["PageTit"].ToString().Trim(); }
+        { MultVw.ActiveViewIndex = 0; Page.Title = ViewState["PageTit"].ToString().Trim(); PerfilesGrid("DetPt"); }
         protected void CampoNewEncVenta()
         {
             DTEncPPT = (DataTable)ViewState["DTEncPPT"];
@@ -4352,7 +4274,7 @@ namespace _77NeoWeb.Forms.MRO
         }
         protected void GrdAlrtDetSinAprb_RowDataBound(object sender, GridViewRowEventArgs e)
         {
-            PerfilesGrid();
+            PerfilesGrid("DetPt");
             if ((e.Row.RowState & DataControlRowState.Edit) > 0)
             {
                 ImageButton IbtUpdate = (e.Row.FindControl("IbtUpdate") as ImageButton);
@@ -4368,6 +4290,6 @@ namespace _77NeoWeb.Forms.MRO
                     imgE.ToolTip = Trdctr.Mensaje("IbtEdit").Trim();
                 }
             }
-        }
+        }       
     }
 }
