@@ -13,8 +13,8 @@ namespace _77NeoWeb
         ///private IntervTaHSvc _myService;
         protected void Application_Start(object sender, EventArgs e)
         {
-           //_myService = new IntervTaHSvc();
-           //_myService.StartAsync(CancellationToken.None);// Prueba para ejecutar un timer en determinado tiempo
+            //_myService = new IntervTaHSvc();
+            //_myService.StartAsync(CancellationToken.None);// Prueba para ejecutar un timer en determinado tiempo
             string JQueryVer = "1.11.3";
             // BundleConfig.RegisterBundles(BundleTable.Bundles);
             ScriptManager.ScriptResourceMapping.AddDefinition("jquery", new ScriptResourceDefinition
@@ -30,6 +30,7 @@ namespace _77NeoWeb
         protected void Session_Start(object sender, EventArgs e)
         {
             /*
+            10.02.05.43 | 22/11/2026 | FrmOrdenCompra el valor IVA debe ser Double y no int, porque sale error al asignar una SP a la nueva compra
             10.02.05.42 | 12/11/2026 | FrmPropuestaReciboElemV2 y CsInsertElementoAlmacen Enviar correo al recibir un elemento de otra compañia | FrmPropuesta Idioma - Correo Generar OT
             10.02.05.41 | 11/11/2026 | FrmPropuesta alerta por correo ASP.NET a logistica | Valorizacion exportar plantilla y correo
             10.02.05.40 | 04/11/2026 | FrmAeronaveVirtualNew llevar fecha de fabricacion 01/01/1900 por defecto en la creacion del elemnto| FrmMenu busqueda se corrige daña formato gridView | FrmEntradaRecuperacion se envia fechaShelfLife.
@@ -55,7 +56,7 @@ namespace _77NeoWeb
             10.02.05.21 | 04/02/2025 | corrección formularios Incoming y Movimientos Almacen, no se visualizaba el detalle
             10.02.05.21 | 28/01/2025 | implementacion Menu
              */
-            Session["77Version"] = "10.02.05.42";
+            Session["77Version"] = "10.02.05.43";
             Session["77Act"] = "1";
             Session["$VR"] = "";
             Session["Nit77Cia"] = ""; // Nita cia 811035879-1
@@ -115,8 +116,8 @@ namespace _77NeoWeb
         }
         protected void Application_End(object sender, EventArgs e)
         {
-           /*_myService?.StopAsync(CancellationToken.None);
-           _myService?.Dispose();*/
+            /*_myService?.StopAsync(CancellationToken.None);
+            _myService?.Dispose();*/
         }
     }
 }

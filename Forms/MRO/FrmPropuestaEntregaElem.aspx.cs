@@ -156,12 +156,12 @@ namespace _77NeoWeb.Forms.MRO
                 }
             }
             DSTDdl = (DataSet)ViewState["DSTDdl"];
-            DdlPpt.DataSource = DSTDdl.Tables[0];
+            DdlPpt.DataSource = DSTDdl.Tables["NumPPT"];
             DdlPpt.DataTextField = "NumPpt";
             DdlPpt.DataValueField = "IdPropuesta";
             DdlPpt.DataBind();
 
-            DdlHk.DataSource = DSTDdl.Tables[2];
+            DdlHk.DataSource = DSTDdl.Tables["HK"];
             DdlHk.DataTextField = "Matricula";
             DdlHk.DataValueField = "CodAeronave";
             DdlHk.DataBind();
@@ -189,7 +189,7 @@ namespace _77NeoWeb.Forms.MRO
                         {
                             GrdDetalle.DataSource = DT; GrdDetalle.DataBind(); BtnIngresar.Enabled = true;
                             DSTDdl = (DataSet)ViewState["DSTDdl"];
-                            DataRow[] Result = DSTDdl.Tables[0].Select("IdPropuesta=" + DdlPpt.Text.Trim());
+                            DataRow[] Result = DSTDdl.Tables["NumPPT"].Select("IdPropuesta=" + DdlPpt.Text.Trim());
                             foreach (DataRow Row in Result)
                             {
                                 ViewState["CodTercero"] = Row["CodTercero"].ToString().Trim();

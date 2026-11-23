@@ -29,7 +29,7 @@ namespace _77NeoWeb.Forms.Comex
             {
                 if (Cnx.GetProduccion().Trim().Equals("Y")) { Response.Redirect("~/FrmAcceso.aspx"); }
             }
-            ViewState["PFileName"] = "FRMSHIPPINGORDER";//System.IO.Path.GetFileNameWithoutExtension(Request.PhysicalPath); // Nombre del archivo  
+            ViewState["PFileName"] = "FrmComercioExterior";//System.IO.Path.GetFileNameWithoutExtension(Request.PhysicalPath); // Nombre del archivo  
             if (Session["C77U"] == null)
             {
                 Session["C77U"] = "";
@@ -178,7 +178,7 @@ namespace _77NeoWeb.Forms.Comex
                 string LtxtSql = "EXEC Idioma @I,@F1,@F2,@F3,@F4";
                 SqlCommand SC = new SqlCommand(LtxtSql, sqlCon);
                 SC.Parameters.AddWithValue("@I", Session["77IDM"].ToString().Trim());
-                SC.Parameters.AddWithValue("@F1", ViewState["PFileName"]);
+                SC.Parameters.AddWithValue("@F1", "FRMSHIPPINGORDER");
                 SC.Parameters.AddWithValue("@F2", "");
                 SC.Parameters.AddWithValue("@F3", "");
                 SC.Parameters.AddWithValue("@F4", "");

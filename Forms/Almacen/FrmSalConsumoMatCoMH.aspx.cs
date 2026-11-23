@@ -204,7 +204,7 @@ namespace _77NeoWeb.Forms.Almacen
             }
             if (DSTDdl.Tables["UsuRecb"].Rows.Count > 0)
             {
-                DdlUsuRecibe.DataSource = DSTDdl.Tables[3];
+                DdlUsuRecibe.DataSource = DSTDdl.Tables["UsuRecb"];
                 DdlUsuRecibe.DataTextField = "Usuario";
                 DdlUsuRecibe.DataValueField = "CodUsuario";
                 DdlUsuRecibe.DataBind();

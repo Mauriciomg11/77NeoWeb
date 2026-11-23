@@ -1198,8 +1198,8 @@ namespace _77NeoWeb.Forms.InventariosCompras
                     double VbVlrTtl = Convert.ToDouble((Row.FindControl("LbVlrTtl") as Label).Text.Trim());
                     int VbIdCot = Convert.ToInt32(GrdModalBusqCot.DataKeys[Row.RowIndex].Values["IdCotizacion"].ToString().Trim());
                     int VbIdDetCot = Convert.ToInt32(GrdModalBusqCot.DataKeys[Row.RowIndex].Values["IdDetCotizacion"].ToString().Trim());
-                    int VbTasaIva = Convert.ToInt32(GrdModalBusqCot.DataKeys[Row.RowIndex].Values["TasaIVA"].ToString().Trim());
-                    int VbVlrIva = Convert.ToInt32(GrdModalBusqCot.DataKeys[Row.RowIndex].Values["ValorIva"].ToString().Trim());
+                    double VbTasaIva = Convert.ToDouble(GrdModalBusqCot.DataKeys[Row.RowIndex].Values["TasaIVA"].ToString().Trim());
+                    double VbVlrIva = Convert.ToDouble(GrdModalBusqCot.DataKeys[Row.RowIndex].Values["ValorIva"].ToString().Trim());
                     string VbTieneReg = "N";
                     foreach (DataRow row in TblDetalle.Rows)
                     {

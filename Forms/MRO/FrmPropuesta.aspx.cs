@@ -3254,8 +3254,6 @@ namespace _77NeoWeb.Forms.MRO
             PerfilesGrid("DetSvc");
             string VbMensje = DdlTipo.Text.Trim().Equals("00003") ? "Mens37PPT" : "Mens60PPT";
             string S_Correo = "", S_Asunto = "", S_Cuerpo = "";
-
-
             if (e.CommandName.Equals("AddNew"))// ingreso por registro
             {
                 if (ViewState["IdDetPropHk"].ToString().Trim().Equals("0"))
@@ -3327,12 +3325,12 @@ namespace _77NeoWeb.Forms.MRO
                 if (CkbAplicOT.Checked == false && TxtFechAprob.Text.Trim().Equals(""))// si no es evaluacion desde ot y no esta aprobada
                 {
                     this.Master.SetObjMensj(Trdctr.Mensaje("Mens44PPT").Trim());// La propuesta debe estar aprobada cuando la evaluación viene de un servicio.
-                    ViewState["Validar"] = "N"; return;
+                    ViewState["Validar"] = "N"; PerfilesGrid("DetSvc"); PerfilesGrid("DetElm"); PerfilesGrid("DetAer"); return;
                 }
                 if (!VlOt.Equals("0"))
                 {
                     this.Master.SetObjMensj(Trdctr.Mensaje("Mens47PPT").Trim());// El servicio ya se encuentra con una O.T. asignada.
-                    ViewState["Validar"] = "N"; return;
+                    ViewState["Validar"] = "N"; PerfilesGrid("DetSvc"); PerfilesGrid("DetElm"); PerfilesGrid("DetAer"); return;
                 }
                 Cnx.SelecBD();
                 using (SqlConnection sqlCon = new SqlConnection(Cnx.GetConex()))
@@ -3376,7 +3374,7 @@ namespace _77NeoWeb.Forms.MRO
                                     Transac.Rollback();
                                     if (Mensj.ToString().Trim().Equals("Mens47PPT"))// si el mensaje es  debe actualizar porque se asigna la ot que tiene el servicio
                                     { BindServicios("UPDATE", ViewState["IdDetPropHk"].ToString()); }
-                                    return;
+                                    PerfilesGrid("DetSvc"); PerfilesGrid("DetElm"); PerfilesGrid("DetAer");  return;
                                 }
                                 Transac.Commit();
                             }
@@ -3410,6 +3408,7 @@ namespace _77NeoWeb.Forms.MRO
                     }
                 }
                 BindServicios("UPDATE", ViewState["IdDetPropHk"].ToString());
+                PerfilesGrid("DetSvc"); PerfilesGrid("DetElm"); PerfilesGrid("DetAer");
             }
             if (e.CommandName.Equals("Filter"))// Filtra los Pn Sugeridos
             { //@CRT1=TipoPPT | @CRT2=PN | @NRC1= Evalu a partir OT | @NRC2 = DanoOc | @NRC3 = PPT,| @NRC4 = IdSvcManto | @NRC5 = IdDetPropSrv
@@ -3453,6 +3452,7 @@ namespace _77NeoWeb.Forms.MRO
                     }
                     BindPnSugeridos(VlPn, VbIdSvc, VbIdx, LblRteP);
                 }
+                PerfilesGrid("DetSvc"); PerfilesGrid("DetElm"); PerfilesGrid("DetAer");
             }
         }
         protected void GrdServicios_RowEditing(object sender, GridViewEditEventArgs e)
