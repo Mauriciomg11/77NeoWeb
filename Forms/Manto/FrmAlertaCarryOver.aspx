@@ -3,7 +3,7 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style type="text/css">
         .GridDivScroll {
-             position: relative;
+            position: relative;
             /*vertical-align: top;
             overflow: auto;*/
             width: 100%;
@@ -18,14 +18,57 @@
     </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="EncScriptDdl" runat="server">
+    <script type="text/javascript"> 
+        var originalTitle = document.title;
+        var timer = null;
+        // Función para iniciar el parpadeo
+        function startFlash(TxtMensRecibo, color) {
+            if (timer) return; // Ya está parpadeando
+
+            timer = setInterval(function () {
+                // Alternar título
+                document.title = (document.title == originalTitle) ? TxtMensRecibo : originalTitle;
+
+                // Cambiar color del texto (ej. en un elemento con ID 'alertText')
+                var element = document.getElementById('alertText');
+                if (element) {
+                    element.style.color = (element.style.color == color) ? '' : color;
+                }
+            }, 1000); // Velocidad: 1 segundo
+        }
+        // Función para detener el parpadeo
+        function stopFlash() {
+            clearInterval(timer);
+            document.title = originalTitle;
+            timer = null;
+            // Restaurar color original
+            var element = document.getElementById('alertText');
+            if (element) element.style.color = '';
+        }
+        // Detener parpadeo cuando el usuario vuelve a la pestaña
+        window.onfocus = function () {
+            stopFlash();
+        };
+        /*Cerrar la alerta desde otro formulario o clase*/
+        var canalCerrar = new BroadcastChannel('canal_cerrar');
+        canalCerrar.onmessage = function (e) {
+            var actual = location.pathname.split('/').pop().toLowerCase();
+            var destino = (e.data || '').toString().toLowerCase();
+
+            if (destino === actual) {
+                window.close();
+            }
+        };
+    </script>
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="TituloPagina" runat="server">
-   <asp:Label ID="TitForm" runat="server" CssClass="CsTitulo" />
+    <asp:Label ID="TitForm" runat="server" CssClass="CsTitulo" />
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="CuerpoPagina" runat="server">
     <asp:UpdatePanel ID="UplDatos" runat="server" UpdateMode="Conditional">
         <ContentTemplate>
-             <br /> <br />
+            <br />
+            <br />
             <div class="CentrarContenedor DivMarco">
                 <table class="">
                     <tr>
@@ -92,16 +135,16 @@
                                     <asp:Label Text='<%# Eval("DocumentoRef") %>' runat="server" />
                                 </ItemTemplate>
                             </asp:TemplateField>
-                            <asp:TemplateField HeaderText="Reporte"  HeaderStyle-Width="25%">
+                            <asp:TemplateField HeaderText="Reporte" HeaderStyle-Width="25%">
                                 <ItemTemplate>
-                                    <asp:Label Text='<%# Eval("Reporte") %>' runat="server"/>
+                                    <asp:Label Text='<%# Eval("Reporte") %>' runat="server" />
                                 </ItemTemplate>
                             </asp:TemplateField>
                             <asp:TemplateField HeaderText="AccionParcial" HeaderStyle-Width="20%">
                                 <ItemTemplate>
                                     <asp:Label Text='<%# Eval("AccionParcial") %>' runat="server" />
                                 </ItemTemplate>
-                            </asp:TemplateField>                           
+                            </asp:TemplateField>
                         </Columns>
                         <HeaderStyle CssClass="GridCabecera" />
                         <RowStyle CssClass="GridRowStyle" />

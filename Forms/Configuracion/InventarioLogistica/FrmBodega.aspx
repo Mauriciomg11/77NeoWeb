@@ -34,20 +34,19 @@
     </script>
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="TituloPagina" runat="server">
-   <asp:Label ID="TitForm" runat="server" CssClass="CsTitulo" />
+    <asp:Label ID="TitForm" runat="server" CssClass="CsTitulo" />
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="CuerpoPagina" runat="server">
     <asp:UpdatePanel ID="UplPpl" runat="server" UpdateMode="Conditional">
         <ContentTemplate>
-            <div class="Scroll">
-                <br /><br />
-                <div class="row">
+            <div class="CentrarCamposFrm" style="--grid-width: <%= Ancho1 %>;">
+                <div class="row justify-content-center">
                     <div class="col-sm-9">
                         <asp:Label ID="LblBusq" runat="server" CssClass="LblEtiquet" Text=" Consultar Persona" />
                         <asp:DropDownList ID="DdlBusq" runat="server" CssClass="heightCampo" Width="100%" OnTextChanged="DdlBusq_TextChanged" AutoPostBack="true" />
                     </div>
                 </div>
-                <div class="row">
+                <div class="row justify-content-center">
                     <div class="col-sm-3">
                         <asp:Label ID="LblCod" runat="server" CssClass="LblEtiquet" Text="Cod" />
                         <asp:TextBox ID="TxtCod" runat="server" CssClass="form-control heightCampo" MaxLength="30" Enabled="false" Width="100%" />
@@ -57,25 +56,27 @@
                         <asp:TextBox ID="TxtNombre" runat="server" CssClass="form-control heightCampo" MaxLength="80" Enabled="false" Width="100%" />
                     </div>
                 </div>
-                <div class="row">
+                <div class="row justify-content-center">
                     <div class="col-sm-9">
                         <asp:Label ID="LblCliente" runat="server" CssClass="LblEtiquet" Text=" Consultar Persona" Visible="false" />
-                        <asp:DropDownList ID="DdlCliente" runat="server" CssClass="heightCampo" Width="100%" Enabled="false" Visible="false"  />
+                        <asp:DropDownList ID="DdlCliente" runat="server" CssClass="heightCampo" Width="100%" Enabled="false" Visible="false" />
                     </div>
                 </div>
                 <br />
-                <div class="row">
-                    <div class="col-sm-2">
-                        <asp:Button ID="BtnIngresar" runat="server" CssClass="btn btn-success botones" Width="100%" OnClick="BtnIngresar_Click" Text="nuevo" />
-                    </div>
-                    <div class="col-sm-2">
-                        <asp:Button ID="BtnModificar" runat="server" CssClass="btn btn-success botones" Width="100%" OnClick="BtnModificar_Click" Text="modificar" />
-                    </div>
-                    <div class="col-sm-2">
-                        <asp:Button ID="BtnEliminar" runat="server" CssClass="btn btn-success botones" Width="100%" OnClick="BtnEliminar_Click" Text="Elimina" />
+                <div class="container-fluid px-2">
+                    <div id="Botones" class="row justify-content-center DisnFila mt-2">
+                        <div class="col-6 col-md-3 col-lg-2">
+                            <asp:Button ID="BtnIngresar" runat="server" CssClass="DisnBotn btn btn-success botones" Width="100%" OnClick="BtnIngresar_Click" Text="nuevo" />
+                        </div>
+                        <div class="col-6 col-md-3 col-lg-2">
+                            <asp:Button ID="BtnModificar" runat="server" CssClass="DisnBotn btn btn-success botones" Width="100%" OnClick="BtnModificar_Click" Text="modificar" />
+                        </div>
+                        <div class="col-6 col-md-3 col-lg-2">
+                            <asp:Button ID="BtnEliminar" runat="server" CssClass="DisnBotn btn btn-success botones" Width="100%" OnClick="BtnEliminar_Click" Text="Elimina" />
+                        </div>
                     </div>
                 </div>
-                <div class="DivGrid DivContendorGrid">
+                <div class="CentrarGridV2" style="--grid-top: <%= TopGrid %>; --grid-width: <%= AnchoGrid %>; --grid-height: <%= AltoGrid %>;">
                     <asp:GridView ID="GrdDetalle" runat="server" AutoGenerateColumns="False" AutoGenerateSelectButton="False" ShowFooter="true" DataKeyNames="CodUbicaBodega, CodBodega"
                         CssClass="DiseñoGrid table-sm" GridLines="Both" AllowPaging="true" PageSize="7"
                         OnRowCommand="GrdDetalle_RowCommand" OnRowEditing="GrdDetalle_RowEditing" OnRowUpdating="GrdDetalle_RowUpdating"

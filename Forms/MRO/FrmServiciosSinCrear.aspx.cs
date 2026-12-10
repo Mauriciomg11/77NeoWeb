@@ -42,6 +42,13 @@ namespace _77NeoWeb.Forms.MRO
                 ModSeguridad();
                 BindSrvcSinCrear("UPDATE");
                 MultVw.ActiveViewIndex = 0;
+                // Llama a la función JavaScript para iniciar el parpadeo
+                string S_Mensj = "";
+                DataRow[] Result = Idioma.Select("Objeto= 'MensjAlert'");
+                foreach (DataRow row in Result)
+                { S_Mensj = row["Texto"].ToString().Trim(); }//NUEVA ALERTA.
+                string script = string.Format("startFlash('{0}','{1}');", S_Mensj, "red");
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "FlashTitle", script, true);
             }
         }
         protected void ModSeguridad()
@@ -127,11 +134,12 @@ namespace _77NeoWeb.Forms.MRO
                 Cnx.SelecBD();
                 using (SqlConnection sqlConB = new SqlConnection(Cnx.GetConex()))
                 {
-                    string VbTxtSql = "EXEC DetalleServiciosSinCrear @ICC";
+                    string VbTxtSql = "EXEC DetalleServiciosSinCrear @Us, @ICC";
                     sqlConB.Open();
                     using (SqlCommand SC = new SqlCommand(VbTxtSql, sqlConB))
                     {
                         // SC.Parameters.AddWithValue("@Us", Session["C77U"].ToString());
+                        SC.Parameters.AddWithValue("@Us", Session["C77U"].ToString());
                         SC.Parameters.AddWithValue("@ICC", Session["!dC!@"]);
                         using (SqlDataAdapter SDA = new SqlDataAdapter())
                         {
@@ -150,7 +158,7 @@ namespace _77NeoWeb.Forms.MRO
                 }
             }
             DS = (DataSet)ViewState["DS"];
-            GrdDet.DataSource = DS.Tables[0]; GrdDet.DataBind();
+            GrdDet.DataSource = DS.Tables["SvcSinC"]; GrdDet.DataBind();
         }
         protected void BtnAbrirSrvcs_Click(object sender, EventArgs e)
         {
@@ -220,14 +228,14 @@ namespace _77NeoWeb.Forms.MRO
             if (S_CodTP.Equals("00002")) //aplicabilidad a PPT HK
             {
                 DT = DS.Tables[2].Clone();
-                Result = DS.Tables[2].Select("Descripcion LIKE '%" + TxtBusqueda.Text.Trim() + "%' AND CodModeloSM LIKE '%" + ViewState["CodModelo"] + "%'");
+                Result = DS.Tables["SvcHK"].Select("Descripcion LIKE '%" + TxtBusqueda.Text.Trim() + "%' AND CodModeloSM LIKE '%" + ViewState["CodModelo"] + "%'");
                 foreach (DataRow Row in Result)
                 { DT.ImportRow(Row); }
             }
             else//aplicabilidad a PPT Elemento
             {
                 DT = DS.Tables[1].Clone();
-                Result = DS.Tables[1].Select("Descripcion LIKE '%" + TxtBusqueda.Text.Trim() + "%' AND CodModeloSM LIKE '%" + ViewState["CodModelo"] + "%'");
+                Result = DS.Tables["SvcElem"].Select("Descripcion LIKE '%" + TxtBusqueda.Text.Trim() + "%' AND CodModeloSM LIKE '%" + ViewState["CodModelo"] + "%'");
                 foreach (DataRow Row in Result)
                 { DT.ImportRow(Row); }
             }

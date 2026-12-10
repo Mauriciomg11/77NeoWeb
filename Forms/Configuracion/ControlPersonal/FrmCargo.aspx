@@ -68,7 +68,7 @@
                                     <asp:CheckBox ID="CkbGenRtePP" runat="server" />
                                 </FooterTemplate>
                             </asp:TemplateField>
-                            <asp:TemplateField HeaderText="Despacho Reserva" ItemStyle-CssClass="AutoColunmGV">
+                           <%-- <asp:TemplateField HeaderText="Despacho Reserva" ItemStyle-CssClass="AutoColunmGV">
                                 <ItemTemplate>
                                     <asp:CheckBox ID="CkbDespRvaP" Checked='<%# Eval("DespachoReserva").ToString()=="1" ? true : false %>' runat="server" Enabled="false" />
                                 </ItemTemplate>
@@ -78,7 +78,7 @@
                                 <FooterTemplate>
                                     <asp:CheckBox ID="CkbDespRvaPP" runat="server" />
                                 </FooterTemplate>
-                            </asp:TemplateField>
+                            </asp:TemplateField>--%>
                             <asp:TemplateField HeaderText="Técnico" ItemStyle-CssClass="AutoColunmGV">
                                 <ItemTemplate>
                                     <asp:CheckBox ID="CkbTecnP" Checked='<%# Eval("Tecnico").ToString()=="1" ? true : false %>' runat="server" Enabled="false" />

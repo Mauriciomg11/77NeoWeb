@@ -96,6 +96,10 @@ namespace _77NeoWeb.Forms.Ingenieria
                 ViewState["TablaIdioma"] = Idioma;
             }
         }
+        protected string AnchoGrid = "35%"; // Asignas width  dinámicamente al estilo CentrarGridV2
+        protected string TopGrid = "55px"; // Asigna top  dinámicamente al estilo CentrarGridV2
+        protected string AltoGrid = "480px"; // Asigna Alto de la Div
+
         protected void BindData(string VbConsultar)
         {
             Idioma = (DataTable)ViewState["TablaIdioma"];

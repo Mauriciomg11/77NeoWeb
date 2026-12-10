@@ -43,7 +43,47 @@
     </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="EncScriptDdl" runat="server">
-    <script type="text/javascript">       
+    <script type="text/javascript">   
+        var originalTitle = document.title;
+        var timer = null;
+        // Función para iniciar el parpadeo
+        function startFlash(TxtMensRecibo, color) {
+            if (timer) return; // Ya está parpadeando
+
+            timer = setInterval(function () {
+                // Alternar título
+                document.title = (document.title == originalTitle) ? TxtMensRecibo : originalTitle;
+
+                // Cambiar color del texto (ej. en un elemento con ID 'alertText')
+                var element = document.getElementById('alertText');
+                if (element) {
+                    element.style.color = (element.style.color == color) ? '' : color;
+                }
+            }, 1000); // Velocidad: 1 segundo
+        }
+        // Función para detener el parpadeo
+        function stopFlash() {
+            clearInterval(timer);
+            document.title = originalTitle;
+            timer = null;
+            // Restaurar color original
+            var element = document.getElementById('alertText');
+            if (element) element.style.color = '';
+        }
+        // Detener parpadeo cuando el usuario vuelve a la pestaña
+        window.onfocus = function () {
+            stopFlash();
+        };
+        /*Cerrar la alerta desde otro formulario o clase*/
+        var canalCerrar = new BroadcastChannel('canal_cerrar');
+        canalCerrar.onmessage = function (e) {
+            var actual = location.pathname.split('/').pop().toLowerCase();
+            var destino = (e.data || '').toString().toLowerCase();
+
+            if (destino === actual) {
+                window.close();
+            }
+        };
         function myFuncionddl() {
             $('#<%=DdlAeronave.ClientID%>').chosen();
         }
@@ -60,151 +100,153 @@
                     <br />
                     <br />
                     <div class="CentrarContenedor DivMarco">
-                        <div class="row">
-                            <div class="col-sm-2">
-                                <asp:Label ID="LblAeronave" runat="server" CssClass="LblEtiquet" Text="aeronave" />
-                                <asp:DropDownList ID="DdlAeronave" runat="server" CssClass="heightCampo" Width="100%" />
+                        <div id="Botones" class="container-fluid px-2">
+                            <div id="Matricula" class="row DisnFila mt-2" style="--tam-btn: 12px; --alt-btn: 24px; --pad-btn: 2px;">
+                                <div class="col-6 col-md-3 col-lg-3">
+                                    <asp:Label ID="LblAeronave" runat="server" CssClass="LblEtiquet" Text="aeronave" />
+                                    <asp:DropDownList ID="DdlAeronave" runat="server" CssClass="heightCampo" Width="100%" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg-3">
+                                    <asp:Label ID="LblDiaVisual" runat="server" CssClass="LblEtiquet" Text="visualizar próximo" Width="100%" />
+                                    <asp:TextBox ID="TxtDiaVisual" runat="server" CssClass="form-control-sm heightCampo" Width="50%" TextMode="Number" step="0.01" onkeypress="return solonumeros(event);" Text="0" />
+                                    <asp:Label ID="LblEtiqDia" runat="server" CssClass="LblEtiquet" Text="dia(s)" Width="30%" />
+                                </div>
+                                <div class="col-sm-2">
+                                    <br />
+                                    <asp:CheckBox ID="CkbVisualTodo" runat="server" CssClass="LblEtiquet" Text="visualizar todo" />
+                                </div>
                             </div>
-                            <div class="col-sm-2">
-                                <asp:Label ID="LblDiaVisual" runat="server" CssClass="LblEtiquet" Text="visualizar próximo" Width="100%" />
-                                <asp:TextBox ID="TxtDiaVisual" runat="server" CssClass="form-control-sm heightCampo" Width="50%" TextMode="Number" step="0.01" onkeypress="return solonumeros(event);" Text="0" />
-                                <asp:Label ID="LblEtiqDia" runat="server" CssClass="LblEtiquet" Text="dia(s)" Width="30%" />
-                            </div>
-                            <div class="col-sm-2">
-                                <br />
-                                <asp:CheckBox ID="CkbVisualTodo" runat="server" CssClass="LblEtiquet" Text="visualizar todo" />
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-2">
-                                <asp:Button ID="BtnConsultar" runat="server" CssClass="btn btn-success" Width="100%" OnClick="BtnConsultar_Click" Text="consultar" />
-                            </div>
-                            <div class="col-sm-0">
-                                <asp:ImageButton ID="IbnExcel" runat="server" ToolTip="exportar consulta" CssClass=" BtnExpExcel" Height="38px" Width="38px" ImageUrl="~/images/ExcelV1.png" OnClick="IbnExcel_Click" />
-                            </div>
-                            <div class="col-sm-1">
-                            </div>
-                            <div class="col-sm-4">
-                                <asp:Button ID="BtnSvcRestCero" runat="server" CssClass="btn  btn-primary" Width="100%" OnClick="BtnSvcRestCero_Click" Text="Servicios reseteable" />
-                            </div>
-
-                            <div class="col-sm-4">
-                                <asp:Button ID="BtnUbicaTec" runat="server" CssClass="btn  btn-primary" Width="100%" OnClick="BtnUbicaTec_Click" Text="ubicaciones tecnicas" />
-                            </div>
-                        </div>
-                        <br />
-                        <div class="row ">
-                            <div class="col-sm-12">
-                                <h6 class="TextoSuperior">
-                                    <asp:Label ID="LblTitServicios" runat="server" Text="servicios próximos a vencerse" /></h6>
-                            </div>
-                        </div>
-                        <div class="GridDis">
-                            <div class="row">
-                                <div class="col-sm-12">
-                                    <asp:GridView ID="GrdDatos" runat="server" AutoGenerateColumns="False" AutoGenerateSelectButton="False" ShowFooter="false"
-                                        CssClass="DiseñoGrid table table-sm" GridLines="Both"
-                                        OnRowDataBound="GrdDatos_RowDataBound">
-                                        <Columns>
-                                            <asp:TemplateField HeaderText="" HeaderStyle-Width="1%">
-                                                <ItemTemplate>
-                                                    <asp:Literal ID="litSmfro" runat="server"></asp:Literal>
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="aeronave" HeaderStyle-Width="5%">
-                                                <ItemTemplate>
-                                                    <asp:Label Text='<%# Eval("Matricula") %>' runat="server" Width="100%" />
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="Descripciones">
-                                                <ItemTemplate>
-                                                    <asp:Label Text='<%# Eval("Descripcion") %>' runat="server" Width="100%" />
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="Documento">
-                                                <ItemTemplate>
-                                                    <asp:Label Text='<%# Eval("Documento") %>' runat="server" Width="100%" />
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="S/N" HeaderStyle-Width="8%">
-                                                <ItemTemplate>
-                                                    <asp:Label Text='<%# Eval("Sn") %>' runat="server" Width="100%" />
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="P/N" HeaderStyle-Width="8%">
-                                                <ItemTemplate>
-                                                    <asp:Label Text='<%# Eval("Pn") %>' runat="server" Width="100%" />
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="FechaUltimo cumplim">
-                                                <ItemTemplate>
-                                                    <asp:Label Text='<%# Eval("FechaUltimoServicio") %>' runat="server" Width="100%" />
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="Orden">
-                                                <ItemTemplate>
-                                                    <asp:Label Text='<%# Eval("NumOT") %>' runat="server" Width="100%" />
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="Work Sheet">
-                                                <ItemTemplate>
-                                                    <asp:Label Text='<%# Eval("W_S") %>' runat="server" Width="100%" />
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="Proyeccion">
-                                                <ItemTemplate>
-                                                    <asp:Label Text='<%# Eval("Proyeccion") %>' runat="server" Width="100%" />
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="Frecuencia">
-                                                <ItemTemplate>
-                                                    <asp:Label Text='<%# Eval("Frecuencia") %>' runat="server" Width="100%" />
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="undmed">
-                                                <ItemTemplate>
-                                                    <asp:Label Text='<%# Eval("undmed") %>' runat="server" Width="100%" />
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="Extension">
-                                                <ItemTemplate>
-                                                    <asp:Label Text='<%# Eval("Extension") %>' runat="server" Width="100%" />
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="Remanente">
-                                                <ItemTemplate>
-                                                    <asp:Label Text='<%# Eval("Remanente") %>' runat="server" Width="100%" />
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="Frec_Dias">
-                                                <ItemTemplate>
-                                                    <asp:Label Text='<%# Eval("Frec_Dias") %>' runat="server" Width="100%" />
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="ExtensionDias">
-                                                <ItemTemplate>
-                                                    <asp:Label Text='<%# Eval("ExtensionDias") %>' runat="server" Width="100%" />
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="Reman_Dias">
-                                                <ItemTemplate>
-                                                    <asp:Label Text='<%# Eval("Reman_Dias") %>' runat="server" Width="100%" />
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="UltimaFechaProcesada">
-                                                <ItemTemplate>
-                                                    <asp:Label Text='<%# Eval("UltimaFechaProcesada") %>' runat="server" Width="100%" />
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-                                        </Columns>
-                                        <FooterStyle CssClass="GridFooterStyle" />
-                                        <HeaderStyle CssClass="GridCabecera" />
-                                        <RowStyle CssClass="GridRowStyle" />
-                                        <AlternatingRowStyle CssClass="GridFilasIntercaladas" />
-                                    </asp:GridView>
+                            <div id="Boton" class="row DisnFila mt-2" style="--tam-btn: 12px; --alt-btn: 24px; --pad-btn: 2px;">
+                                <div class="col-6 col-md-3 col-lg-2">
+                                    <asp:Button ID="BtnConsultar" runat="server" CssClass="DisnBotn btn btn-success" Width="100%" OnClick="BtnConsultar_Click" Text="consultar" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg-2">
+                                    <asp:Button ID="BtnSvcRestCero" runat="server" CssClass="DisnBotn btn btn-primary" Width="100%" OnClick="BtnSvcRestCero_Click" Text="Servicios reseteable" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg-2">
+                                    <asp:Button ID="BtnUbicaTec" runat="server" CssClass="DisnBotn btn btn-primary" Width="100%" OnClick="BtnUbicaTec_Click" Text="ubicaciones tecnicas" />
                                 </div>
                             </div>
                         </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-0">
+                            <asp:ImageButton ID="IbnExcel" runat="server" ToolTip="exportar consulta" CssClass=" BtnExpExcel" Height="38px" Width="38px" ImageUrl="~/images/ExcelV1.png" OnClick="IbnExcel_Click" />
+                        </div>
+                    </div>
+                    <br />
+                    <div class="row ">
+                        <div class="col-sm-12">
+                            <h6 class="TextoSuperior">
+                                <asp:Label ID="LblTitServicios" runat="server" Text="servicios próximos a vencerse" /></h6>
+                        </div>
+                    </div>
+                    <div class="GridDis">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <asp:GridView ID="GrdDatos" runat="server" AutoGenerateColumns="False" AutoGenerateSelectButton="False" ShowFooter="false"
+                                    CssClass="DiseñoGrid table table-sm" GridLines="Both"
+                                    OnRowDataBound="GrdDatos_RowDataBound">
+                                    <Columns>
+                                        <asp:TemplateField HeaderText="" HeaderStyle-Width="1%">
+                                            <ItemTemplate>
+                                                <asp:Literal ID="litSmfro" runat="server"></asp:Literal>
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="aeronave" HeaderStyle-Width="5%">
+                                            <ItemTemplate>
+                                                <asp:Label Text='<%# Eval("Matricula") %>' runat="server" Width="100%" />
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Descripciones">
+                                            <ItemTemplate>
+                                                <asp:Label Text='<%# Eval("Descripcion") %>' runat="server" Width="100%" />
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Documento">
+                                            <ItemTemplate>
+                                                <asp:Label Text='<%# Eval("Documento") %>' runat="server" Width="100%" />
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="S/N" HeaderStyle-Width="8%">
+                                            <ItemTemplate>
+                                                <asp:Label Text='<%# Eval("Sn") %>' runat="server" Width="100%" />
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="P/N" HeaderStyle-Width="8%">
+                                            <ItemTemplate>
+                                                <asp:Label Text='<%# Eval("Pn") %>' runat="server" Width="100%" />
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="FechaUltimo cumplim">
+                                            <ItemTemplate>
+                                                <asp:Label Text='<%# Eval("FechaUltimoServicio") %>' runat="server" Width="100%" />
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Orden">
+                                            <ItemTemplate>
+                                                <asp:Label Text='<%# Eval("NumOT") %>' runat="server" Width="100%" />
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Work Sheet">
+                                            <ItemTemplate>
+                                                <asp:Label Text='<%# Eval("W_S") %>' runat="server" Width="100%" />
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Proyeccion">
+                                            <ItemTemplate>
+                                                <asp:Label Text='<%# Eval("Proyeccion") %>' runat="server" Width="100%" />
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Frecuencia">
+                                            <ItemTemplate>
+                                                <asp:Label Text='<%# Eval("Frecuencia") %>' runat="server" Width="100%" />
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="undmed">
+                                            <ItemTemplate>
+                                                <asp:Label Text='<%# Eval("undmed") %>' runat="server" Width="100%" />
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Extension">
+                                            <ItemTemplate>
+                                                <asp:Label Text='<%# Eval("Extension") %>' runat="server" Width="100%" />
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Remanente">
+                                            <ItemTemplate>
+                                                <asp:Label Text='<%# Eval("Remanente") %>' runat="server" Width="100%" />
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Frec_Dias">
+                                            <ItemTemplate>
+                                                <asp:Label Text='<%# Eval("Frec_Dias") %>' runat="server" Width="100%" />
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="ExtensionDias">
+                                            <ItemTemplate>
+                                                <asp:Label Text='<%# Eval("ExtensionDias") %>' runat="server" Width="100%" />
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Reman_Dias">
+                                            <ItemTemplate>
+                                                <asp:Label Text='<%# Eval("Reman_Dias") %>' runat="server" Width="100%" />
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="UltimaFechaProcesada">
+                                            <ItemTemplate>
+                                                <asp:Label Text='<%# Eval("UltimaFechaProcesada") %>' runat="server" Width="100%" />
+                                            </ItemTemplate>
+                                        </asp:TemplateField>
+                                    </Columns>
+                                    <FooterStyle CssClass="GridFooterStyle" />
+                                    <HeaderStyle CssClass="GridCabecera" />
+                                    <RowStyle CssClass="GridRowStyle" />
+                                    <AlternatingRowStyle CssClass="GridFilasIntercaladas" />
+                                </asp:GridView>
+                            </div>
+                        </div>
+                    </div>
                     </div>
                 </asp:View>
                 <asp:View ID="Vw1SvcReset" runat="server">

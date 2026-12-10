@@ -38,7 +38,7 @@
             //here set in localStorage id of the textbox
             localStorage.setItem("focusItem", this.id);
             //console.log(localStorage.getItem("focusItem"));test the focus element id
-        });
+        });        
     </script>
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="TituloPagina" runat="server">

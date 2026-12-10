@@ -42,6 +42,10 @@ namespace _77NeoWeb.Forms.Configuracion.ConfigManto
                 BindData(TxtBusqueda.Text);
             }
         }
+        protected string AnchoGrid = "50%"; // Asignas width  dinámicamente al estilo CentrarGridV2
+        protected string TopGrid = "65px"; // Asigna top  dinámicamente al estilo CentrarGridV2
+        protected string AltoGrid = "200px"; // Asigna Alto de la Div
+
         protected void ModSeguridad()
         {
             ViewState["VblIngMS"] = 1;

@@ -144,9 +144,7 @@
                             <div class="col-sm-2">
                                 <asp:ImageButton ID="IbtExpRepaPend" runat="server" ToolTip="exportar reparaciones" CssClass=" BtnExpExcel" Height="38px" Width="40px" ImageUrl="~/images/ExcelV1.png" OnClick="IbtExpRepaPend_Click" />
                                 <asp:ImageButton ID="IbtExcelHisAlmaRepa" runat="server" ToolTip="Exportar reparaciones" CssClass=" BtnExpExcel" Height="38px" Width="40px" ImageUrl="~/images/ExcelV1.png" OnClick="IbtExcelHisAlmaRepa_Click" />
-                            </div>
-                            <div class="col-sm-0">
-                            </div>
+                            </div>                           
                         </div>
                         <div class="row">
                             <div class="col-sm-12">
@@ -168,105 +166,104 @@
                                             <asp:ImageButton ID="IbtRpBusqueda" runat="server" ToolTip="Consultar" CssClass="BtnImagenBusqueda" ImageUrl="~/images/FindV2.png" OnClick="IbtRpBusqueda_Click" /></td>
                                     </tr>
                                 </table>
-                                <div class="ScrollDet1">
-                                    <asp:GridView ID="GrdDetRepa" runat="server" EmptyDataText="No existen registros ..!" AutoGenerateColumns="False" AutoGenerateSelectButton="False" ShowFooter="true"
-                                        DataKeyNames=""
-                                        CssClass="GridControl DiseñoGrid table table-sm" GridLines="Both" Width="130%" AllowSorting="true">
-                                        <Columns>
-                                            <asp:TemplateField HeaderText="pedido" HeaderStyle-Width="1%">
-                                                <ItemTemplate>
-                                                    <asp:Label ID="LblCodPed" Text='<%# Eval("CodPedido") %>' runat="server" Width="100%" />
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="f. pedido" HeaderStyle-Width="1%">
-                                                <ItemTemplate>
-                                                    <asp:Label ID="LblRpFcPed" Text='<%# Eval("Fechapedido") %>' runat="server" Width="100%" />
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="cotizacion" HeaderStyle-Width="1%">
-                                                <ItemTemplate>
-                                                    <asp:Label ID="LblCodPCot" Text='<%# Eval("CodCotizacion") %>' runat="server" Width="100%" />
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="reparacion" HeaderStyle-Width="1%">
-                                                <ItemTemplate>
-                                                    <asp:Label ID="LblCodRep" Text='<%# Eval("CodReparacion") %>' runat="server" Width="100%" />
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="f. reparacion" HeaderStyle-Width="1%">
-                                                <ItemTemplate>
-                                                    <asp:Label ID="LblFchRepa" Text='<%# Eval("FechaReparacion") %>' runat="server" Width="100%" />
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="tipo" HeaderStyle-Width="1%">
-                                                <ItemTemplate>
-                                                    <asp:Label ID="LbltipoRep" Text='<%# Eval("CodTipoOrdenRepa") %>' runat="server" Width="100%" />
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="P/N" HeaderStyle-Width="1%">
-                                                <ItemTemplate>
-                                                    <asp:Label ID="LblPN" Text='<%# Eval("PN") %>' runat="server" Width="100%" />
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="sn pendiente" HeaderStyle-Width="1%">
-                                                <ItemTemplate>
-                                                    <asp:Label ID="LblSNpend" Text='<%# Eval("SN_Ped") %>' runat="server" Width="100%" />
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="SN" HeaderStyle-Width="1%">
-                                                <ItemTemplate>
-                                                    <asp:Label ID="LblSNRepa" Text='<%# Eval("SN_Repa") %>' runat="server" Width="100%" />
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="cant repa" HeaderStyle-Width="1%">
-                                                <ItemTemplate>
-                                                    <asp:Label ID="LblCantRepa" Text='<%# Eval("CantRepa") %>' runat="server" Width="100%" />
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="cant salida" HeaderStyle-Width="1%">
-                                                <ItemTemplate>
-                                                    <asp:Label ID="LblCantSal" Text='<%# Eval("Cant_Salida") %>' runat="server" Width="100%" />
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="cant entrada" HeaderStyle-Width="1%">
-                                                <ItemTemplate>
-                                                    <asp:Label ID="LblCantEnt" Text='<%# Eval("Cant_Entrada") %>' runat="server" Width="100%" />
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="estado" HeaderStyle-Width="1%">
-                                                <ItemTemplate>
-                                                    <asp:Label ID="LblEstd" Text='<%# Eval("Estado") %>' runat="server" Width="100%" />
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="exportacion" HeaderStyle-Width="1%">
-                                                <ItemTemplate>
-                                                    <asp:Label ID="LblExpor" Text='<%# Eval("Exportacion") %>' runat="server" Width="100%" />
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="importac" HeaderStyle-Width="1%">
-                                                <ItemTemplate>
-                                                    <asp:Label ID="LblImpor" Text='<%# Eval("Importacion") %>' runat="server" Width="100%" />
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="Doc proveedor" HeaderStyle-Width="1%">
-                                                <ItemTemplate>
-                                                    <asp:Label ID="LblCodProv" Text='<%# Eval("CodProveedor") %>' runat="server" Width="100%" />
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="proveedor" HeaderStyle-Width="1%">
-                                                <ItemTemplate>
-                                                    <asp:Label ID="LblProv" Text='<%# Eval("RazonSocial") %>' runat="server" Width="100%" />
-                                                </ItemTemplate>
-                                            </asp:TemplateField>
-
-                                        </Columns>
-                                        <FooterStyle CssClass="GridFooterStyle" />
-                                        <HeaderStyle CssClass="GridCabecera" />
-                                        <RowStyle CssClass="GridRowStyle" />
-                                        <AlternatingRowStyle CssClass="GridFilasIntercaladas" />
-                                    </asp:GridView>
-                                </div>
                             </div>
+                        </div>
+                        <div class="CentrarGridV2" style="--grid-top: <%= TopGrid %>; --grid-width: <%= AnchoGrid %>; --grid-height: <%= AltoGrid %>;">
+                            <asp:GridView ID="GrdDetRepa" runat="server" EmptyDataText="No existen registros ..!" AutoGenerateColumns="False" AutoGenerateSelectButton="False" ShowFooter="true"
+                                DataKeyNames=""
+                                CssClass="GridControl DiseñoGrid table table-sm" GridLines="Both" Width="130%" AllowSorting="true">
+                                <Columns>
+                                    <asp:TemplateField HeaderText="pedido" ItemStyle-CssClass="AutoColunmGV">
+                                        <ItemTemplate>
+                                            <asp:Label ID="LblCodPed" Text='<%# Eval("CodPedido") %>' runat="server" Width="100%" />
+                                        </ItemTemplate>
+                                    </asp:TemplateField>
+                                    <asp:TemplateField HeaderText="f. pedido" ItemStyle-CssClass="AutoColunmGV">
+                                        <ItemTemplate>
+                                            <asp:Label ID="LblRpFcPed" Text='<%# Eval("Fechapedido") %>' runat="server" Width="100%" />
+                                        </ItemTemplate>
+                                    </asp:TemplateField>
+                                    <asp:TemplateField HeaderText="cotizacion" ItemStyle-CssClass="AutoColunmGV">
+                                        <ItemTemplate>
+                                            <asp:Label ID="LblCodPCot" Text='<%# Eval("CodCotizacion") %>' runat="server" Width="100%" />
+                                        </ItemTemplate>
+                                    </asp:TemplateField>
+                                    <asp:TemplateField HeaderText="reparacion" ItemStyle-CssClass="AutoColunmGV">
+                                        <ItemTemplate>
+                                            <asp:Label ID="LblCodRep" Text='<%# Eval("CodReparacion") %>' runat="server" Width="100%" />
+                                        </ItemTemplate>
+                                    </asp:TemplateField>
+                                    <asp:TemplateField HeaderText="f. reparacion" ItemStyle-CssClass="AutoColunmGV">
+                                        <ItemTemplate>
+                                            <asp:Label ID="LblFchRepa" Text='<%# Eval("FechaReparacion") %>' runat="server" Width="100%" />
+                                        </ItemTemplate>
+                                    </asp:TemplateField>
+                                    <asp:TemplateField HeaderText="tipo" ItemStyle-CssClass="AutoColunmGV">
+                                        <ItemTemplate>
+                                            <asp:Label ID="LbltipoRep" Text='<%# Eval("CodTipoOrdenRepa") %>' runat="server" Width="100%" />
+                                        </ItemTemplate>
+                                    </asp:TemplateField>
+                                    <asp:TemplateField HeaderText="P/N" ItemStyle-CssClass="AutoColunmGV">
+                                        <ItemTemplate>
+                                            <asp:Label ID="LblPN" Text='<%# Eval("PN") %>' runat="server" Width="100%" />
+                                        </ItemTemplate>
+                                    </asp:TemplateField>
+                                    <asp:TemplateField HeaderText="sn pendiente" ItemStyle-CssClass="AutoColunmGV">
+                                        <ItemTemplate>
+                                            <asp:Label ID="LblSNpend" Text='<%# Eval("SN_Ped") %>' runat="server" Width="100%" />
+                                        </ItemTemplate>
+                                    </asp:TemplateField>
+                                    <asp:TemplateField HeaderText="SN" ItemStyle-CssClass="AutoColunmGV">
+                                        <ItemTemplate>
+                                            <asp:Label ID="LblSNRepa" Text='<%# Eval("SN_Repa") %>' runat="server" Width="100%" />
+                                        </ItemTemplate>
+                                    </asp:TemplateField>
+                                    <asp:TemplateField HeaderText="cant repa" ItemStyle-CssClass="AutoColunmGV">
+                                        <ItemTemplate>
+                                            <asp:Label ID="LblCantRepa" Text='<%# Eval("CantRepa") %>' runat="server" Width="100%" />
+                                        </ItemTemplate>
+                                    </asp:TemplateField>
+                                    <asp:TemplateField HeaderText="cant salida" ItemStyle-CssClass="AutoColunmGV">
+                                        <ItemTemplate>
+                                            <asp:Label ID="LblCantSal" Text='<%# Eval("Cant_Salida") %>' runat="server" Width="100%" />
+                                        </ItemTemplate>
+                                    </asp:TemplateField>
+                                    <asp:TemplateField HeaderText="cant entrada" ItemStyle-CssClass="AutoColunmGV">
+                                        <ItemTemplate>
+                                            <asp:Label ID="LblCantEnt" Text='<%# Eval("Cant_Entrada") %>' runat="server" Width="100%" />
+                                        </ItemTemplate>
+                                    </asp:TemplateField>
+                                    <asp:TemplateField HeaderText="estado" ItemStyle-CssClass="AutoColunmGV">
+                                        <ItemTemplate>
+                                            <asp:Label ID="LblEstd" Text='<%# Eval("Estado") %>' runat="server" Width="100%" />
+                                        </ItemTemplate>
+                                    </asp:TemplateField>
+                                    <asp:TemplateField HeaderText="exportacion" ItemStyle-CssClass="AutoColunmGV">
+                                        <ItemTemplate>
+                                            <asp:Label ID="LblExpor" Text='<%# Eval("Exportacion") %>' runat="server" Width="100%" />
+                                        </ItemTemplate>
+                                    </asp:TemplateField>
+                                    <asp:TemplateField HeaderText="importac" ItemStyle-CssClass="AutoColunmGV">
+                                        <ItemTemplate>
+                                            <asp:Label ID="LblImpor" Text='<%# Eval("Importacion") %>' runat="server" Width="100%" />
+                                        </ItemTemplate>
+                                    </asp:TemplateField>
+                                    <asp:TemplateField HeaderText="Doc proveedor" ItemStyle-CssClass="AutoColunmGV">
+                                        <ItemTemplate>
+                                            <asp:Label ID="LblCodProv" Text='<%# Eval("CodProveedor") %>' runat="server" Width="100%" />
+                                        </ItemTemplate>
+                                    </asp:TemplateField>
+                                    <asp:TemplateField HeaderText="proveedor" ItemStyle-CssClass="AutoColunmGV">
+                                        <ItemTemplate>
+                                            <asp:Label ID="LblProv" Text='<%# Eval("RazonSocial") %>' runat="server" Width="100%" />
+                                        </ItemTemplate>
+                                    </asp:TemplateField>
+                                </Columns>
+                                <FooterStyle CssClass="GridFooterStyle" />
+                                <HeaderStyle CssClass="GridCabecera" />
+                                <RowStyle CssClass="GridRowStyle" />
+                                <AlternatingRowStyle CssClass="GridFilasIntercaladas" />
+                            </asp:GridView>
                         </div>
                     </div>
                 </asp:View>
@@ -345,117 +342,117 @@
                                             <asp:ImageButton ID="IbtECBusqueda" runat="server" ToolTip="Consultar" CssClass="BtnImagenBusqueda" ImageUrl="~/images/FindV2.png" OnClick="IbtECBusqueda_Click" /></td>
                                     </tr>
                                 </table>
-                                <div class="ScrollDet1">
+                               <div class="CentrarGridV2" style="--grid-top: <%= TopGridC %>; --grid-width: <%= AnchoGridC %>; --grid-height: <%= AltoGridC %>;">
                                     <asp:GridView ID="GrdDetEstdComp" runat="server" EmptyDataText="No existen registros ..!" AutoGenerateColumns="False" AutoGenerateSelectButton="False" ShowFooter="true"
                                         DataKeyNames=""
                                         CssClass="GridControl DiseñoGrid table table-sm" GridLines="Both" Width="130%" AllowSorting="true">
                                         <Columns>
-                                            <asp:TemplateField HeaderText="pedido" HeaderStyle-Width="1%">
+                                            <asp:TemplateField HeaderText="pedido" ItemStyle-CssClass="AutoColunmGV">
                                                 <ItemTemplate>
                                                     <asp:Label ID="LblCodPed" Text='<%# Eval("CodPedido") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="f. pedido" HeaderStyle-Width="1%">
+                                            <asp:TemplateField HeaderText="f. pedido" ItemStyle-CssClass="AutoColunmGV">
                                                 <ItemTemplate>
                                                     <asp:Label ID="LblRpFcPed" Text='<%# Eval("Fechapedido") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="cotizacion" HeaderStyle-Width="1%">
+                                            <asp:TemplateField HeaderText="cotizacion" ItemStyle-CssClass="AutoColunmGV">
                                                 <ItemTemplate>
                                                     <asp:Label ID="LblCodPCot" Text='<%# Eval("CodCotizacion") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="reparacion" HeaderStyle-Width="1%">
+                                            <asp:TemplateField HeaderText="reparacion" ItemStyle-CssClass="AutoColunmGV">
                                                 <ItemTemplate>
                                                     <asp:Label ID="LblCodOC" Text='<%# Eval("CodOrdenCompra") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="f. reparacion" HeaderStyle-Width="1%">
+                                            <asp:TemplateField HeaderText="f. reparacion" ItemStyle-CssClass="AutoColunmGV">
                                                 <ItemTemplate>
                                                     <asp:Label ID="LblFchCom" Text='<%# Eval("FechaOC") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="tipo" HeaderStyle-Width="1%">
+                                            <asp:TemplateField HeaderText="tipo" ItemStyle-CssClass="AutoColunmGV">
                                                 <ItemTemplate>
                                                     <asp:Label ID="LblTipo" Text='<%# Eval("Tipo") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="aprobad" HeaderStyle-Width="1%">
+                                            <asp:TemplateField HeaderText="aprobad" ItemStyle-CssClass="AutoColunmGV">
                                                 <ItemTemplate>
                                                     <asp:Label ID="LblAprob" Text='<%# Eval("Aprobado") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="Pos." HeaderStyle-Width="1%">
+                                            <asp:TemplateField HeaderText="Pos." ItemStyle-CssClass="AutoColunmGV">
                                                 <ItemTemplate>
                                                     <asp:Label ID="LblPos" Text='<%# Eval("Posicion") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="P/N" HeaderStyle-Width="1%">
+                                            <asp:TemplateField HeaderText="P/N" ItemStyle-CssClass="AutoColunmGV">
                                                 <ItemTemplate>
                                                     <asp:Label ID="LblPN" Text='<%# Eval("PN") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="identifi" HeaderStyle-Width="1%">
+                                            <asp:TemplateField HeaderText="identifi" ItemStyle-CssClass="AutoColunmGV">
                                                 <ItemTemplate>
                                                     <asp:Label ID="LblIdntfc" Text='<%# Eval("Identificador") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="cant" HeaderStyle-Width="1%">
+                                            <asp:TemplateField HeaderText="cant" ItemStyle-CssClass="AutoColunmGV">
                                                 <ItemTemplate>
                                                     <asp:Label ID="LblCant" Text='<%# Eval("Cantidad") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="cant entrad" HeaderStyle-Width="1%">
+                                            <asp:TemplateField HeaderText="cant entrad" ItemStyle-CssClass="AutoColunmGV">
                                                 <ItemTemplate>
                                                     <asp:Label ID="LblCantEnt" Text='<%# Eval("Cant_Entrada") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="cant salida" HeaderStyle-Width="1%">
+                                            <asp:TemplateField HeaderText="cant salida" ItemStyle-CssClass="AutoColunmGV">
                                                 <ItemTemplate>
                                                     <asp:Label ID="LblCantSal" Text='<%# Eval("Cant_Salida") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="cant pend" HeaderStyle-Width="1%">
+                                            <asp:TemplateField HeaderText="cant pend" ItemStyle-CssClass="AutoColunmGV">
                                                 <ItemTemplate>
                                                     <asp:Label ID="LblCantPend" Text='<%# Eval("Cant_Pendiente") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="und compra" HeaderStyle-Width="1%">
+                                            <asp:TemplateField HeaderText="und compra" ItemStyle-CssClass="AutoColunmGV">
                                                 <ItemTemplate>
                                                     <asp:Label ID="LblundComp" Text='<%# Eval("UndCompra") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="und despach" HeaderStyle-Width="1%">
+                                            <asp:TemplateField HeaderText="und despach" ItemStyle-CssClass="AutoColunmGV">
                                                 <ItemTemplate>
                                                     <asp:Label ID="LblUndDesp" Text='<%# Eval("UndDespacho") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="estado" HeaderStyle-Width="1%">
+                                            <asp:TemplateField HeaderText="estado" ItemStyle-CssClass="AutoColunmGV">
                                                 <ItemTemplate>
                                                     <asp:Label ID="LblEstd" Text='<%# Eval("Estado") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="importac" HeaderStyle-Width="1%">
+                                            <asp:TemplateField HeaderText="importac" ItemStyle-CssClass="AutoColunmGV">
                                                 <ItemTemplate>
                                                     <asp:Label ID="LblImpor" Text='<%# Eval("Importacion") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="exportacion" HeaderStyle-Width="1%">
+                                            <asp:TemplateField HeaderText="exportacion" ItemStyle-CssClass="AutoColunmGV">
                                                 <ItemTemplate>
                                                     <asp:Label ID="LblExpor" Text='<%# Eval("Exportacion") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="propuesta" HeaderStyle-Width="1%">
+                                            <asp:TemplateField HeaderText="propuesta" ItemStyle-CssClass="AutoColunmGV">
                                                 <ItemTemplate>
                                                     <asp:Label ID="LblPPT" Text='<%# Eval("CodigoPPT") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="Doc proveedor" HeaderStyle-Width="1%">
+                                            <asp:TemplateField HeaderText="Doc proveedor" ItemStyle-CssClass="AutoColunmGV">
                                                 <ItemTemplate>
                                                     <asp:Label ID="LblCodProv" Text='<%# Eval("CodProveedor") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>
                                             </asp:TemplateField>
-                                            <asp:TemplateField HeaderText="proveedor" HeaderStyle-Width="1%">
+                                            <asp:TemplateField HeaderText="proveedor" ItemStyle-CssClass="AutoColunmGV">
                                                 <ItemTemplate>
                                                     <asp:Label ID="LblProv" Text='<%# Eval("RazonSocial") %>' runat="server" Width="100%" />
                                                 </ItemTemplate>

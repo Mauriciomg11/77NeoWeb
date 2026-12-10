@@ -1696,8 +1696,8 @@ namespace _77NeoWeb.Forms.InventariosCompras
                                     foreach (DataRow row in Result)
                                     { VbMensj = row["Texto"].ToString().Trim(); }
                                     ScriptManager.RegisterClientScriptBlock(this.Page, this.Page.GetType(), "alert", "alert('" + VbMensj + "');", true);
-                                    Transac.Rollback();
-
+                                    SDR.Close(); 
+                                    Transac.Rollback();                                    
                                     return;
                                 }
                                 S_Correo = SDR["Correo"].ToString().Trim();

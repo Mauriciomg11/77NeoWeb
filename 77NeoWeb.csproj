@@ -206,7 +206,6 @@
     <Content Include="Forms\Almacen\FrmAjuste.aspx" />
     <Content Include="Forms\Almacen\FrmAlertaSolicitudNueva.aspx" />
     <Content Include="Forms\Almacen\FrmAlertaSolicitudNuevaRepa.aspx" />
-    <Content Include="Forms\Almacen\FrmAlertaVencSP.aspx" />
     <Content Include="Forms\Almacen\FrmConsultaMovimientos.aspx" />
     <Content Include="Forms\Almacen\FrmDevolucionCompra.aspx" />
     <Content Include="Forms\Almacen\FrmEntradaCompraMat.aspx" />
@@ -407,6 +406,7 @@
     <Content Include="Css\bootstrap.min.css.map" />
     <Content Include="Css\bootstrap.rtl.css.map" />
     <Content Include="Css\bootstrap.rtl.min.css.map" />
+    <Content Include="AlertaRva.ashx" />
     <None Include="Properties\PublishProfiles\Deploy_2026_11.pubxml" />
     <None Include="Scripts\jquery-3.7.0.intellisense.js" />
     <Content Include="Scripts\jquery-3.7.0.js" />
@@ -451,6 +451,9 @@
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AlertaRva.ashx.cs">
+      <DependentUpon>AlertaRva.ashx</DependentUpon>
+    </Compile>
     <Compile Include="DataSet1.cs">
       <DependentUpon>DataSet1.xsd</DependentUpon>
     </Compile>
@@ -486,13 +489,6 @@
     </Compile>
     <Compile Include="Forms\Almacen\FrmAlertaSolicitudNuevaRepa.aspx.designer.cs">
       <DependentUpon>FrmAlertaSolicitudNuevaRepa.aspx</DependentUpon>
-    </Compile>
-    <Compile Include="Forms\Almacen\FrmAlertaVencSP.aspx.cs">
-      <DependentUpon>FrmAlertaVencSP.aspx</DependentUpon>
-      <SubType>ASPXCodeBehind</SubType>
-    </Compile>
-    <Compile Include="Forms\Almacen\FrmAlertaVencSP.aspx.designer.cs">
-      <DependentUpon>FrmAlertaVencSP.aspx</DependentUpon>
     </Compile>
     <Compile Include="Forms\Almacen\FrmConsultaMovimientos.aspx.cs">
       <DependentUpon>FrmConsultaMovimientos.aspx</DependentUpon>
@@ -1311,9 +1307,11 @@
     </Compile>
     <Compile Include="MuDatabaseEntities.cs" />
     <Compile Include="Prg\AlertRvaNew.cs" />
+    <Compile Include="Prg\CerrarFrmExterno.cs" />
     <Compile Include="Prg\ClsCierreContable.cs" />
     <Compile Include="Prg\ClsConexion.cs" />
     <Compile Include="Prg\ClsPermisos.cs" />
+    <Compile Include="Prg\ControlSesiones.cs" />
     <Compile Include="Prg\IntervTaHSvc.cs" />
     <Compile Include="Prg\PrgAlmacen\CsInsertElementoAlmacen.cs" />
     <Compile Include="Prg\PrgIngenieria\ClsTypOrdenTrabajo.cs" />

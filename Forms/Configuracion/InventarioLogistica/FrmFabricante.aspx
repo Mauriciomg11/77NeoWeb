@@ -1,14 +1,6 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MasterTransac.Master" AutoEventWireup="true" CodeBehind="FrmFabricante.aspx.cs" Inherits="_77NeoWeb.Forms.Configuracion.InventarioLogistica.FrmFabricante" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-     <style type="text/css">
-       /* .DivGrid {
-            position: absolute;
-            width: 80%;
-            height: 600px;
-            top: 15%;
-            left: 28%;
-            margin-top: 0px;
-        }*/
+     <style type="text/css">     
     </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="EncScriptDdl" runat="server">
@@ -30,14 +22,14 @@
                             <asp:ImageButton ID="IbtConsultar" runat="server" ToolTip="Consultar" CssClass="BtnImagenBusqueda" ImageUrl="~/images/FindV2.png" OnClick="IbtConsultar_Click" /></td>
                     </tr>
                 </table>
-                <div class="DivGrid DivContendorGrid">
+               <div class="CentrarGridV2" style="--grid-top: <%= TopGrid %>; --grid-width: <%= AnchoGrid %>; --grid-height: <%= AltoGrid %>;">
                     <asp:GridView ID="GrdDatos" runat="server" AutoGenerateColumns="False" AutoGenerateSelectButton="False" ShowFooter="true" DataKeyNames="IdFabricante, CodFabricante"
-                        CssClass="DiseñoGrid table-sm" GridLines="Both" AllowPaging="true" PageSize="8"
+                        CssClass="DiseñoGrid table table-sm" GridLines="Both" AllowPaging="true" PageSize="8"
                         OnRowCommand="GrdDatos_RowCommand" OnRowEditing="GrdDatos_RowEditing" OnRowUpdating="GrdDatos_RowUpdating"
                         OnRowCancelingEdit="GrdDatos_RowCancelingEdit" OnRowDeleting="GrdDatos_RowDeleting" OnRowDataBound="GrdDatos_RowDataBound"
                         OnPageIndexChanging="GrdDatos_PageIndexChanging">
                         <Columns>
-                            <asp:TemplateField HeaderText="Cód">
+                            <asp:TemplateField HeaderText="Cód" ItemStyle-CssClass="AutoColunmGV">
                                 <ItemTemplate>
                                     <asp:Label Text='<%# Eval("CodFabricante") %>' runat="server" Width="50px" />
                                 </ItemTemplate>
@@ -53,7 +45,7 @@
                                     <asp:TextBox ID="TxtDescPP" runat="server" MaxLength="200" Width="100%" />
                                 </FooterTemplate>
                             </asp:TemplateField>                           
-                            <asp:TemplateField HeaderText="Acti">
+                            <asp:TemplateField HeaderText="Acti" ItemStyle-CssClass="AutoColunmGV">
                                 <ItemTemplate>
                                     <asp:CheckBox ID="CkbActP" Checked='<%# Eval("Activo").ToString()=="1" ? true : false %>' runat="server" Enabled="false" />
                                 </ItemTemplate>
@@ -64,7 +56,7 @@
                                     <asp:CheckBox ID="CkbActPP" runat="server" Checked="true" Enabled="false" />
                                 </FooterTemplate>
                             </asp:TemplateField>
-                            <asp:TemplateField FooterStyle-Width="10%">
+                            <asp:TemplateField ItemStyle-CssClass="AutoColunmGV">
                                 <ItemTemplate>
                                     <asp:ImageButton ID="IbtEdit" CssClass="BotonEditGrid" ImageUrl="~/images/Edit.png" runat="server" CommandName="Edit" ToolTip="Editar" />
                                     <asp:ImageButton ID="IbtDelete" CssClass="BotonDeleteGrid" ImageUrl="~/images/deleteV3.png" runat="server" CommandName="Delete" ToolTip="Eliminar" OnClientClick="javascript:return confirm('¿Está seguro de querer eliminar el registro seleccionado?', 'Mensaje de sistema')" />

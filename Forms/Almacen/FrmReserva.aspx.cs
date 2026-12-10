@@ -485,7 +485,7 @@ namespace _77NeoWeb.Forms.Almacen
             {
                 DS = (DataSet)ViewState["DS"];
                 DropDownList DdlPersona = (e.Row.FindControl("DdlPersona") as DropDownList);
-                DdlPersona.DataSource = DS.Tables[3];
+                DdlPersona.DataSource = DS.Tables["Usuario"];
                 DdlPersona.DataTextField = "Usuario";
                 DdlPersona.DataValueField = "CodUsuario";
                 DdlPersona.DataBind();

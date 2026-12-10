@@ -37,72 +37,66 @@
                         <asp:ImageButton ID="IbtConsultar" runat="server" ToolTip="Consultar" CssClass="BtnImagenBusqueda" ImageUrl="~/images/FindV2.png" OnClick="IbtConsultar_Click" /></td>
                 </tr>
             </table>
-            <div class="CentrarContenedor DivMarco">
-                
-                    <div class="row">
-                        <div class="col-sm-6 CentrarGrid" >
-                            <asp:GridView ID="GrdDatos" runat="server" AutoGenerateColumns="False" AutoGenerateSelectButton="False" ShowFooter="true" DataKeyNames="CodReporte"
-                                CssClass="GridControl DiseñoGrid table-sm" GridLines="Both" AllowPaging="true" PageSize="8"
-                                OnRowCommand="GrdDatos_RowCommand" OnRowEditing="GrdDatos_RowEditing" OnRowUpdating="GrdDatos_RowUpdating"
-                                OnRowCancelingEdit="GrdDatos_RowCancelingEdit" OnRowDeleting="GrdDatos_RowDeleting" OnRowDataBound="GrdDatos_RowDataBound"
-                                OnPageIndexChanging="GrdDatos_PageIndexChanging">
-                                <Columns>
-                                    <asp:TemplateField HeaderText="Cód">
-                                        <ItemTemplate>
-                                            <asp:Label Text='<%# Eval("TipoReporte") %>' runat="server" Width="50px" />
-                                        </ItemTemplate>
-                                        <EditItemTemplate>
-                                            <asp:Label Text='<%# Eval("TipoReporte") %>' runat="server" Width="100%" />
-                                        </EditItemTemplate>
-                                        <FooterTemplate>
-                                            <asp:TextBox ID="TxtTipoRPP" runat="server" MaxLength="20" Width="100%" />
-                                        </FooterTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="Descripc" HeaderStyle-Width="40%">
-                                        <ItemTemplate>
-                                            <asp:Label Text='<%# Eval("Descripcion") %>' runat="server" Width="100%" />
-                                        </ItemTemplate>
-                                        <EditItemTemplate>
-                                            <asp:TextBox ID="TxtDesc" Text='<%# Eval("Descripcion") %>' runat="server" MaxLength="50" Width="100%" />
-                                        </EditItemTemplate>
-                                        <FooterTemplate>
-                                            <asp:TextBox ID="TxtDescPP" runat="server" MaxLength="50" Width="100%" />
-                                        </FooterTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="Acti">
-                                        <ItemTemplate>
-                                            <asp:CheckBox ID="CkbActP" Checked='<%# Eval("Activo").ToString()=="1" ? true : false %>' runat="server" Enabled="false" />
-                                        </ItemTemplate>
-                                        <EditItemTemplate>
-                                            <asp:CheckBox ID="CkbAct" Checked='<%# Eval("Activo").ToString()=="1" ? true : false %>' runat="server" />
-                                        </EditItemTemplate>
-                                        <FooterTemplate>
-                                            <asp:CheckBox ID="CkbActPP" runat="server" Checked="true" Enabled="false" />
-                                        </FooterTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField FooterStyle-Width="10%">
-                                        <ItemTemplate>
-                                            <asp:ImageButton ID="IbtEdit" CssClass="BotonEditGrid" ImageUrl="~/images/Edit.png" runat="server" CommandName="Edit" ToolTip="Editar" />
-                                            <asp:ImageButton ID="IbtDelete" CssClass="BotonDeleteGrid" ImageUrl="~/images/deleteV3.png" runat="server" CommandName="Delete" ToolTip="Eliminar" OnClientClick="javascript:return confirm('¿Está seguro de querer eliminar el registro seleccionado?', 'Mensaje de sistema')" />
-                                        </ItemTemplate>
-                                        <EditItemTemplate>
-                                            <asp:ImageButton ID="IbtUpdate" CssClass="BotonUpdateGrid" ImageUrl="~/images/Save.png" runat="server" CommandName="Update" ToolTip="Actualizar" />
-                                            <asp:ImageButton ID="IbtCancel" CssClass="BotonCancelGrid" ImageUrl="~/images/Cancel.png" runat="server" CommandName="Cancel" ToolTip="Cancelar" />
-                                        </EditItemTemplate>
-                                        <FooterTemplate>
-                                            <asp:ImageButton ID="IbtAddNew" CssClass="BotonNewGrid" ImageUrl="~/images/AddNew.png" runat="server" CommandName="AddNew" ToolTip="Nuevo" />
-                                        </FooterTemplate>
-                                    </asp:TemplateField>
-                                </Columns>
-                                <FooterStyle CssClass="GridFooterStyle" />
-                                <HeaderStyle CssClass="GridCabecera" />
-                                <RowStyle CssClass="GridRowStyle" />
-                                <AlternatingRowStyle CssClass="GridFilasIntercaladas" />
-                                <PagerSettings Mode="NumericFirstLast" PageButtonCount="8" />
-                            </asp:GridView>
-                        </div>
-                    </div>
-               
+            <div class="CentrarGridV2" style="--grid-top: <%= TopGrid %>; --grid-width: <%= AnchoGrid %>; --grid-height: <%= AltoGrid %>;">
+                <asp:GridView ID="GrdDatos" runat="server" AutoGenerateColumns="False" AutoGenerateSelectButton="False" ShowFooter="true" DataKeyNames="CodReporte"
+                    CssClass="GridControl DiseñoGrid table table-sm" GridLines="Both" AllowPaging="true" PageSize="8"
+                    OnRowCommand="GrdDatos_RowCommand" OnRowEditing="GrdDatos_RowEditing" OnRowUpdating="GrdDatos_RowUpdating"
+                    OnRowCancelingEdit="GrdDatos_RowCancelingEdit" OnRowDeleting="GrdDatos_RowDeleting" OnRowDataBound="GrdDatos_RowDataBound"
+                    OnPageIndexChanging="GrdDatos_PageIndexChanging">
+                    <Columns>
+                        <asp:TemplateField HeaderText="Cód" HeaderStyle-Width="15%">
+                            <ItemTemplate>
+                                <asp:Label Text='<%# Eval("TipoReporte") %>' runat="server" Width="100px" />
+                            </ItemTemplate>
+                            <EditItemTemplate>
+                                <asp:Label Text='<%# Eval("TipoReporte") %>' runat="server" Width="100%" />
+                            </EditItemTemplate>
+                            <FooterTemplate>
+                                <asp:TextBox ID="TxtTipoRPP" runat="server" MaxLength="20" Width="100%" />
+                            </FooterTemplate>
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="Descripc" HeaderStyle-Width="80%">
+                            <ItemTemplate>
+                                <asp:Label Text='<%# Eval("Descripcion") %>' runat="server" Width="100%" />
+                            </ItemTemplate>
+                            <EditItemTemplate>
+                                <asp:TextBox ID="TxtDesc" Text='<%# Eval("Descripcion") %>' runat="server" MaxLength="50" Width="100%" />
+                            </EditItemTemplate>
+                            <FooterTemplate>
+                                <asp:TextBox ID="TxtDescPP" runat="server" MaxLength="50" Width="100%" />
+                            </FooterTemplate>
+                        </asp:TemplateField>
+                        <asp:TemplateField HeaderText="Acti" ItemStyle-CssClass="AutoColunmGV">
+                            <ItemTemplate>
+                                <asp:CheckBox ID="CkbActP" Checked='<%# Eval("Activo").ToString()=="1" ? true : false %>' runat="server" Enabled="false" />
+                            </ItemTemplate>
+                            <EditItemTemplate>
+                                <asp:CheckBox ID="CkbAct" Checked='<%# Eval("Activo").ToString()=="1" ? true : false %>' runat="server" />
+                            </EditItemTemplate>
+                            <FooterTemplate>
+                                <asp:CheckBox ID="CkbActPP" runat="server" Checked="true" Enabled="false" />
+                            </FooterTemplate>
+                        </asp:TemplateField>
+                        <asp:TemplateField ItemStyle-CssClass="AutoColunmGV">
+                            <ItemTemplate>
+                                <asp:ImageButton ID="IbtEdit" CssClass="BotonEditGrid" ImageUrl="~/images/Edit.png" runat="server" CommandName="Edit" ToolTip="Editar" />
+                                <asp:ImageButton ID="IbtDelete" CssClass="BotonDeleteGrid" ImageUrl="~/images/deleteV3.png" runat="server" CommandName="Delete" ToolTip="Eliminar" OnClientClick="javascript:return confirm('¿Está seguro de querer eliminar el registro seleccionado?', 'Mensaje de sistema')" />
+                            </ItemTemplate>
+                            <EditItemTemplate>
+                                <asp:ImageButton ID="IbtUpdate" CssClass="BotonUpdateGrid" ImageUrl="~/images/Save.png" runat="server" CommandName="Update" ToolTip="Actualizar" />
+                                <asp:ImageButton ID="IbtCancel" CssClass="BotonCancelGrid" ImageUrl="~/images/Cancel.png" runat="server" CommandName="Cancel" ToolTip="Cancelar" />
+                            </EditItemTemplate>
+                            <FooterTemplate>
+                                <asp:ImageButton ID="IbtAddNew" CssClass="BotonNewGrid" ImageUrl="~/images/AddNew.png" runat="server" CommandName="AddNew" ToolTip="Nuevo" />
+                            </FooterTemplate>
+                        </asp:TemplateField>
+                    </Columns>
+                    <FooterStyle CssClass="GridFooterStyle" />
+                    <HeaderStyle CssClass="GridCabecera" />
+                    <RowStyle CssClass="GridRowStyle" />
+                    <AlternatingRowStyle CssClass="GridFilasIntercaladas" />
+                    <PagerSettings Mode="NumericFirstLast" PageButtonCount="8" />
+                </asp:GridView>
             </div>
         </ContentTemplate>
         <Triggers>

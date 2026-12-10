@@ -11,7 +11,7 @@
     <link href="Css/CssPagTrans.css" rel="stylesheet" />
     <link href="Css/CssConsultar.css" rel="stylesheet" />
     <link href="Css/bootstrap.min.css" rel="stylesheet" />
-   <link href="Css/CssSystem/MenuInicio.css" rel="stylesheet"/>
+    <link href="Css/CssSystem/MenuInicio.css" rel="stylesheet" />
     <link href="Css/CssDisenoFrm.css" rel="stylesheet" />
     <%--<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" /> --%>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
@@ -39,7 +39,6 @@
     <script src="/Scripts/WebForms/DetailsView.js"></script>
     <script src="/Scripts/WebForms/WebParts.js"></script>
     <script src="/Scripts/APP/MenuInicio.js"></script>
-
 
     <asp:ContentPlaceHolder ID="head" runat="server">
     </asp:ContentPlaceHolder>
@@ -84,7 +83,7 @@
         <!-- Modal Mensaje -->
         <asp:UpdatePanel ID="UpPnlMdlMensj" runat="server" UpdateMode="Conditional">
             <ContentTemplate>
-                <div class="modal hide fade" id="MensjModal" tabindex="-1" role="dialog">
+                <div class="modal hide fade" id="MensjModal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
                     <div class="modal-dialog" role="document">
                         <div class="modal-content">
                             <div class="modal-header">
@@ -95,29 +94,30 @@
                                 <asp:TextBox ID="TxtMensjMstr" runat="server" CssClass="form-control-sm" Width="100%" MaxLength="350" TextMode="MultiLine" Text="texto del mensaje" Enabled="false" />
                             </div>
                             <div class="modal-footer">
-                                <asp:Button ID="BtnCloseMdlMstr" runat="server" CssClass="btn btn-secondary" Text="cerrar" data-dismiss="modal" />
+                                <asp:Button ID="BtnCloseMdlMstr" runat="server" CssClass="btn btn-secondary" Text="cerrar" UseSubmitBehavior="false"
+                                    OnClientClick="$('#MensjModal').modal('hide'); return false;" />
                             </div>
                         </div>
                     </div>
                 </div>
             </ContentTemplate>
             <Triggers>
-                <asp:PostBackTrigger ControlID="BtnCloseMdlMstr" />
             </Triggers>
         </asp:UpdatePanel>
         <!-- Modal Alerta nueva Reserva -->
-        <div id="ModalAlertNewRva" class="modal fade " tabindex="-1" role="dialog">
+        <div class="modal fade" id="ModalAlertNewRva" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false">
             <div class="modal-dialog modal-lg" role="document">
                 <div class="modal-content">
                     <div class="modal-header">
                         <h4 class="modal-title">
                             <asp:Label ID="LblTitAlrt" runat="server" Text="Alertas" /></h4>
                     </div>
+                    <asp:Button ID="BtnCargarAlerta" runat="server" Style="display: none" UseSubmitBehavior="false" OnClick="BtnCargarAlerta_Click" />
                     <asp:UpdatePanel ID="UpPlAlert" runat="server" UpdateMode="Conditional">
                         <ContentTemplate>
                             <div class="modal-footer">
                                 <asp:Button ID="BtnExpModlAlrNewRva" runat="server" class="btn btn-secondary" Text="exportar" OnClick="BtnExpModlAlrNewRva_Click" />
-                                <asp:Button ID="BtnCerrarAlerta" runat="server" CssClass="btn btn-secondary" Text="cerrar" data-dismiss="modal" /><%----%>
+                                <asp:Button ID="BtnCerrarAlerta" runat="server" CssClass="btn btn-secondary" Text="cerrar" OnClick="BtnCerrarAlerta_Click" /><%--data-dismiss="modal"--%>
                             </div>
                             <div class="modal-body">
                                 <div class="row">
@@ -139,12 +139,12 @@
                                                             <asp:Literal ID="litSmfro" runat="server"></asp:Literal>
                                                         </ItemTemplate>
                                                     </asp:TemplateField>
-                                                    <asp:TemplateField HeaderText="ot">
+                                                    <asp:TemplateField HeaderText="ot" ItemStyle-CssClass="AutoColunmGV">
                                                         <ItemTemplate>
                                                             <asp:Label ID="LblOT" Text='<%# Eval("Orden") %>' runat="server" />
                                                         </ItemTemplate>
                                                     </asp:TemplateField>
-                                                    <asp:TemplateField HeaderText="Pos">
+                                                    <asp:TemplateField HeaderText="Pos" ItemStyle-CssClass="AutoColunmGV">
                                                         <ItemTemplate>
                                                             <asp:Label ID="LblPos" Text='<%# Eval("Pos") %>' runat="server" />
                                                         </ItemTemplate>
@@ -156,30 +156,30 @@
                                                     </asp:TemplateField>
                                                     <asp:TemplateField HeaderText="P/N">
                                                         <ItemTemplate>
-                                                            <asp:Label ID="LblPN" Text='<%# Eval("PN") %>' runat="server" />
+                                                            <asp:Label ID="LblPN" Text='<%# Eval("PN") %>' runat="server" ItemStyle-CssClass="AutoColunmGV" />
                                                         </ItemTemplate>
                                                     </asp:TemplateField>
-                                                    <asp:TemplateField HeaderText="cant sol">
+                                                    <asp:TemplateField HeaderText="cant sol" ItemStyle-CssClass="AutoColunmGV">
                                                         <ItemTemplate>
                                                             <asp:Label Text='<%# Eval("Cant") %>' runat="server" />
                                                         </ItemTemplate>
                                                     </asp:TemplateField>
-                                                    <asp:TemplateField HeaderText="Cant. entregada">
+                                                    <asp:TemplateField HeaderText="Cant. entregada" ItemStyle-CssClass="AutoColunmGV">
                                                         <ItemTemplate>
                                                             <asp:Label Text='<%# Eval("CantidadEntregada") %>' runat="server" />
                                                         </ItemTemplate>
                                                     </asp:TemplateField>
-                                                    <asp:TemplateField HeaderText="camt.stock">
+                                                    <asp:TemplateField HeaderText="camt.stock" ItemStyle-CssClass="AutoColunmGV">
                                                         <ItemTemplate>
                                                             <asp:Label Text='<%# Eval("Cant_Stock") %>' runat="server" />
                                                         </ItemTemplate>
                                                     </asp:TemplateField>
-                                                    <asp:TemplateField HeaderText="cant. insp">
+                                                    <asp:TemplateField HeaderText="cant. insp" ItemStyle-CssClass="AutoColunmGV">
                                                         <ItemTemplate>
                                                             <asp:Label Text='<%# Eval("Cant_Insp") %>' runat="server" />
                                                         </ItemTemplate>
                                                     </asp:TemplateField>
-                                                    <asp:TemplateField HeaderText="Pedido">
+                                                    <asp:TemplateField HeaderText="Pedido" ItemStyle-CssClass="AutoColunmGV">
                                                         <ItemTemplate>
                                                             <asp:Label Text='<%# Eval("Pedido") %>' runat="server" />
                                                         </ItemTemplate>
@@ -205,10 +205,13 @@
                             </div>
                         </ContentTemplate>
                         <Triggers>
-                            <%--<asp:AsyncPostBackTrigger ControlID ="BtnCerrarAlerta" EventName="Click" />--%>
+                            <asp:AsyncPostBackTrigger ControlID="BtnCerrarAlerta" EventName="Click" />
                             <%--<asp:PostBackTrigger ControlID="IbnNewRvaRevd" />--%>
                             <%----%>
+                            <asp:AsyncPostBackTrigger ControlID="BtnCargarAlerta" EventName="Click" />
+                            <asp:AsyncPostBackTrigger ControlID="IbnNewRvaRevd" EventName="Click" />
                             <asp:PostBackTrigger ControlID="BtnExpModlAlrNewRva" />
+                            <%--<asp:PostBackTrigger ControlID="BtnCerrarAlerta" />--%>
                         </Triggers>
                     </asp:UpdatePanel>
                 </div>
@@ -303,6 +306,97 @@
             <asp:ContentPlaceHolder ID="CuerpoPagina" runat="server">
             </asp:ContentPlaceHolder>
         </div>
+        <script type="text/javascript">
+            (function () {
+                var INTERVALO = 1 * 60 * 1000;//  1 * 60 * 1000; 1 min ||  30 * 1000; 30 seg
+                var REABRIR_MS = 3 * 60 * 1000;   // cada cuánto se vuelve a abrir una alerta pendiente 3 min
+                var BASE = '<%= ResolveUrl("~/") %>';   // raíz de la app
+                var abiertas = {};                      // IdAlerta ya mostradas
+                var bloqueadas = [];                   // formularios bloqueados por el navegadormularios que el navegador bloqueó
+
+                function urlFormulario(a) {
+                    var ruta = (a.ruta || '').replace(/^\/+/, '');   // quita "/" inicial
+                    if (ruta && ruta.slice(-1) !== '/') ruta += '/';
+                    return BASE + ruta + a.frm + '.aspx';
+                }
+                function revisarAlerta() {
+                    if (document.hidden)
+                        return;
+                    var xhr = new XMLHttpRequest();
+                    xhr.open('GET', '/AlertaRva.ashx?_=' + Date.now(), true);
+                    xhr.onreadystatechange = function () {
+                        if (xhr.readyState !== 4 || xhr.status !== 200 || !xhr.responseText)
+                            return;
+                        var data;
+                        try {
+                            data = JSON.parse(xhr.responseText);
+                        } catch (e) {
+                            return;
+                        }
+                        procesarAlertas(data.alertas || []);
+                    };
+                    xhr.send();
+                }
+                function procesarAlertas(alertas) {
+                    // Si una alerta ya no está pendiente, se olvida
+                    var vigentes = {};
+                    alertas.forEach(function (a) { vigentes[a.id] = true; });
+                    Object.keys(abiertas).forEach(function (k) {
+                        if (!vigentes[k]) delete abiertas[k];
+                    });
+
+                    alertas.forEach(function (a) {
+                        var ultima = abiertas[a.id];
+                        if (ultima && (Date.now() - ultima) < REABRIR_MS) return;   // aún no toca reabrir
+
+                        if (!a.frm || !a.ruta) {
+                            console.warn('[Alertas] La alerta ' + a.id + ' no tiene Frm o RutaFrm definidos');
+                            return;
+                        }
+                        abrirFormulario(a);
+                    });
+                }
+                function abrirFormulario(a) {
+                    abiertas[a.id] = Date.now();   // guarda la hora, en vez de true
+                    var url = urlFormulario(a);
+                    var w = window.open(url, 'alerta_' + a.id, 'width=1000,height=700,scrollbars=yes,resizable=yes');
+                    if (!w) {
+                        bloqueadas.push({ id: a.id, url: url });
+                        mostrarAvisoBloqueados();
+                    }
+                }
+                // Plan B si el navegador bloquea las ventanas: barra con enlaces para que el usuario haga clic
+                function mostrarAvisoBloqueados() {
+                    var bar = document.getElementById('barAlertasBloq');
+                    if (!bar) {
+                        bar = document.createElement('div');
+                        bar.id = 'barAlertasBloq';
+                        bar.style.cssText = 'position:fixed;bottom:10px;right:10px;z-index:99999;' +
+                            'background:#fff3cd;border:1px solid #e0c36a;padding:10px 14px;' +
+                            'border-radius:6px;box-shadow:0 2px 8px rgba(0,0,0,.25);font-size:13px;';
+                        document.body.appendChild(bar);
+                    }
+                    bar.innerHTML = '<b>Tienes alertas pendientes:</b><br/>';
+                    bloqueadas.forEach(function (b) {
+                        var link = document.createElement('a');
+                        link.href = b.url;
+                        link.target = 'alerta_' + b.id;
+                        link.textContent = 'Abrir alerta ' + b.id;
+                        link.style.display = 'block';
+                        link.onclick = function () {
+                            bloqueadas = bloqueadas.filter(function (x) { return x.id !== b.id; });
+                            if (bloqueadas.length) mostrarAvisoBloqueados(); else bar.remove();
+                        };
+                        bar.appendChild(link);
+                    });
+                }
+                document.addEventListener('visibilitychange', function () {
+                    if (!document.hidden) revisarAlerta();
+                });
+                // setTimeout(revisarAlerta, 3000);     // primera revisión al cargar
+                setInterval(revisarAlerta, INTERVALO);
+            })();
+        </script>
     </form>
 </body>
 </html>

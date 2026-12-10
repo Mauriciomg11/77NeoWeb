@@ -154,7 +154,7 @@
                                 <asp:Button ID="BtnImprimir" runat="server" CssClass="btn btn-primary Font_btnSelect" Width="13%" OnClick="BtnImprimir_Click" OnClientClick="target ='';" Text="imprimir" Visible="false" />
                                 <asp:Button ID="BtnEliminar" runat="server" CssClass="btn btn-success Font_btnCrud" Width="13%" OnClick="BtnEliminar_Click" OnClientClick="target ='';" Text="eliminar" />
                                 <asp:Button ID="BtnRecurso" runat="server" CssClass="btn btn-primary Font_btnSelect" Width="13%" OnClick="BtnRecurso_Click" OnClientClick="target ='';" Text="consultar" />
-                                <asp:Button ID="BtnGenerarOT" runat="server" CssClass="btn btn-success Font_btnCrud" Width="13%" OnClick="BtnGenerarOT_Click" OnClientClick="target ='';" Text="nuevo" />
+                                <asp:Button ID="BtnGenerarOT" runat="server" CssClass="btn btn-success Font_btnCrud" Width="13%" OnClick="BtnGenerarOT_Click" OnClientClick="target ='';" Text="nuevo"/>
                             </div>
                             <div class="col-sm-5">
                                 <asp:Button ID="BtnAK" runat="server" CssClass="btn btn-outline-primary" OnClick="BtnAK_Click" Width="30%" Font-Size="14px" Font-Bold="true" Text="Aeronave" OnClientClick="target ='';" />

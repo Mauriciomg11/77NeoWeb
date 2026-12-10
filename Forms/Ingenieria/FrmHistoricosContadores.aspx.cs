@@ -175,6 +175,13 @@ namespace _77NeoWeb.Forms.Ingenieria
                 }
             }
         }
+        protected string AnchoGrid = "80%"; // Asignas width  dinámicamente al estilo CentrarGridV2
+        protected string TopGrid = "1px"; // Asigna top  dinámicamente al estilo CentrarGridV2
+        protected string AltoGrid = "400px"; // Asigna Alto de la Div
+        protected string AnchoGrid2 = "80%"; // Asignas width  dinámicamente al estilo CentrarGridV2
+        protected string TopGrid2 = "1px"; // Asigna top  dinámicamente al estilo CentrarGridV2
+        protected string AltoGrid2 = "400px"; // Asigna Alto de la Div
+
         protected void BIndDContNull()
         {
             DataTable DtB = new DataTable();

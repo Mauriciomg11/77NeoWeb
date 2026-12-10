@@ -10,13 +10,9 @@ namespace _77NeoWeb
 {
     public class Global : System.Web.HttpApplication
     {
-        ///private IntervTaHSvc _myService;
         protected void Application_Start(object sender, EventArgs e)
         {
-            //_myService = new IntervTaHSvc();
-            //_myService.StartAsync(CancellationToken.None);// Prueba para ejecutar un timer en determinado tiempo
             string JQueryVer = "1.11.3";
-            // BundleConfig.RegisterBundles(BundleTable.Bundles);
             ScriptManager.ScriptResourceMapping.AddDefinition("jquery", new ScriptResourceDefinition
             {
                 Path = "~/js/jquery-" + JQueryVer + ".min.js",
@@ -30,6 +26,7 @@ namespace _77NeoWeb
         protected void Session_Start(object sender, EventArgs e)
         {
             /*
+            10.02.05.44 | 10/12/2026 | FrmInicio Se implementa el codigo cuando inicie el sistema abra las alertas que se ejecuta solo al iniciar el sistema | MasterTransac el modal ModalAlertNewRva abrira cada 1 automaticamente en cualquier formulario por medio del archivo AlertaRva.ashx | Control numero usuarios
             10.02.05.43 | 22/11/2026 | FrmOrdenCompra el valor IVA debe ser Double y no int, porque sale error al asignar una SP a la nueva compra
             10.02.05.42 | 12/11/2026 | FrmPropuestaReciboElemV2 y CsInsertElementoAlmacen Enviar correo al recibir un elemento de otra compañia | FrmPropuesta Idioma - Correo Generar OT
             10.02.05.41 | 11/11/2026 | FrmPropuesta alerta por correo ASP.NET a logistica | Valorizacion exportar plantilla y correo
@@ -56,7 +53,7 @@ namespace _77NeoWeb
             10.02.05.21 | 04/02/2025 | corrección formularios Incoming y Movimientos Almacen, no se visualizaba el detalle
             10.02.05.21 | 28/01/2025 | implementacion Menu
              */
-            Session["77Version"] = "10.02.05.43";
+            Session["77Version"] = "10.02.05.44";
             Session["77Act"] = "1";
             Session["$VR"] = "";
             Session["Nit77Cia"] = ""; // Nita cia 811035879-1
@@ -75,7 +72,7 @@ namespace _77NeoWeb
             Session["IdUsuRP"] = ""; // FrmPefil
             Session["CodidUsrPerfil"] = 0; // FrmPefil
             Session["IdFormRP"] = 0; // FrmPefil
-            Session["D[BX"] = ""; //NomBD DbNeoSinDatos
+            Session["D[BX"] = ""; //
             Session["NomCiaPpal"] = "TwoGoWorking S.A.S."; // FrmPefil
             Session["SigCiaPpal"] = "";
             Session["SigCia"] = "";
@@ -90,6 +87,7 @@ namespace _77NeoWeb
             Session["AlrtNewRva"] = "N";// prueba para llamar un metodo desde una clase para las alertas
             Session["TblIdmGrl"] = "";//Guarda la estructura y datos de la tabla idioma general
             Session["NomExprt"] = "77NEO";//Nombre que toma la pestaña del exportar
+                                        
         }
         protected void Application_BeginRequest(object sender, EventArgs e)
         {
@@ -108,11 +106,7 @@ namespace _77NeoWeb
 
         protected void Session_End(object sender, EventArgs e)
         {
-            // _myService?.StopAsync(CancellationToken.None);
-            // _myService?.Dispose();
-
-            FormsAuthentication.SignOut();
-            Session.Abandon();
+            ControlSesiones.Cerrar(Session.SessionID);           
         }
         protected void Application_End(object sender, EventArgs e)
         {

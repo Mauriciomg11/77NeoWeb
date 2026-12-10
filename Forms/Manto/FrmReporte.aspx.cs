@@ -1947,6 +1947,7 @@ namespace _77NeoWeb.Forms.Manto
                 sqlCon.Open();
                 using (SqlTransaction Transac = sqlCon.BeginTransaction())
                 {
+                    string S_Correo = "", S_Asunto = "", S_Cuerpo = "";
                     string VBQuery = string.Format("EXEC SP_TablasManto 3,@Usu,'','','','','','','','','','','','','','',@Rte,0,0,0,0,@ICC,'01-01-1','02-01-1','03-01-1'	");
                     using (SqlCommand SC = new SqlCommand(VBQuery, sqlCon, Transac))
                     {
@@ -1955,7 +1956,16 @@ namespace _77NeoWeb.Forms.Manto
                             SC.Parameters.AddWithValue("@Usu", Session["C77U"].ToString());
                             SC.Parameters.AddWithValue("@Rte", TxtNroRte.Text);
                             SC.Parameters.AddWithValue("@ICC", Session["!dC!@"]);
-                            SC.ExecuteNonQuery();
+                            SqlDataReader SDR = SC.ExecuteReader();
+                            if (SDR.Read())
+                            {
+                                S_Correo = HttpUtility.HtmlDecode(SDR["Correo"].ToString().Trim());
+                                S_Asunto = HttpUtility.HtmlDecode(SDR["Asunto"].ToString().Trim());
+                                S_Cuerpo = HttpUtility.HtmlDecode(SDR["Cuerpo"].ToString().Trim());
+                                string S_From = "Notificación 77NEO <" + "soporteneosystem@gmail.com" + ">";
+                                Cnx.EnviarCorreo(S_From, S_Correo, S_Asunto, S_Cuerpo);
+                            }
+                            SDR.Close();
                             Transac.Commit();
                             CkbNotif.Checked = true;
                             BtnNotificar.Enabled = false;

@@ -42,8 +42,7 @@ namespace _77NeoWeb.Forms.Almacen
             {
                 TitForm.Text = "";
                 IdiomaControles();
-                BindModal();
-                ScriptManager.RegisterStartupScript(Page, Page.GetType(), "ModalAlerta", "$('#ModalAlerta').modal();", true);
+                BindModal();              
                 // Llama a la función JS que inicia el parpadeo
                 Idioma = (DataTable)ViewState["TablaIdioma"];
                 string S_Mensj ="";
@@ -76,9 +75,7 @@ namespace _77NeoWeb.Forms.Almacen
                     Idioma.Rows.Add(bO, bT);
                     if (bO.Equals("Caption"))
                     { Page.Title = bT; ViewState["PageTit"] = bT; }
-                    TitForm.Text = bO.Equals("Titulo") ? bT : TitForm.Text;
-                    LblTitAlrt.Text = bO.Equals("Titulo") ? bT : LblTitAlrt.Text;
-                    LblTitAlertaSPRp.Text = bO.Equals("LblTitAlertaSPRp") ? bT : LblTitAlertaSPRp.Text;
+                    TitForm.Text = bO.Equals("Titulo") ? bT : TitForm.Text;         
                     GrdAlrta.EmptyDataText = bO.Equals("SinRegistros") ? bT : GrdAlrta.EmptyDataText;
                     GrdAlrta.Columns[0].HeaderText = bO.Equals("PedidoMstr") ? bT : GrdAlrta.Columns[0].HeaderText;
                     GrdAlrta.Columns[1].HeaderText = bO.Equals("ReferenciaMst") ? bT : GrdAlrta.Columns[1].HeaderText;
@@ -88,13 +85,16 @@ namespace _77NeoWeb.Forms.Almacen
                     GrdAlrta.Columns[7].HeaderText = bO.Equals("GrdFechaAprob") ? bT : GrdAlrta.Columns[7].HeaderText;
                     GrdAlrta.Columns[8].HeaderText = bO.Equals("LblUsrMstr") ? bT : GrdAlrta.Columns[8].HeaderText;
                     GrdAlrta.Columns[9].HeaderText = bO.Equals("GrdPPt") ? bT : GrdAlrta.Columns[9].HeaderText;
-                    BtnExportarModl.Text = bO.Equals("BtnExportMstr") ? bT : BtnExportarModl.Text;
-                    BtnCerrarAlerta.Text = bO.Equals("BtnCerrarMst") ? bT : BtnCerrarAlerta.Text;
+                    BtnExportar.Text = bO.Equals("BtnExportMstr") ? bT : BtnExportar.Text;
+                    BtnVerificado.Text = bO.Equals("BtnCerrarMst") ? bT : BtnVerificado.Text;
                 }
                 sqlCon.Close();
                 ViewState["TablaIdioma"] = Idioma;
             }
         }
+        protected string AnchoGrid = "80%"; // Asignas width  dinámicamente al estilo CentrarGridV2
+        protected string TopGrid = "15px"; // Asigna top  dinámicamente al estilo CentrarGridV2
+        protected string AltoGrid = "200px"; // Asigna Alto de la Div
         protected void BindModal()
         {
             Cnx.SelecBD();
@@ -117,8 +117,21 @@ namespace _77NeoWeb.Forms.Almacen
                     }
                 }
             }
+        }       
+        protected void BtnVerificado_Click(object sender, EventArgs e)
+        {
+            Cnx.SelecBD();
+            using (SqlConnection SCx = new SqlConnection(Cnx.GetConex()))
+            {
+                string S_Qry = string.Format(" DELETE FROM TblAlertaUsuario WHERE CodUsuario = '{0}' AND IdAlerta= {1} AND IdConfigCia ={2}",
+                                                Session["C77U"].ToString(), 7, Session["!dC!@"]);
+                SCx.Open();
+                using (SqlCommand SC = new SqlCommand(S_Qry, SCx))
+                { SC.ExecuteNonQuery(); }
+            }
+            ScriptManager.RegisterStartupScript(this, GetType(), Guid.NewGuid().ToString(), "window.close();", true);
         }
-        protected void BtnExportarModl_Click(object sender, EventArgs e)
+        protected void BtnExportar_Click(object sender, EventArgs e)
         {
             try
             {

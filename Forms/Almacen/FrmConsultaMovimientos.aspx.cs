@@ -53,6 +53,7 @@ namespace _77NeoWeb.Forms.Almacen
                 ModSeguridad();
                 BindBDdl("", "", "", "UPD");
                 RdbMdlBusqPN.Checked = true;
+                CkbAlterno.Checked = true; DdlSN.Enabled = false; DdlLote.Enabled = false;
             }
             ScriptManager.RegisterClientScriptBlock(this, GetType(), "none", "<script>myFuncionddl();</script>", false);
         }
@@ -165,6 +166,10 @@ namespace _77NeoWeb.Forms.Almacen
                 ViewState["TablaIdioma"] = Idioma;
             }
         }
+        protected string AnchoGrid = "90%"; // Asignas width  dinámicamente al estilo CentrarGridV2
+        protected string TopGrid = "1px"; // Asigna top  dinámicamente al estilo CentrarGridV2
+        protected string AltoGrid = "200px"; // Asigna Alto de la Div
+
         protected void BindBDdl(string Pn, string Sn, string Lote, string Accion)
         {
             Idioma = (DataTable)ViewState["TablaIdioma"];
@@ -358,7 +363,8 @@ namespace _77NeoWeb.Forms.Almacen
         { BindBusPn(DdlPN.Text.Trim()); }
         //**************** Modal ***********************************
         protected void BtnConsultar_Click(object sender, EventArgs e)
-        { ScriptManager.RegisterStartupScript((sender as Control), this.GetType(), "Popup", "ShowPopup();", true);
+        {
+            ScriptManager.RegisterStartupScript((sender as Control), this.GetType(), "Popup", "ShowPopup();", true);
             Page.Title = ViewState["PageTit"].ToString().Trim();
         }
         protected void BindMdlBusq()
@@ -450,20 +456,17 @@ namespace _77NeoWeb.Forms.Almacen
                 Cnx.SelecBD();
                 using (SqlConnection sqlConB = new SqlConnection(Cnx.GetConex()))
                 {
-                    string VbPn = DdlPN.Text.Trim();
-                    string VbSn = DdlSN.Text.Trim();
-                    string VbLot = DdlLote.Text.Trim();
-                    if (CkbAlterno.Checked == true) { VbPn = ""; VbSn = ""; VbLot = ""; }
                     CsTypExportarIdioma CursorIdioma = new CsTypExportarIdioma();
                     CursorIdioma.Alimentar("CURDATOSCONSULTA1", Session["77IDM"].ToString().Trim());
-                    string VbTxtSql = "EXEC SP_TablasLogistica 5, @Rf,@Pn   ,@Sn,@Lt,'','','','','CURDATOSCONSULTA1',0,0,@ExpVlr,1,@Idm,@ICC,'01-01-1','02-01-1','03-01-1'";
+                    string VbTxtSql = "EXEC SP_TablasLogistica 5, @Rf,@Pn, @Sn,@Lt,'','','','','CURDATOSCONSULTA1',@Altn,0,@ExpVlr,1,@Idm,@ICC,'01-01-1','02-01-1','03-01-1'";
                     sqlConB.Open();
                     using (SqlCommand SC = new SqlCommand(VbTxtSql, sqlConB))
-                    {                       
+                    {
                         SC.Parameters.AddWithValue("@Rf", ViewState["CodReferencia"]);
-                        SC.Parameters.AddWithValue("@Pn", VbPn);
-                        SC.Parameters.AddWithValue("@Sn", VbSn);
-                        SC.Parameters.AddWithValue("@Lt", VbLot);
+                        SC.Parameters.AddWithValue("@Pn", DdlPN.Text.Trim());
+                        SC.Parameters.AddWithValue("@Sn", DdlSN.Text.Trim());
+                        SC.Parameters.AddWithValue("@Lt", DdlLote.Text.Trim());
+                        SC.Parameters.AddWithValue("@Altn", CkbAlterno.Checked == true ? 1 : 0);
                         SC.Parameters.AddWithValue("@ExpVlr", ViewState["VblCE4"]);
                         SC.Parameters.AddWithValue("@Idm", Session["77IDM"]);
                         SC.Parameters.AddWithValue("@ICC", Session["!dC!@"]);
@@ -622,6 +625,12 @@ namespace _77NeoWeb.Forms.Almacen
                 string VbcatUs = Session["C77U"].ToString(), VbcatNArc = ViewState["PFileName"].ToString(), VbcatVer = Session["77Version"].ToString(), VbcatAct = Session["77Act"].ToString();
                 Cnx.UpdateErrorV2(VbcatUs, VbcatNArc, "Exportar Excel Aeronaves", Ex.StackTrace.Substring(Ex.StackTrace.Length > 300 ? Ex.StackTrace.Length - 300 : 0, 300), Ex.Message, VbcatVer, VbcatAct);
             }
+        }
+
+        protected void CkbAlterno_CheckedChanged(object sender, EventArgs e)
+        {
+            if (CkbAlterno.Checked == true) { DdlSN.Enabled = false; DdlSN.Text = ""; DdlLote.Enabled = false; DdlLote.Text = ""; }
+            else { DdlSN.Enabled = true; DdlSN.Text = ""; DdlLote.Enabled = true; DdlLote.Text = ""; }
         }
     }
 }

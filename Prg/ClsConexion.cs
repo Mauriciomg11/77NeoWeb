@@ -16,12 +16,16 @@ namespace _77NeoWeb.prg
         static public string PMensj;
         static public string Produccion;
 
-        string VblConexion, VblDecimal;
+        string VblConexion, VblDecimal, S_Sv, S_BD, S_Us, S_Ps;
 
         public ClsConexion()
         {
             this.VblConexion = "";
-            Produccion = "Y";//N = para trabajar en el desarrollo | Y  =aplica para Producción            
+            Produccion = "Y";//N = para trabajar en el desarrollo | Y  =aplica para Producción
+            S_Sv = "23.102.100.143"; //23.102.100.143|20.1.170.14
+            S_BD = "DbConfigWeb";
+            S_Us = "sa";
+            S_Ps = "Medellin2021**";
         }
         public void SelecBD()
         {
@@ -145,7 +149,7 @@ namespace _77NeoWeb.prg
                 switch (VbNomBD.Substring(0, 3))
                 {
                     case "Web":
-                        this.VblConexion = string.Format(ConfigurationManager.ConnectionStrings["WebPConexDB"].ConnectionString, "", VbNomBD, "", "");
+                        //this.VblConexion = string.Format(ConfigurationManager.ConnectionStrings["WebPConexDB"].ConnectionString, "", VbNomBD, "", "");
                         break;
                     default:
                         this.VblConexion = string.Format(ConfigurationManager.ConnectionStrings["PConexDB"].ConnectionString, VblNomSrv, VbNomBD, VbUsu, VblPass);
@@ -159,12 +163,16 @@ namespace _77NeoWeb.prg
             {
                 /*return this.VblConexion = string.Format(ConfigurationManager.ConnectionStrings["PConexDBPpalPrmtr"].ConnectionString, @"77NEO01", "DbConfigWeb", "sa", "admindemp");*/
                 // string Vb1S = "23.102.100.143";//@"aircraft\SQLEXPRESS";
-                return this.VblConexion = string.Format(ConfigurationManager.ConnectionStrings["PConexDBPpalPrmtr"].ConnectionString, "23.102.100.143", "DbConfigWeb", "sa", "Medellin2021**");
+                // return this.VblConexion = string.Format(ConfigurationManager.ConnectionStrings["PConexDBPpalPrmtr"].ConnectionString, "23.102.100.143", "DbConfigWeb", "sa", "Medellin2021**");
+                //return this.VblConexion = string.Format(ConfigurationManager.ConnectionStrings["PConexDBPpalPrmtr"].ConnectionString, "20.1.170.14", "DbConfigWeb", "sa", "Medellin2021**");
+                return this.VblConexion = string.Format(ConfigurationManager.ConnectionStrings["PConexDBPpalPrmtr"].ConnectionString, S_Sv, S_BD, S_Us, S_Ps);
             }
             else
             {//Configuracion web en diseño
              // return this.VblConexion = string.Format(ConfigurationManager.ConnectionStrings["PConexDBPpalPrmtr"].ConnectionString, @"77NEO01", "DbConfigWeb", "sa", "admindemp");
-                return this.VblConexion = string.Format(ConfigurationManager.ConnectionStrings["PConexDBPpalPrmtr"].ConnectionString, "23.102.100.143", "DbConfigWeb", "sa", "Medellin2021**");
+             // return this.VblConexion = string.Format(ConfigurationManager.ConnectionStrings["PConexDBPpalPrmtr"].ConnectionString, "23.102.100.143", "DbConfigWeb", "sa", "Medellin2021**");
+             //return this.VblConexion = string.Format(ConfigurationManager.ConnectionStrings["PConexDBPpalPrmtr"].ConnectionString, "20.1.170.14", "DbConfigWeb", "sa", "Medellin2021**");
+                return this.VblConexion = string.Format(ConfigurationManager.ConnectionStrings["PConexDBPpalPrmtr"].ConnectionString, S_Sv, S_BD, S_Us, S_Ps);
             }
         }
         public string GetConex() { return this.VblConexion; }
@@ -385,13 +393,13 @@ namespace _77NeoWeb.prg
             }
         }
         //************************************** CONEXION TEMPORAL **************************************
-        public string GetUsr() { return "00000157"; }//00000082 Cirrus| 00000154 OPE | 00000157 -158 Mauro Admon | 00000129 | 00000110
-        public int GetIdCia() { return 25; }// 1 TwoGoWo |21 Demp | 12 ADA | 20 HCT | 3 Alca
+        public string GetUsr() { return "00000154"; }//00000082 Cirrus| 00000154 OPE | 00000157 OM-154 | 00000129 | 00000110
+        public int GetIdCia() { return 24; }// 1 TwoGoWo |21 Demp | 12 ADA | 20 HCT | 3 Alca | 24 MoonF Oper | 25 MoonFl Oma|26 MOONF
         public string GetMonedLcl() { return "COP"; }//  "COP|USD"
         public int GetFormatFecha() { return 103; }// 103 formato europeo dd/MM/yyyy | 101 formato EEUU MM/dd/yyyyy
-        public string GetNit() { return "2525252525-5"; } // 901338233-1 TwoGoWo-cirrus | P93000086218 - ALCA || 242424242-7  Opera  || 2525252525-5 OMA
+        public string GetNit() { return "242424242-7"; } // 901338233-1 TwoGoWo-cirrus | P93000086218 - ALCA || 242424242-7  Opera  |2525252525-5 OMA|901463209-7 MOONF
         public string GetBD() { return "DbNeoDempV2"; }// DbNeoDemp2016||DbNeoDempV2 |DbNeoAda | DbNeoHCT ||| BDNeoW  ||
-        public string GetSvr() { return @"23.102.100.143"; }// 77NEO01|| 23.102.100.143 ||
+        public string GetSvr() { return @"23.102.100.143"; }// 77NEO01|| 23.102.100.143 || 20.1.170.14
         public string GetUsSvr() { return "sa"; }//  "sa"
         public string GetPas() { return "Medellin2021**"; }// admindemp|| Medellin2021**
         public string GetIdm()

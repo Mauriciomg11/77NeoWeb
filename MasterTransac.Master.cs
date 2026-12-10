@@ -15,6 +15,7 @@ using System.Threading;
 using _77NeoWeb.Prg.PrgIngenieria;
 using ClosedXML.Excel;
 using System.IO;
+using System.Web.Security;
 
 namespace _77NeoWeb
 {
@@ -27,11 +28,14 @@ namespace _77NeoWeb
         DataSet DSAlrtOD = new DataSet();
         protected void Page_Load(object sender, EventArgs e)
         {
-            /*Response.Cache.SetCacheability(HttpCacheability.NoCache); // Evitar cache
-            Response.Cache.SetExpires(DateTime.Now.AddMinutes(-1)); // Expirar cache inmediatamente
-            Response.Cache.SetNoStore(); // No guardar nada en el cache*/
+            if (Session["C77U"] == null || !ControlSesiones.Tocar())
+            {
+                ControlSesiones.Cerrar(Session.SessionID);
+                Session.Abandon();
+                Response.Redirect("~/Login.aspx");
+                return;
+            }
             LblCia.Text = Session["SigCia"].ToString() + " - " + Session["N77U"].ToString();
-            //IdiomaControles();
             LoadMenu();
             if (Session["77IDM"].ToString() == "4")
             {
@@ -50,15 +54,15 @@ namespace _77NeoWeb
             DataRow[] DR = IdiomaAll.Select("CodF='0'");
             if (Cnx.ValidaDataRowVacio(DR))
             { Idioma = DR.CopyToDataTable(); ViewState["TablaIdioma"] = Idioma; }
-        }     
-       /* protected void Page_PreRender(object sender, EventArgs e)
-        {
-           // Trdctr.Traducir(this, Trdctr.ListaCodF()); // si se activa afecta a todos los formulario llevando un valor 1 a todos los objetos
-        }*/
+        }
+        /* protected void Page_PreRender(object sender, EventArgs e)
+         {
+            // Trdctr.Traducir(this, Trdctr.ListaCodF()); // si se activa afecta a todos los formulario llevando un valor 1 a todos los objetos
+         }*/
         protected void IbnRegresar_Click(object sender, ImageClickEventArgs e)
         {
             Response.Redirect("~/Forms/Seguridad/FrmInicio.aspx");
-        }        
+        }
         /// Metodo para traer el menu desde la base de datos
         ///    /// <param name="Us">codigo del usuario</param>
         /// <param name="ICC">Codigo de la empresa</param>
@@ -125,17 +129,14 @@ namespace _77NeoWeb
         /// <param name="sender"></param>
         /// <param name="e"></param>
         protected void IbnSalir_Click(object sender, EventArgs e)
-        {
+        {            
+            ControlSesiones.Cerrar(Session.SessionID);
             Session["Login77"] = null;
             Session["D[BX"] = "";
             Session["Nit77Cia"] = "";
             Session["$VR"] = "";
-            // Session["V$U@"] = "";
-            // Session["P@$"] = "";
-            //   Session["SigCia"] = "";
-            ///System.Web.Security.FormsAuthentication.SignOut();
-            //   Session.Abandon();
-
+            FormsAuthentication.SignOut();
+            Session.Abandon();
             Response.Redirect("~/FrmAcceso.aspx");
         }
         protected void LkbCambPass_Click(object sender, EventArgs e)
@@ -161,7 +162,7 @@ namespace _77NeoWeb
         //************************************ < Metodos de la alerta de nuevas reservas sin revisar> ************************************
         public void DatosNewRva()
         {
-            Cnx.SelecBD();
+           /* Cnx.SelecBD();
             using (SqlConnection sqlConB = new SqlConnection(Cnx.GetConex()))
             {
                 string VbTxtSql = "EXEC SP_PANTALLA_Reserva 8, @Cs,'','','',0,0,0, @ICC,'01-1-2009','01-01-1900','01-01-1900'";
@@ -177,13 +178,18 @@ namespace _77NeoWeb
                         if (DTAlrtNewRva.Rows.Count > 0) { GrdAlrtNewRva.DataSource = DTAlrtNewRva; GrdAlrtNewRva.DataBind(); }
                         else { GrdAlrtNewRva.DataSource = null; GrdAlrtNewRva.DataBind(); }
                         ViewState["DTAlrtNewRva"] = DTAlrtNewRva;
+                        //ScriptManager.RegisterStartupScript(this, GetType(), "abrirAlerta", "$('#ModalAlertNewRva').modal({backdrop:'static',keyboard:false,show:true});", true);
+
+
+                        //ScriptManager.RegisterStartupScript(UpPlAlert, UpPlAlert.GetType(), "MostrarAlerta", "$('#ModalAlertNewRva').modal({ backdrop: 'static', keyboard: false, show: true });", true);
+                        ScriptManager.RegisterStartupScript(UpPlAlert, UpPlAlert.GetType(), "MostrarAlerta", @"var m = $('#ModalAlertNewRva'); m.modal({ backdrop: 'static', keyboard: false }); m.modal('show');", true);
                     }
                 }
-            }/**/
+            }*/
         }
         public void AlrtNewRva()
         {
-            IdiomaAll = (DataTable)Session["TblIdmGrl"];
+           /* IdiomaAll = (DataTable)Session["TblIdmGrl"];
             DataRow[] DR = IdiomaAll.Select("CodF IN('0','FrmAlertaReservaPenRevisar')");
             if (Cnx.ValidaDataRowVacio(DR))
             { Idioma = DR.CopyToDataTable(); ViewState["TablaIdioma"] = Idioma; }
@@ -203,9 +209,7 @@ namespace _77NeoWeb
             GrdAlrtNewRva.Columns[12].HeaderText = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "GrdDate").Select(x => x.Field<string>("Texto")).FirstOrDefault();
             BtnExpModlAlrNewRva.Text = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "BtnExportMstr").Select(x => x.Field<string>("Texto")).FirstOrDefault();
             BtnCerrarAlerta.Text = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "BtnCerrarMst").Select(x => x.Field<string>("Texto")).FirstOrDefault();
-            DatosNewRva();
-            IbnNewRvaRevd.Visible = true;
-            ScriptManager.RegisterStartupScript(this.Page, this.Page.GetType(), "UniqueKey", "$('#ModalAlertNewRva').modal({ backdrop: 'static', keyboard: false }); $('#ModalAlertNewRva').modal('show');", true);
+            IbnNewRvaRevd.Visible = true;*/
         }
         protected void BtnExpModlAlrNewRva_Click(object sender, EventArgs e)
         {
@@ -324,6 +328,7 @@ namespace _77NeoWeb
                 DatosNewRva();
                 GrdAlrtNewRva.DataSource = null; GrdAlrtNewRva.DataBind();
                 IbnNewRvaRevd.Visible = false;
+                ScriptManager.RegisterStartupScript(UpPlAlert, UpPlAlert.GetType(), "cerrarAlerta", @"$('#ModalAlertNewRva').modal('hide'); $('body').removeClass('modal-open'); $('.modal-backdrop').remove();", true);
             }
             catch (Exception Ex)
             {
@@ -332,6 +337,43 @@ namespace _77NeoWeb
                 { ScriptManager.RegisterClientScriptBlock(this.Page, this.Page.GetType(), "IdntificadorBloqueScript", "alert('" + row["Texto"].ToString() + "');", true); }
                 string VbcatUs = Session["C77U"].ToString(), VbcatNArc = "Exportar Alerta Nueva Reserva", VbcatVer = Session["77Version"].ToString(), VbcatAct = Session["77Act"].ToString();
                 Cnx.UpdateErrorV2(VbcatUs, VbcatNArc, "Exportar Alerta Reservas nuevas", Ex.StackTrace.Substring(Ex.StackTrace.Length > 300 ? Ex.StackTrace.Length - 300 : 0, 300), Ex.Message, VbcatVer, VbcatAct);
+            }
+        }
+        protected void BtnCargarAlerta_Click(object sender, EventArgs e)
+        {
+            string u = UsuarioActual();
+            if (string.IsNullOrEmpty(u)) return;
+            AlrtNewRva();
+            DatosNewRva();
+            UpPlAlert.Update();
+            // ScriptManager.RegisterStartupScript(UpPlAlert, UpPlAlert.GetType(), "MostrarAlerta", "$('#ModalAlertNewRva').modal('show');", true);
+            //ScriptManager.RegisterStartupScript(UpPlAlert, UpPlAlert.GetType(), "MostrarAlerta", "$('#ModalAlertNewRva').modal({ backdrop: 'static', keyboard: false, show: true });", true);
+        }
+        protected void BtnCerrarAlerta_Click(object sender, EventArgs e)
+        {
+            HttpContext.Current.Cache.Remove("ConteoAlerta");
+            Cnx.SelecBD();
+            using (SqlConnection SCx = new SqlConnection(Cnx.GetConex()))
+            {
+                string S_Qry = string.Format(" DELETE FROM TblAlertaUsuario WHERE CodUsuario = '{0}' AND IdAlerta= {1} AND IdConfigCia ={2}",
+                                                Session["C77U"].ToString(), 3, Session["!dC!@"]);
+                SCx.Open();
+                using (SqlCommand SC = new SqlCommand(S_Qry, SCx))
+                {
+                    try
+                    {
+                        SC.ExecuteNonQuery();
+                        GrdAlrtNewRva.DataSource = null;
+                        GrdAlrtNewRva.DataBind();
+                        //ScriptManager.RegisterStartupScript(this, GetType(), "cerrarAlerta",  "$('#ModalAlertNewRva').modal('hide');", true);
+                        ScriptManager.RegisterStartupScript(UpPlAlert, UpPlAlert.GetType(), "cerrarAlerta", @"$('#ModalAlertNewRva').modal('hide'); $('body').removeClass('modal-open'); $('.modal-backdrop').remove();", true);
+
+                    }
+                    catch (Exception Ex)
+                    {
+                        ScriptManager.RegisterStartupScript(UpPlAlert, UpPlAlert.GetType(), "errCierre", "alert('Error al cerrar la alerta: " + HttpUtility.JavaScriptStringEncode(Ex.Message) + "');", true);
+                    }
+                }
             }
         }
         //************************************ < Metodos de la alerta Orden de Despacho> ************************************
@@ -356,6 +398,10 @@ namespace _77NeoWeb
         protected void IbnNewODRevd_Click(object sender, ImageClickEventArgs e)
         {
 
+        }
+        private string UsuarioActual()
+        {
+            return Session["C77U"] != null ? Session["C77U"].ToString() : null;
         }
     }
 }

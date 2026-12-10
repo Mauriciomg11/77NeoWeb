@@ -45,7 +45,7 @@ namespace _77NeoWeb
             DataRow[] DR = IdiomaAll.Select("CodF='FrmAcceso'");
             if (Cnx.ValidaDataRowVacio(DR))
             { Idioma = DR.CopyToDataTable(); ViewState["TablaIdioma"] = Idioma; }
-           // Idioma = (DataTable)ViewState["TablaIdioma"];
+            // Idioma = (DataTable)ViewState["TablaIdioma"];
             //LblText1.Text = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "LblText1").Select(x => x.Field<string>("Texto")).FirstOrDefault();
             //LblText2.Text = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "LblText2").Select(x => x.Field<string>("Texto")).FirstOrDefault();
             //LblText3.Text = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "LblText3").Select(x => x.Field<string>("Texto")).FirstOrDefault();
@@ -67,7 +67,7 @@ namespace _77NeoWeb
                 {
                     VbUsu = VbUsu.Replace(" ", "");
                 }
-                TxtUsuario.Text = VbUsu;               
+                TxtUsuario.Text = VbUsu;
                 using (SqlConnection sqlCon = new SqlConnection(Cnx.BaseDatosPrmtr()))
                 {
                     LtxtSql = "EXEC SP_Configuracion  1,@P1,@P3,'','','',0,0,0,0,'01-01-1','02-01-1','03-01-1'";
@@ -112,17 +112,34 @@ namespace _77NeoWeb
                     SqlDataReader registro = Comando.ExecuteReader();
                     if (registro.Read())
                     {
+                        string codUsuario = registro["CodUsuario"].ToString();
+                        string nombreUsr = registro["Usuario"].ToString();
+                        string codTipo = registro["CodTipoCodigo"].ToString();
+                        registro.Close();
+
+                        string empresaId = DdlBD.SelectedValue.Trim();
+                        int Nu = Convert.ToInt32(ViewState["NU"]);
+                        if (!ControlSesiones.Registrar(empresaId, codUsuario, Nu))
+                        {
+                            DataRow[] rLim = Idioma.Select("Objeto= 'MensAcc02'");
+                            foreach (DataRow row in rLim)
+                            {
+                                // ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('" + row["Texto"].ToString() + "')", true);
+                                ScriptManager.RegisterClientScriptBlock(this.Page, this.Page.GetType(), "alert", "alert('" + row["Texto"].ToString() + "');", true);
+                            }
+                            return;
+                        }
                         Session["Login77"] = TxtUsuario.Text;
-                        Session["C77U"] = registro["CodUsuario"].ToString();
-                        Session["N77U"] = registro["Usuario"].ToString();
-                        Session["CodTipoCodigoInicial"] = registro["CodTipoCodigo"].ToString();
+                        Session["C77U"] = codUsuario;
+                        Session["N77U"] = nombreUsr;
+                        Session["CodTipoCodigoInicial"] = codTipo;
                         Response.Redirect("~/Forms/Seguridad/FrmInicio.aspx");
                     }
                     else
                     {
                         DataRow[] Result4 = Idioma.Select("Objeto= 'MensAcc01'");
                         foreach (DataRow row in Result4)
-                        { ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('" + row["Texto"].ToString() + "')", true); } //Datos inválidos o usuario inactivo.
+                        { ScriptManager.RegisterClientScriptBlock(this.Page, this.Page.GetType(), "alert", "alert('" + row["Texto"].ToString() + "');", true); } //Datos inválidos o usuario inactivo.
                     }
                 }
             }
@@ -147,6 +164,7 @@ namespace _77NeoWeb
                     {
                         string Lmoned = tbl["CodMoneda"].ToString();
                         string S_CiaPpl = tbl["SiglaCiaPpal"].ToString();
+                        ViewState["NU"] = tbl["TtUsr"].ToString();
                         Session["SigCiaPpal"] = tbl["SiglaCiaPpal"].ToString();
                         Session["77IDM"] = tbl["Idioma"].ToString(); //Idiioma
                         Session["MonLcl"] = tbl["CodMoneda"].ToString(); //Moneda Local
@@ -168,11 +186,10 @@ namespace _77NeoWeb
                         TxtClave.Visible = true;
                         TxtPassEmsa.Visible = false;
                         DdlNit.Visible = false;
+                        tbl.Close();
                     }
                     else
-                    {
-                        ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('No access or invalid password.')", true);
-                    }
+                    { ScriptManager.RegisterClientScriptBlock(this.Page, this.Page.GetType(), "alert", "alert('No access or invalid password.');", true); }
                     sqlCon.Close();
                 }
             }

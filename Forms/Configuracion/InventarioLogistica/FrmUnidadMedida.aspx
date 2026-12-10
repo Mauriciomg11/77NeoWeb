@@ -34,8 +34,9 @@
         <ContentTemplate>
             <br />
             <br />
-            <div class="CentrarContenedor DivMarco">
-                <div class="CentrarGrid">
+           
+                <<div class="CentrarGridV2" style="--grid-top: <%= TopGrid %>; --grid-width: <%= AnchoGrid %>; --grid-height: <%= AltoGrid %>;">
+
                     <table>
                         <tr>
                             <td>
@@ -48,13 +49,13 @@
                     </table>
                     <br />
                     <asp:GridView ID="GrdDatos" runat="server" AutoGenerateColumns="False" AutoGenerateSelectButton="False" ShowFooter="true" DataKeyNames="CodUnidMedida,CodAnt,CodTipUnMedAnt"
-                        CssClass="GridControl DiseñoGrid table-sm" GridLines="Both" AllowPaging="true" PageSize="8"
+                        CssClass="GridControl DiseñoGrid table table-sm" GridLines="Both" AllowPaging="true" PageSize="8"
                         OnRowCommand="GrdDatos_RowCommand" OnRowEditing="GrdDatos_RowEditing" OnRowUpdating="GrdDatos_RowUpdating"
                         OnRowCancelingEdit="GrdDatos_RowCancelingEdit" OnRowDeleting="GrdDatos_RowDeleting" OnRowDataBound="GrdDatos_RowDataBound"
                         OnPageIndexChanging="GrdDatos_PageIndexChanging">
                         <Columns>
 
-                            <asp:TemplateField HeaderText="Cód" HeaderStyle-Width="15%">
+                            <asp:TemplateField HeaderText="Cód" ItemStyle-CssClass="AutoColunmGV">
                                 <ItemTemplate>
                                     <asp:Label Text='<%# Eval("CodUnidMedida") %>' runat="server" Width="50px" />
                                 </ItemTemplate>
@@ -87,7 +88,7 @@
                                     <asp:DropDownList ID="DdlTipoUMPP" runat="server" Width="100%" Height="28px" />
                                 </FooterTemplate>
                             </asp:TemplateField>
-                            <asp:TemplateField HeaderText="Acti">
+                            <asp:TemplateField HeaderText="Acti" ItemStyle-CssClass="AutoColunmGV">
                                 <ItemTemplate>
                                     <asp:CheckBox ID="CkbActP" Checked='<%# Eval("ActivoUM").ToString()=="1" ? true : false %>' runat="server" Enabled="false" />
                                 </ItemTemplate>
@@ -98,7 +99,7 @@
                                     <asp:CheckBox ID="CkbActPP" runat="server" Checked="true" Enabled="false" />
                                 </FooterTemplate>
                             </asp:TemplateField>
-                            <asp:TemplateField FooterStyle-Width="10%">
+                            <asp:TemplateField FooterStyle-Width="10%" ItemStyle-CssClass="AutoColunmGV">
                                 <ItemTemplate>
                                     <asp:ImageButton ID="IbtEdit" CssClass="BotonEditGrid" ImageUrl="~/images/Edit.png" runat="server" CommandName="Edit" ToolTip="Editar" />
                                     <asp:ImageButton ID="IbtDelete" CssClass="BotonDeleteGrid" ImageUrl="~/images/deleteV3.png" runat="server" CommandName="Delete" ToolTip="Eliminar" OnClientClick="javascript:return confirm('¿Está seguro de querer eliminar el registro seleccionado?', 'Mensaje de sistema')" />
@@ -119,7 +120,7 @@
                         <PagerSettings Mode="NumericFirstLast" PageButtonCount="8" />
                     </asp:GridView>
                 </div>
-            </div>
+           
         </ContentTemplate>
         <Triggers>
         </Triggers>

@@ -8,27 +8,56 @@
             width: 100%;
             height: 520px;
         }
-
-        .Font_btnCrud {
-            font-size: 12px;
-            font-stretch: condensed;
-            font-weight: bold;
-            width: 8%;
-            height: 27px;
-        }
-
-        .Font_btnSelect {
-            font-size: 12px;
-            font-stretch: condensed;
-            width: 14%;
-            height: 27px;
-        }
     </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="EncScriptDdl" runat="server">
+    <script type="text/javascript">  
+        var originalTitle = document.title;
+        var timer = null;
+
+        // Función para iniciar el parpadeo
+        function startFlash(TxtMensRecibo, color) {
+            if (timer) return; // Ya está parpadeando
+
+            timer = setInterval(function () {
+                // Alternar título
+                document.title = (document.title == originalTitle) ? TxtMensRecibo : originalTitle;
+
+                // Cambiar color del texto (ej. en un elemento con ID 'alertText')
+                var element = document.getElementById('alertText');
+                if (element) {
+                    element.style.color = (element.style.color == color) ? '' : color;
+                }
+            }, 1000); // Velocidad: 1 segundo
+        }
+
+        // Función para detener el parpadeo
+        function stopFlash() {
+            clearInterval(timer);
+            document.title = originalTitle;
+            timer = null;
+            // Restaurar color original
+            var element = document.getElementById('alertText');
+            if (element) element.style.color = '';
+        }
+
+        // Detener parpadeo cuando el usuario vuelve a la pestaña
+        window.onfocus = function () {
+            stopFlash();
+        };
+        /*Cerrar la alerta desde otro formulario o clase*/
+        var canalCerrar = new BroadcastChannel('canal_cerrar');
+        canalCerrar.onmessage = function (e) {
+            var actual = location.pathname.toLowerCase();
+            var destino = (e.data || '').toString().toLowerCase();
+            if (destino && actual.indexOf(destino) !== -1) {
+                window.close();
+            }
+        };
+    </script>
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="TituloPagina" runat="server">
-  <asp:Label ID="TitForm" runat="server" CssClass="CsTitulo" />
+    <asp:Label ID="TitForm" runat="server" CssClass="CsTitulo" />
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="CuerpoPagina" runat="server">
     <asp:UpdatePanel ID="UplDatos" runat="server" UpdateMode="Conditional">
@@ -37,9 +66,11 @@
             <br />
             <div class="CentrarContenedor DivMarco">
                 <div class="row">
-                    <div class="col-sm-12">
-                        <asp:Button ID="BtnEditar" runat="server" CssClass="btn btn-success Font_btnCrud" OnClick="BtnEditar_Click" OnClientClick="target ='';" Text="editar" />
-                        <asp:Button ID="BtnReferencia" runat="server" CssClass="btn btn-primary Font_btnSelect" OnClick="BtnReferencia_Click" OnClientClick="target ='_blank';" Text="abrir referencia" />
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <asp:Button ID="BtnEditar" runat="server" CssClass="DisnBotn btn btn-success" OnClick="BtnEditar_Click" OnClientClick="target ='';" Text="editar" />
+                    </div>
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <asp:Button ID="BtnReferencia" runat="server" CssClass="DisnBotn btn btn-primary" OnClick="BtnReferencia_Click" OnClientClick="target ='_blank';" Text="abrir referencia" />
                     </div>
                 </div>
                 <div class="row">

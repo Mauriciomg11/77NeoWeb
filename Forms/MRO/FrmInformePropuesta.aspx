@@ -42,34 +42,32 @@
     </script>
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="TituloPagina" runat="server">
-  <asp:Label ID="TitForm" runat="server" CssClass="CsTitulo" />
+    <asp:Label ID="TitForm" runat="server" CssClass="CsTitulo" />
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="CuerpoPagina" runat="server">
     <asp:UpdatePanel ID="UplDatos" runat="server" UpdateMode="Conditional">
         <ContentTemplate>
             <asp:MultiView ID="MultVw" runat="server">
                 <asp:View ID="Vw0Botones" runat="server">
-                     <br />
-                    <div class="CentrarBusq  DivMarco">
-                        <div class="row">
-                            <div class="col-sm-4">
-                                <br />
-                                <asp:Button ID="BtnSegumiento" runat="server" CssClass="btn btn-primary" OnClick="BtnSegumiento_Click" Text="seguimiento" Width="100%" />
+                    <br />
+                    <br />
+                    <div class="container-fluid px-2">
+                        <div class="row justify-content-center DisnFila mt-2">
+                            <div class="col-6 col-md-3 col-lg-3">                               
+                                <asp:Button ID="BtnSegumiento" runat="server" CssClass="DisnBotn btn btn-primary" OnClick="BtnSegumiento_Click" Text="seguimiento" Width="100%" />
                             </div>
-                            <div class="col-sm-4">
-                                <br />
-                                <asp:Button ID="BtnExportarVentas" runat="server" CssClass="btn btn-primary" OnClick="BtnExportarVentas_Click" Text="seguimiento" Width="100%" />
+                            <div class="col-6 col-md-3 col-lg-3">                                
+                                <asp:Button ID="BtnExportarVentas" runat="server" CssClass="DisnBotn btn btn-primary" OnClick="BtnExportarVentas_Click" Text="propuesta ventas" Width="100%" />
                             </div>
-                            <div class="col-sm-4">
-                                <br />
-                                <asp:Button ID="BtnExportarRepa" runat="server" CssClass="btn btn-primary" OnClick="BtnExportarRepa_Click" Text="seguimiento" Width="100%" />
+                            <div class="col-6 col-md-3 col-lg-3">
+                                  <asp:Button ID="BtnExportarRepa" runat="server" CssClass="DisnBotn btn btn-primary" OnClick="BtnExportarRepa_Click" Text="propuesta de reparaciones" Width="100%" />
                             </div>
                         </div>
                     </div>
                 </asp:View>
                 <asp:View ID="Vw1Busq" runat="server">
-                     <br />
-                     <br />
+                    <br />
+                    <br />
                     <h6 class="TextoSuperior">
                         <asp:Label ID="LblTitSegumient" runat="server" Text="seguimiento" />
                     </h6>
@@ -80,7 +78,7 @@
                                 <td>
                                     <asp:Label ID="LblBusqueda" runat="server" Text="Busqueda: " CssClass="LblTextoBusq" /></td>
                                 <td>
-                                    <asp:TextBox ID="TxtBusqueda" runat="server" Width="100%" Height="28px" CssClass="form-control" Font-Size="11px"  placeholder="Ingrese el número" /></td>
+                                    <asp:TextBox ID="TxtBusqueda" runat="server" Width="100%" Height="28px" CssClass="form-control" Font-Size="11px" placeholder="Ingrese el número" /></td>
                                 <td>
                                     <asp:ImageButton ID="IbtBusqueda" runat="server" ToolTip="Consultar" CssClass="BtnImagenBusqueda" ImageUrl="~/images/FindV2.png" OnClick="IbtBusqueda_Click" /></td>
                             </tr>

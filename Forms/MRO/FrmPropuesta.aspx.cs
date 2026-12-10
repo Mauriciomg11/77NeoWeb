@@ -261,82 +261,82 @@ namespace _77NeoWeb.Forms.MRO
 
             if (!TxtFechAprob.Text.Trim().Equals(""))
             {
-                foreach (GridViewRow Row in GrdDet1.Rows) if(Vble == "DetPt" || Vble == "ALL")
+                foreach (GridViewRow Row in GrdDet1.Rows) if (Vble == "DetPt" || Vble == "ALL")
                     {
-                    ImageButton imgE = Row.FindControl("IbtEdit") as ImageButton;
-                    if (imgE != null) { Row.Cells[0].Controls.Remove(imgE); }
-                }
+                        ImageButton imgE = Row.FindControl("IbtEdit") as ImageButton;
+                        if (imgE != null) { Row.Cells[0].Controls.Remove(imgE); }
+                    }
                 foreach (GridViewRow Row in GrdElementos.Rows) if (Vble == "DetElm")
                     {
-                    ImageButton imgE = Row.FindControl("IbtEdit") as ImageButton;
-                    if (imgE != null) { Row.Cells[5].Controls.Remove(imgE); }
-                    ImageButton imgD = Row.FindControl("IbtDelete") as ImageButton;
-                    if (imgD != null) { Row.Cells[5].Controls.Remove(imgD); }
-                }
+                        ImageButton imgE = Row.FindControl("IbtEdit") as ImageButton;
+                        if (imgE != null) { Row.Cells[5].Controls.Remove(imgE); }
+                        ImageButton imgD = Row.FindControl("IbtDelete") as ImageButton;
+                        if (imgD != null) { Row.Cells[5].Controls.Remove(imgD); }
+                    }
                 foreach (GridViewRow Row in GrdAeronave.Rows) if (Vble == "DetAer")
                     {
-                    ImageButton imgD = Row.FindControl("IbtDelete") as ImageButton;
-                    if (imgD != null) { Row.Cells[4].Controls.Remove(imgD); }
-                }
+                        ImageButton imgD = Row.FindControl("IbtDelete") as ImageButton;
+                        if (imgD != null) { Row.Cells[4].Controls.Remove(imgD); }
+                    }
                 foreach (GridViewRow Row in GrdServicios.Rows) if (Vble == "DetSvc")
                     {
-                    ImageButton imgE = Row.FindControl("IbtEdit") as ImageButton;
-                    if (imgE != null) { Row.Cells[7].Controls.Remove(imgE); }
-                    ImageButton imgD = Row.FindControl("IbtDelete") as ImageButton;
-                    if (imgD != null) { Row.Cells[7].Controls.Remove(imgD); }
-                }
+                        ImageButton imgE = Row.FindControl("IbtEdit") as ImageButton;
+                        if (imgE != null) { Row.Cells[7].Controls.Remove(imgE); }
+                        ImageButton imgD = Row.FindControl("IbtDelete") as ImageButton;
+                        if (imgD != null) { Row.Cells[7].Controls.Remove(imgD); }
+                    }
             }
             else
             {
                 foreach (GridViewRow Row in GrdDet1.Rows) if (Vble == "DetPt" || Vble == "ALL")
                     {
 
-                    if ((int)ViewState["VblModMS"] == 0)
+                        if ((int)ViewState["VblModMS"] == 0)
+                        {
+                            ImageButton imgE = Row.FindControl("IbtEdit") as ImageButton;
+                            if (imgE != null) { Row.Cells[0].Controls.Remove(imgE); }
+                            if ((int)ViewState["VblEliMS"] == 0)
+                            {
+                                ImageButton imgD = Row.FindControl("IbtDelete") as ImageButton;
+                                if (imgD != null) { Row.Cells[0].Controls.Remove(imgD); }
+                            }
+                        }
+                    }
+                foreach (GridViewRow Row in GrdElementos.Rows) if (Vble == "DetElm" || Vble == "ALL")
                     {
-                        ImageButton imgE = Row.FindControl("IbtEdit") as ImageButton;
-                        if (imgE != null) { Row.Cells[0].Controls.Remove(imgE); }
+                        if ((int)ViewState["VblModMS"] == 0)
+                        {
+                            ImageButton imgE = Row.FindControl("IbtEdit") as ImageButton;
+                            if (imgE != null) { Row.Cells[5].Controls.Remove(imgE); }
+                        }
                         if ((int)ViewState["VblEliMS"] == 0)
                         {
                             ImageButton imgD = Row.FindControl("IbtDelete") as ImageButton;
-                            if (imgD != null) { Row.Cells[0].Controls.Remove(imgD); }
+                            if (imgD != null) { Row.Cells[5].Controls.Remove(imgD); }
                         }
                     }
-                }
-                foreach (GridViewRow Row in GrdElementos.Rows) if (Vble == "DetElm" || Vble == "ALL")
-                    {
-                    if ((int)ViewState["VblModMS"] == 0)
-                    {
-                        ImageButton imgE = Row.FindControl("IbtEdit") as ImageButton;
-                        if (imgE != null) { Row.Cells[5].Controls.Remove(imgE); }
-                    }
-                    if ((int)ViewState["VblEliMS"] == 0)
-                    {
-                        ImageButton imgD = Row.FindControl("IbtDelete") as ImageButton;
-                        if (imgD != null) { Row.Cells[5].Controls.Remove(imgD); }
-                    }
-                }
                 foreach (GridViewRow Row in GrdAeronave.Rows) if (Vble == "DetAer" || Vble == "ALL")
                     {
-                    if ((int)ViewState["VblEliMS"] == 0)
-                    {
-                        ImageButton imgD = Row.FindControl("IbtDelete") as ImageButton;
-                        if (imgD != null) { Row.Cells[4].Controls.Remove(imgD); }
+                        if ((int)ViewState["VblEliMS"] == 0)
+                        {
+                            ImageButton imgD = Row.FindControl("IbtDelete") as ImageButton;
+                            if (imgD != null) { Row.Cells[4].Controls.Remove(imgD); }
+                        }
                     }
-                }
                 foreach (GridViewRow Row in GrdServicios.Rows) if (Vble == "DetSvc" || Vble == "ALL")
                     {
-                    if ((int)ViewState["VblModMS"] == 0)
-                    {
-                        ImageButton imgE = Row.FindControl("IbtEdit") as ImageButton;
-                        if (imgE != null) { Row.Cells[7].Controls.Remove(imgE); }
-                    }
-                    if ((int)ViewState["VblEliMS"] == 0)
-                    {
-                        ImageButton imgD = Row.FindControl("IbtDelete") as ImageButton;
-                        if (imgD != null) { if (imgD != null) { Row.Cells[7].Controls.Remove(imgD); } }
-                    }
+                        if ((int)ViewState["VblModMS"] == 0)
+                        {
+                            ImageButton imgE = Row.FindControl("IbtEdit") as ImageButton;
+                            if (imgE != null) { Row.Cells[7].Controls.Remove(imgE); }
+                        }
+                        if ((int)ViewState["VblEliMS"] == 0)
+                        {
+                            ImageButton imgD = Row.FindControl("IbtDelete") as ImageButton;
+                            if (imgD != null) { if (imgD != null) { Row.Cells[7].Controls.Remove(imgD); } }
+                        }
 
-                }
+                    }
             }
         }
         protected void ActivarGrd(string Tipo)
@@ -502,12 +502,14 @@ namespace _77NeoWeb.Forms.MRO
                 Cnx.SelecBD();
                 using (SqlConnection sqlConB = new SqlConnection(Cnx.GetConex()))
                 {
-                    string VbTxtSql = " EXEC SP_PANTALLA_Propuesta 16,@CdC,'','','WEB',0,0,0,@ICC,'01-1-2009','01-01-1900','01-01-1900'";
+                    string VbTxtSql = " EXEC SP_PANTALLA_Propuesta 16,@CdC,'','','WEB',0,0,@PPT,@ICC,'01-1-2009','01-01-1900','01-01-1900'";
                     sqlConB.Open();
                     using (SqlCommand SC = new SqlCommand(VbTxtSql, sqlConB))
                     {
-                        SC.Parameters.AddWithValue("@ICC", Session["!dC!@"]);
                         SC.Parameters.AddWithValue("@CdC", DdlCliente.Text.Trim());
+                        SC.Parameters.AddWithValue("@PPT", TxtNumPpt.Text.Trim().Equals("")?"0": TxtNumPpt.Text.Trim());
+                        SC.Parameters.AddWithValue("@ICC", Session["!dC!@"]);
+                       
                         using (SqlDataAdapter SDA = new SqlDataAdapter())
                         {
                             SDA.SelectCommand = SC;
@@ -521,7 +523,7 @@ namespace _77NeoWeb.Forms.MRO
             DtDdlPptPpal = (DataTable)ViewState["DtDdlPptPpal"];
             DataTable PptPpl = new DataTable();
             VbCodAnt = DdlPptSuper.Text.Trim();
-            PptPpl = DtDdlPptPpal.Clone();            
+            PptPpl = DtDdlPptPpal.Clone();
             PptPpl.Rows.Add(" - ", "", 0, "");
             DataRow[] Result = DtDdlPptPpal.Select("IdCliente = " + (Cod.Trim().Equals("") ? "0" : Cod.Trim()));
             foreach (DataRow Row in Result)
@@ -625,6 +627,75 @@ namespace _77NeoWeb.Forms.MRO
                             GrdMO.DataSource = null; GrdMO.DataBind();
                             GrdDet1.ShowFooter = false;
                             if (DdlTipo.Text.Trim().Equals("00001") && (int)ViewState["VblIngMS"] == 1 && TxtFechAprob.Text.Equals("")) { GrdDet1.ShowFooter = true; }
+                            BtnNotfPCP.Enabled = true;
+                            BtnNotfLog.Enabled = true;
+                            BtnNotfAprob.Enabled = true;
+                            BtnNotfCumpld.Enabled = true;
+                            BtnNotfCancel.Enabled = true;
+                            BtnNotfDevolc.Enabled = true;
+                            BtnNotfNoAprob.Enabled = true;
+                            switch (DdlEstado.Text)
+                            {
+                                case "01":// Sin Revisar 
+                                    BtnNotfLog.Enabled = false;
+                                    BtnNotfAprob.Enabled = false;
+                                    BtnNotfCumpld.Enabled = false;
+                                    break;
+                                case "02":// Ingeniería notificada
+                                    BtnNotfPCP.Enabled = false;
+                                    BtnNotfAprob.Enabled = false;
+                                    BtnNotfCumpld.Enabled = false;
+                                    break;
+                                case "03":// Logística notificada
+                                    BtnNotfPCP.Enabled = false;
+                                    BtnNotfLog.Enabled = false;
+                                    BtnNotfAprob.Enabled = false;
+                                    BtnNotfCumpld.Enabled = false;
+                                    break;
+                                case "04":// Sin Valorizar
+                                    BtnNotfPCP.Enabled = false;
+                                    BtnNotfLog.Enabled = false;
+                                    BtnNotfAprob.Enabled = false;
+                                    BtnNotfCumpld.Enabled = false;
+                                    break;
+                                case "05":// Valorizada
+                                    BtnNotfPCP.Enabled = false;
+                                    BtnNotfLog.Enabled = false;
+                                    BtnNotfCumpld.Enabled = false; 
+                                    break;
+                                case "07":// Aprobada
+                                    BtnNotfPCP.Enabled = false;
+                                    BtnNotfLog.Enabled = false;
+                                    BtnNotfAprob.Enabled = false; 
+                                    break;                                         
+                                case "10":// Revalorizada
+                                    BtnNotfPCP.Enabled = false;
+                                    BtnNotfLog.Enabled = false;
+                                    BtnNotfAprob.Enabled = false;
+                                    BtnNotfCumpld.Enabled = false; 
+                                    break;
+                                case "13":// Evaluada
+                                    BtnNotfPCP.Enabled = false;
+                                    BtnNotfAprob.Enabled = false;
+                                    BtnNotfCumpld.Enabled = false;
+                                    break;
+                                case "14":// Desaprobada
+                                    BtnNotfPCP.Enabled = false;
+                                    BtnNotfLog.Enabled = false;  
+                                    BtnNotfCumpld.Enabled = false;
+                                    break;
+                                default:
+                                    // 09 Cumplida| 11 Cancelada|15 Devolución| 16 No aprobada
+                                    // 06 Impresa| 12 Almacén notificado| NO APLICA
+                                    BtnNotfPCP.Enabled = false;
+                                    BtnNotfLog.Enabled = false;
+                                    BtnNotfAprob.Enabled = false;
+                                    BtnNotfCumpld.Enabled = false;
+                                    BtnNotfCancel.Enabled = false;
+                                    BtnNotfDevolc.Enabled = false;
+                                    BtnNotfNoAprob.Enabled = false;
+                                    break;
+                            }
                         }
                     }
                 }
@@ -1625,14 +1696,14 @@ namespace _77NeoWeb.Forms.MRO
             }
         }
         protected void BtnEditCondic_Click(object sender, EventArgs e)
-        { MultVw.ActiveViewIndex = 2; Page.Title = ViewState["PageTit"].ToString().Trim();PerfilesGrid("DetPt"); }
+        { MultVw.ActiveViewIndex = 2; Page.Title = ViewState["PageTit"].ToString().Trim(); PerfilesGrid("DetPt"); }
         protected void BtnDetalle_Click(object sender, EventArgs e)
         {
             Page.Title = ViewState["PageTit"].ToString().Trim();
             if (TxtNumPpt.Text.Trim().Equals("")) { return; }
             LblTitTrabajos.Text = Trdctr.Mensaje("Mens43PPT").Trim() + " [" + TxtCodigoPpt.Text.Trim() + "]  [" + DdlTipo.SelectedItem.Text.Trim() + "]";//Propuesta Nro:
             MultVw.ActiveViewIndex = 4;
-            PerfilesGrid("DetElm");  PerfilesGrid("DetAer"); PerfilesGrid("DetSvc");
+            PerfilesGrid("DetElm"); PerfilesGrid("DetAer"); PerfilesGrid("DetSvc");
         }
         protected void BtnConsultar_Click(object sender, EventArgs e)
         { MultVw.ActiveViewIndex = 1; Page.Title = ViewState["PageTit"].ToString().Trim(); TxtBusqueda.Text = ""; TxtBusqueda.Focus(); }
@@ -1975,7 +2046,8 @@ namespace _77NeoWeb.Forms.MRO
                             {
                                 DAB.SelectCommand = SC;
                                 DAB.Fill(DtDet1All);
-                                if (DtDet1All.Rows.Count > 0) {
+                                if (DtDet1All.Rows.Count > 0)
+                                {
                                     DataRow[] Result;
                                     DataTable DT = new DataTable();
                                     DT = DtDet1All.Clone();
@@ -1985,7 +2057,8 @@ namespace _77NeoWeb.Forms.MRO
                                     DataView DV = DT.DefaultView;
                                     DV.Sort = "Posicion ASC";
                                     DT = DV.ToTable();
-                                    GrdDet1.DataSource = DT; GrdDet1.DataBind(); }
+                                    GrdDet1.DataSource = DT; GrdDet1.DataBind();
+                                }
                                 else
                                 {
                                     DtDet1All.Rows.Add(DtDet1All.NewRow());
@@ -2078,7 +2151,7 @@ namespace _77NeoWeb.Forms.MRO
 
         }
         protected void UpdateAproAll(int VlrAprob)
-        {            
+        {
             Page.Title = ViewState["PageTit"].ToString().Trim();
             if (TxtNumPpt.Text.Trim().Equals("")) { return; }
             if (!DdlTipo.Text.Trim().Equals("00001")) { return; }
@@ -2516,7 +2589,7 @@ namespace _77NeoWeb.Forms.MRO
                 DdlTipo.Text = VbCodTipo;
                 BindDataDdlPpal("SELECT", "0");
                 DdlPptSuper.Text = "";
-                BindDataDdlPptPpal(VbCodCli, "SELECT");
+                BindDataDdlPptPpal(VbCodCli, "UPDATE");
                 ActivarGrd(VbCodTipo);
                 Traerdatos(vbcod);
                 PerfilesGrid("ALL");
@@ -2800,7 +2873,7 @@ namespace _77NeoWeb.Forms.MRO
         {
             ViewState["Accion"] = "";
 
-            string S_SN = (GrdElementos.Rows[e.RowIndex].FindControl("TxtSN") as TextBox).Text.Trim(); 
+            string S_SN = (GrdElementos.Rows[e.RowIndex].FindControl("TxtSN") as TextBox).Text.Trim();
             string S_Id = GrdElementos.DataKeys[e.RowIndex].Values["IdDetPropHk"].ToString(); // index
             Cnx.SelecBD();
             using (SqlConnection sqlCon = new SqlConnection(Cnx.GetConex()))
@@ -2812,8 +2885,8 @@ namespace _77NeoWeb.Forms.MRO
                     using (SqlCommand SC = new SqlCommand(VBQuery, sqlCon, Transac))
                     {
                         try
-                        {                           
-                            SC.Parameters.AddWithValue("@Us", Session["C77U"].ToString()); 
+                        {
+                            SC.Parameters.AddWithValue("@Us", Session["C77U"].ToString());
                             SC.Parameters.AddWithValue("@Sn", S_SN);
                             SC.Parameters.AddWithValue("@PP", TxtNumPpt.Text.Trim());
                             SC.Parameters.AddWithValue("@Id", S_Id);
@@ -2887,9 +2960,9 @@ namespace _77NeoWeb.Forms.MRO
                 IbtUpdate.ToolTip = Trdctr.Mensaje("IbtUpdate").Trim();
 
                 ImageButton IbtCancel = (e.Row.FindControl("IbtCancel") as ImageButton);
-                IbtCancel.ToolTip = Trdctr.Mensaje("IbtCancel").Trim();                
+                IbtCancel.ToolTip = Trdctr.Mensaje("IbtCancel").Trim();
                 TextBox TxtSN = (e.Row.FindControl("TxtSN") as TextBox);
-                if (!DRV["IdentificadorElem"].ToString().Equals("SN")) { TxtSN.Enabled = false; TxtSN.ToolTip= Trdctr.Mensaje("Mens69PPT").Trim(); }
+                if (!DRV["IdentificadorElem"].ToString().Equals("SN")) { TxtSN.Enabled = false; TxtSN.ToolTip = Trdctr.Mensaje("Mens69PPT").Trim(); }
             }
             if (e.Row.RowType == DataControlRowType.DataRow)
             {
@@ -3130,7 +3203,7 @@ namespace _77NeoWeb.Forms.MRO
             using (SqlConnection sqlConB = new SqlConnection(Cnx.GetConex()))
             {
                 if (RdbSinDanOcul.Checked == true) { VbTxtSql = "EXEC SP_PANTALLA_Propuesta 46,@P,'',@S,@D,@PP,0,0,@CC,'01-1-2009','01-01-1900','01-01-1900'"; }
-                    if (RdbDanOcul.Checked == true) { VbTxtSql = "EXEC SP_PANTALLA_Propuesta 47,@P,'',@S,@D,@PP,0,0,@CC,'01-1-2009','01-01-1900','01-01-1900'"; }                     
+                if (RdbDanOcul.Checked == true) { VbTxtSql = "EXEC SP_PANTALLA_Propuesta 47,@P,'',@S,@D,@PP,0,0,@CC,'01-1-2009','01-01-1900','01-01-1900'"; }
 
                 sqlConB.Open();
                 using (SqlCommand SC = new SqlCommand(VbTxtSql, sqlConB))
@@ -3374,7 +3447,7 @@ namespace _77NeoWeb.Forms.MRO
                                     Transac.Rollback();
                                     if (Mensj.ToString().Trim().Equals("Mens47PPT"))// si el mensaje es  debe actualizar porque se asigna la ot que tiene el servicio
                                     { BindServicios("UPDATE", ViewState["IdDetPropHk"].ToString()); }
-                                    PerfilesGrid("DetSvc"); PerfilesGrid("DetElm"); PerfilesGrid("DetAer");  return;
+                                    PerfilesGrid("DetSvc"); PerfilesGrid("DetElm"); PerfilesGrid("DetAer"); return;
                                 }
                                 Transac.Commit();
                             }
@@ -4290,6 +4363,6 @@ namespace _77NeoWeb.Forms.MRO
                     imgE.ToolTip = Trdctr.Mensaje("IbtEdit").Trim();
                 }
             }
-        }       
+        }
     }
 }

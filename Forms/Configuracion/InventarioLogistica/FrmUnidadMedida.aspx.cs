@@ -108,6 +108,10 @@ namespace _77NeoWeb.Forms.Configuracion.InventarioLogistica
                 ViewState["TablaIdioma"] = Idioma;
             }
         }
+        protected string AnchoGrid = "50%"; // Asignas width  dinámicamente al estilo CentrarGridV2
+        protected string TopGrid = "15px"; // Asigna top  dinámicamente al estilo CentrarGridV2
+        protected string AltoGrid = "400px"; // Asigna Alto de la Div
+
         protected void PerfilesGrid()
         {
             foreach (GridViewRow Row in GrdDatos.Rows)

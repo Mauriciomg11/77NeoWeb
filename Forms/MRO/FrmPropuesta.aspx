@@ -1,4 +1,5 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MasterTransac.Master" AutoEventWireup="true" CodeBehind="FrmPropuesta.aspx.cs" Inherits="_77NeoWeb.Forms.MRO.FrmPropuesta" %>
+
 <%@ MasterType VirtualPath="~/MasterTransac.master" %>
 <%@ Register Assembly="Microsoft.ReportViewer.WebForms" Namespace="Microsoft.Reporting.WebForms" TagPrefix="RpVw" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
@@ -323,40 +324,76 @@
                 <ContentTemplate>
                     <br />
                     <br />
-                    <div class="CentrarContenedor DivMarco">
-                        <div class="row">
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnNotfPCP" runat="server" CssClass="btn btn-outline-danger Font_btnAlert " Width="100%" OnClick="BtnNotfPCP_Click" Text="PCP" />
+                    <div class="container-fluid px-2">
+                        <div id="Botones Notificacion" class="row DisnFila mt-2" style="--tam-btn: 11px; --alt-btn: 24px; --pad-btn: 2px;">
+                            <div class="col-6 col-md-3 col-lg">
+                                <asp:Button ID="BtnNotfPCP" runat="server" CssClass="DisnBotn btn btn-outline-danger" Width="100%" OnClick="BtnNotfPCP_Click" Text="PCP" />
                             </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnNotfLog" runat="server" CssClass="btn btn-outline-danger Font_btnAlert" Width="100%" OnClick="BtnNotfLog_Click" Text="logíistica" />
+                            <div class="col-6 col-md-3 col-lg">
+                                <asp:Button ID="BtnNotfLog" runat="server" CssClass="DisnBotn btn btn-outline-danger" Width="100%" OnClick="BtnNotfLog_Click" Text="logíistica" />
                             </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnNotfAprob" runat="server" CssClass="btn btn-outline-danger Font_btnAlert" Width="100%" OnClick="BtnNotfAprob_Click" Text="aprobación" />
+                            <div class="col-6 col-md-3 col-lg">
+                                <asp:Button ID="BtnNotfAprob" runat="server" CssClass="DisnBotn btn btn-outline-danger " Width="100%" OnClick="BtnNotfAprob_Click" Text="aprobación" />
                             </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnNotfCumpld" runat="server" CssClass="btn btn-outline-danger Font_btnAlert" Width="100%" OnClick="BtnNotfCumpld_Click" Text="cumplida" />
+                            <div class="col-6 col-md-3 col-lg">
+                                <asp:Button ID="BtnNotfCumpld" runat="server" CssClass="DisnBotn btn btn-outline-danger " Width="100%" OnClick="BtnNotfCumpld_Click" Text="cumplida" />
                             </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnNotfCancel" runat="server" CssClass="btn btn-outline-danger Font_btnAlert" Width="100%" OnClick="BtnNotfCancel_Click" Text="cancelada" />
+                            <div class="col-6 col-md-3 col-lg">
+                                <asp:Button ID="BtnNotfCancel" runat="server" CssClass="DisnBotn btn btn-outline-danger" Width="100%" OnClick="BtnNotfCancel_Click" Text="cancelada" />
                             </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnNotfDevolc" runat="server" CssClass="btn btn-outline-danger Font_btnAlert" Width="100%" OnClick="BtnNotfDevolc_Click" Text="devolucion" />
+                            <div class="col-6 col-md-3 col-lg">
+                                <asp:Button ID="BtnNotfDevolc" runat="server" CssClass="DisnBotn btn btn-outline-danger " Width="100%" OnClick="BtnNotfDevolc_Click" Text="devolucion" />
                             </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnNotfNoAprob" runat="server" CssClass="btn btn-outline-danger Font_btnAlert" Width="100%" OnClick="BtnNotfNoAprob_Click" Text="No aprobada" />
+                            <div class="col-6 col-md-3 col-lg">
+                                <asp:Button ID="BtnNotfNoAprob" runat="server" CssClass="DisnBotn btn btn-outline-danger " Width="100%" OnClick="BtnNotfNoAprob_Click" Text="No aprobada" />
                             </div>
                             &nbsp;&nbsp
                             <div class="col-sm-3">
-                                <asp:Label ID="LblNumPpt" runat="server" CssClass="LblEtiquet" Text="Propuesta Nro.:" />
+                                <asp:Label ID="LblNumPpt" runat="server" CssClass="LblEtiquet" Text="Propuesta Nro.:"/>&nbsp
                                 <asp:TextBox ID="TxtNumPpt" runat="server" CssClass=" heightCampo" Enabled="false" Width="30%" Visible="false" />
-                                <asp:TextBox ID="TxtCodigoPpt" runat="server" CssClass=" heightCampo" Enabled="false" Width="30%" />
-                                <asp:Label ID="LblMaster" runat="server" Text="MASTER" ForeColor="DarkRed" Font-Bold="true" />
+                                <asp:TextBox ID="TxtCodigoPpt" runat="server" CssClass=" heightCampo" Enabled="false" Width="30%" />&nbsp
+                            <asp:Label ID="LblMaster" runat="server" Text="MASTER" ForeColor="DarkRed" Font-Bold="true" />
                             </div>
                             <div class="col-sm-1">
-                                <asp:TextBox ID="TxtFecha" runat="server" CssClass=" heightCampo" Enabled="false" Width="150%" TextMode="Date" />
+                                <asp:TextBox ID="TxtFecha" runat="server" CssClass=" heightCampo" Enabled="false" Width="150%" TextMode="Date" />&nbsp
                             </div>
                         </div>
+                    </div>
+                    <div class="container-fluid px-2">
+                        <div id="Botones CRUD" class="row DisnFila mt-2" style="--tam-btn: 10px; --alt-btn: 24px; --pad-btn: 2px;">
+                            <div class="col-6 col-md-3 col-lg">
+                                <asp:Button ID="BtnConsultar" runat="server" CssClass="DisnBotn btn btn-primary" Width="100%" OnClick="BtnConsultar_Click" OnClientClick="target ='';" Text="consultar" />
+                            </div>
+                            <div class="col-6 col-md-3 col-lg">
+                                <asp:Button ID="BtnIngresar" runat="server" CssClass="DisnBotn btn btn-success" Width="100%" OnClick="BtnIngresar_Click" OnClientClick="target ='';" Text="nuevo" />
+                            </div>
+                            <div class="col-6 col-md-3 col-lg">
+                                <asp:Button ID="BtnModificar" runat="server" CssClass="DisnBotn btn btn-success" Width="100%" OnClick="BtnModificar_Click" OnClientClick="target ='';" Text="modificar" />
+                            </div>
+                            <div class="col-6 col-md-3 col-lg">
+                                <asp:Button ID="BtnEliminar" runat="server" CssClass="DisnBotn btn btn-success" Width="100%" OnClick="BtnEliminar_Click" OnClientClick="target ='';" Text="eliminar" />
+                            </div>
+                            <div class="col-6 col-md-3 col-lg">
+                                <asp:Button ID="BtnEditCondic" runat="server" CssClass="DisnBotn btn btn-success" Width="100%" OnClick="BtnEditCondic_Click" Text="condiciones" />
+                            </div>
+                            <div class="col-6 col-md-3 col-lg">
+                                <asp:Button ID="BtnDetalle" runat="server" CssClass="DisnBotn btn btn-success" Width="100%" OnClick="BtnDetalle_Click" Text="Trabajos" />
+                            </div>
+                            <div class="col-6 col-md-3 col-lg">
+                                <asp:Button ID="BtnImprimir" runat="server" CssClass="DisnBotn btn btn-primary" Width="100%" OnClick="BtnImprimir_Click" OnClientClick="target ='';" Text="imprimir" />
+                            </div>
+                            <div class="col-6 col-md-3 col-lg">
+                                <asp:Button ID="BtnExportPPT" runat="server" CssClass="DisnBotn btn btn-primary" Width="100%" OnClick="BtnExportPPT_Click" OnClientClick="target ='';" Text="Exportar propuesta" />
+                            </div>
+                            <div class="col-6 col-md-3 col-lg">
+                                <asp:Button ID="BtnExportDet" runat="server" CssClass="DisnBotn btn btn-primary" Width="100%" OnClick="BtnExportDet_Click" OnClientClick="target ='';" Text="Exportar detalle" />
+                            </div>
+                            <div class="col-6 col-md-3 col-lg">
+                                <asp:Button ID="BtnAux" runat="server" CssClass="DisnBotn btn btn-primary" Width="100%" OnClick="BtnAux_Click" OnClientClick="target ='_blank';" Text="Auxiliares" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="CentrarContenedor DivMarco">
                         <table>
                             <tr>
                                 <td></td>
@@ -371,38 +408,6 @@
                                 <td></td>
                             </tr>
                         </table>
-                        <div class="row">
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnConsultar" runat="server" CssClass="btn btn-primary Font_btnCrud" Width="100%" OnClick="BtnConsultar_Click" OnClientClick="target ='';" Text="consultar" />
-                            </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnIngresar" runat="server" CssClass="btn btn-success Font_btnCrud" Width="100%" OnClick="BtnIngresar_Click" OnClientClick="target ='';" Text="nuevo" />
-                            </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnModificar" runat="server" CssClass="btn btn-success Font_btnCrud" Width="100%" OnClick="BtnModificar_Click" OnClientClick="target ='';" Text="modificar" />
-                            </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnEliminar" runat="server" CssClass="btn btn-success Font_btnCrud" Width="100%" OnClick="BtnEliminar_Click" OnClientClick="target ='';" Text="eliminar" />
-                            </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnEditCondic" runat="server" CssClass="btn btn-success Font_btnCrud" Width="100%" OnClick="BtnEditCondic_Click" Text="condiciones" />
-                            </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnDetalle" runat="server" CssClass="btn btn-success Font_btnCrud" Width="100%" OnClick="BtnDetalle_Click" Text="Trabajos" /> <%--OnClientClick="target ='';" --%>
-                            </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnImprimir" runat="server" CssClass="btn btn-primary Font_btnCrud" Width="100%" OnClick="BtnImprimir_Click" OnClientClick="target ='';" Text="imprimir" />
-                            </div>
-                            <div class="col-sm-2">
-                                <asp:Button ID="BtnExportPPT" runat="server" CssClass="btn btn-primary Font_btnCrud" Width="100%" OnClick="BtnExportPPT_Click" OnClientClick="target ='';" Text="Exportar propuesta" />
-                            </div>
-                            <div class="col-sm-2">
-                                <asp:Button ID="BtnExportDet" runat="server" CssClass="btn btn-primary Font_btnCrud" Width="100%" OnClick="BtnExportDet_Click" OnClientClick="target ='';" Text="Exportar detalle" />
-                            </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnAux" runat="server" CssClass="btn btn-primary Font_btnCrud" Width="100%" OnClick="BtnAux_Click" OnClientClick="target ='_blank';" Text="Auxiliares" />
-                            </div>
-                        </div>
                         <div class="row">
                             <div class="col-sm-3">
                                 <asp:Label ID="LblTipo" runat="server" CssClass="LblEtiquet" Text=" tipo" />
@@ -829,7 +834,8 @@
                     <asp:PostBackTrigger ControlID="BtnNotfCumpld" />
                     <asp:PostBackTrigger ControlID="BtnNotfCancel" />
                     <asp:PostBackTrigger ControlID="BtnNotfDevolc" />
-                   <asp:PostBackTrigger ControlID="BtnDetalle" /> <%----%>
+                    <asp:PostBackTrigger ControlID="BtnDetalle" />
+                    <%----%>
                     <asp:PostBackTrigger ControlID="BtnEliminar" />
                     <asp:PostBackTrigger ControlID="BtnImprimir" />
                     <asp:PostBackTrigger ControlID="BtnExportPPT" />
@@ -1116,7 +1122,7 @@
                                     <asp:GridView ID="GrdElementos" runat="server" AutoGenerateColumns="False" AutoGenerateSelectButton="False" ShowFooter="true" DataKeyNames="IdDetPropHk"
                                         CssClass="DiseñoGrid table table-sm" GridLines="Both" Width="100%"
                                         OnRowCommand="GrdElementos_RowCommand" OnRowDeleting="GrdElementos_RowDeleting" OnRowDataBound="GrdElementos_RowDataBound"
-                                         OnRowEditing ="GrdElementos_RowEditing" OnRowUpdating="GrdElementos_RowUpdating" OnRowCancelingEdit="GrdElementos_RowCancelingEdit">
+                                        OnRowEditing="GrdElementos_RowEditing" OnRowUpdating="GrdElementos_RowUpdating" OnRowCancelingEdit="GrdElementos_RowCancelingEdit">
                                         <Columns>
                                             <asp:TemplateField AccessibleHeaderText="Fil" HeaderText="filtro">
                                                 <ItemTemplate>
@@ -1170,7 +1176,8 @@
                                             </asp:TemplateField>
                                             <asp:TemplateField ItemStyle-CssClass="AutoColunmGV">
                                                 <ItemTemplate>
-                                                   <asp:ImageButton ID="IbtEdit" CssClass="BotonEditGrid" ImageUrl="~/images/Edit.png" runat="server" CommandName="Edit" ToolTip="Editar" /> <%----%>
+                                                    <asp:ImageButton ID="IbtEdit" CssClass="BotonEditGrid" ImageUrl="~/images/Edit.png" runat="server" CommandName="Edit" ToolTip="Editar" />
+                                                    <%----%>
                                                     <asp:ImageButton ID="IbtDelete" CssClass="BotonDeleteGrid" ImageUrl="~/images/deleteV3.png" runat="server" CommandName="Delete" ToolTip="Eliminar" OnClientClick="javascript:return confirm('¿Está seguro de querer eliminar el registro seleccionado?', 'Mensaje de sistema')" />
                                                 </ItemTemplate>
                                                 <EditItemTemplate>
@@ -1271,7 +1278,7 @@
                                             </asp:TemplateField>
                                             <asp:TemplateField HeaderText="Apd" HeaderStyle-Width="1%">
                                                 <HeaderTemplate>
-                                                    <asp:CheckBox ID="ChkAll" runat="server" Text="All" OnCheckedChanged="ChkAll_CheckedChanged1" AutoPostBack="true" Visible="false"/>
+                                                    <asp:CheckBox ID="ChkAll" runat="server" Text="All" OnCheckedChanged="ChkAll_CheckedChanged1" AutoPostBack="true" Visible="false" />
                                                 </HeaderTemplate>
                                                 <ItemTemplate>
                                                     <asp:CheckBox ID="CkbAprobP" Checked='<%# Eval("AprobadoDPSM").ToString()=="1" ? true : false %>' runat="server" Enabled="false" />

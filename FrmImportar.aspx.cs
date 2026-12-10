@@ -1,4 +1,5 @@
 ﻿using _77NeoWeb.prg;
+using _77NeoWeb.Prg;
 using _77NeoWeb.Prg.PrgIngenieria;
 using ClosedXML.Excel;
 using System;
@@ -182,7 +183,7 @@ namespace _77NeoWeb
         DataTable dt1 = new DataTable();
         protected void BtnV3_Click(object sender, EventArgs e)
         {
-
+            CerrarFrmExterno.CerrarVentana("FrmAlertaVencSP.aspx");
         }
 
         protected void BtnExportar_Click(object sender, EventArgs e)

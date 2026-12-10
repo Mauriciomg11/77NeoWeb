@@ -103,17 +103,12 @@ namespace _77NeoWeb.Forms.MRO
             if (ClsP.GetConsultar() == 0) { }
             if (ClsP.GetImprimir() == 0) { BtnImprimir.Visible = false; }
             if (ClsP.GetEliminar() == 0) { ViewState["VblEliMS"] = 0; BtnEliminar.Visible = false; }
-            if (ClsP.GetCE1() == 0) { ViewState["CE1"] = 0; }
-            if (ClsP.GetCE2() == 0) { }
-            if (ClsP.GetCE3() == 0) { ViewState["CE3"] = 0; }
+            if (ClsP.GetCE1() == 0) { ViewState["CE1"] = 0; BtnGenerarOT.Visible = false; }
+            if (ClsP.GetCE2() == 0) { ViewState["CE2"] = 0; BtnRecurso.Visible = false; }
+            if (ClsP.GetCE3() == 0) { ViewState["CE3"] = 0; CkbBloqRec.Visible = false; }
             if (ClsP.GetCE4() == 0) { ViewState["CE4"] = 0; }
-            if (ClsP.GetCE5() == 0)
-            { ViewState["CE5"] = 0; BtnRecurso.Visible = false; }
-            if (ClsP.GetCE6() == 0)
-            {
-                ViewState["CE6"] = 0;
-                CkbBloqRec.Visible = false;
-            }
+            if (ClsP.GetCE5() == 0) { ViewState["CE5"] = 0; }
+            if (ClsP.GetCE6() == 0) { ViewState["CE6"] = 0; }
             IdiomaControles();
         }
         protected void IdiomaControles()

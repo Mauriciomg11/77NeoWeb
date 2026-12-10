@@ -7,12 +7,7 @@
             width: 95%;
             font-size: 12px;
         }
-
-        .Font_btnCrud {
-            font-size: 12px;
-            font-stretch: condensed;
-        }
-
+        
         .CentrarEncabezado {
             left: 50%;
             /*determinamos una anchura*/
@@ -49,7 +44,47 @@
     </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="EncScriptDdl" runat="server">
-    <script type="text/javascript">         
+    <script type="text/javascript"> 
+        var originalTitle = document.title;
+        var timer = null;
+        // Función para iniciar el parpadeo
+        function startFlash(TxtMensRecibo, color) {
+            if (timer) return; // Ya está parpadeando
+
+            timer = setInterval(function () {
+                // Alternar título
+                document.title = (document.title == originalTitle) ? TxtMensRecibo : originalTitle;
+
+                // Cambiar color del texto (ej. en un elemento con ID 'alertText')
+                var element = document.getElementById('alertText');
+                if (element) {
+                    element.style.color = (element.style.color == color) ? '' : color;
+                }
+            }, 1000); // Velocidad: 1 segundo
+        }
+        // Función para detener el parpadeo
+        function stopFlash() {
+            clearInterval(timer);
+            document.title = originalTitle;
+            timer = null;
+            // Restaurar color original
+            var element = document.getElementById('alertText');
+            if (element) element.style.color = '';
+        }
+        // Detener parpadeo cuando el usuario vuelve a la pestaña
+        window.onfocus = function () {
+            stopFlash();
+        };
+        /*Cerrar la alerta desde otro formulario o clase*/
+        var canalCerrar = new BroadcastChannel('canal_cerrar');
+        canalCerrar.onmessage = function (e) {
+            var actual = location.pathname.split('/').pop().toLowerCase();
+            var destino = (e.data || '').toString().toLowerCase();
+
+            if (destino === actual) {
+                window.close();
+            }
+        };
         function myFuncionddl() {
             $('#<%=DdlTipo.ClientID%>').chosen();
         }
@@ -63,17 +98,15 @@
         <ContentTemplate>
             <br />
             <br />
-            <div class="CentrarEncabezado DivMarco">
+            <div id="Botones"class="container-fluid px-2">
                 <div class="row">
-                    <div class="col-sm-2">
-                        <asp:Button ID="BtnSinConfigurar" CssClass="btn btn-primary Font_btnCrud" runat="server" Text="Sin configurar" Width="100%" OnClick="BtnSinConfigurar_Click" OnClientClick="target ='';" />
+                   		 <div class="col-6 col-md-3 col-lg-2">
+                        <asp:Button ID="BtnSinConfigurar" CssClass="DisnBotn btn btn-primary" runat="server" Text="Sin configurar" Width="100%" OnClick="BtnSinConfigurar_Click" OnClientClick="target ='';" />
                     </div>
-                    <div class="col-sm-2">
-                        <asp:Button ID="BtnAbrirElem" runat="server" CssClass="btn btn-primary Font_btnCrud" Width="100%" OnClick="BtnAbrirElem_Click" OnClientClick="target ='';" Text="Elemento" />
-                    </div>
-                    <div class="col-sm-2">
-                    </div>
-                    <div class="col-sm-4">
+                    <div class="col-6 col-md-3 col-lg-2">
+                        <asp:Button ID="BtnAbrirElem" runat="server" CssClass="DisnBotn btn btn-primary" Width="100%" OnClick="BtnAbrirElem_Click" OnClientClick="target ='';" Text="Elemento" />
+                    </div>                    
+                   <div class="col-6 col-md-3 col-lg-4">
                         <asp:Label ID="LblTipo" runat="server" CssClass="LblEtiquet" Text="tipo elemento" />
                         <asp:DropDownList ID="DdlTipo" runat="server" CssClass="heightCampo" Width="100%" OnTextChanged="DdlTipo_TextChanged" AutoPostBack="true" />
                     </div>

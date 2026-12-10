@@ -851,14 +851,19 @@ namespace _77NeoWeb.Forms.Almacen
         protected void BtnAlert_Click(object sender, EventArgs e)
         {
             Page.Title = ViewState["PageTit"].ToString().Trim();
-            // Response.Redirect("~/Forms/Almacen/FrmAlertaSolicitudNueva.aspx");
+
+            string script = "new BroadcastChannel('canal_cerrar').postMessage('FrmAlertaSolicitudNueva.aspx');";
+            ScriptManager.RegisterStartupScript(this, GetType(), Guid.NewGuid().ToString(), script, true);
+            script = "new BroadcastChannel('canal_cerrar').postMessage('FrmAlertaSolicitudNuevaRepa.aspx');";
+            ScriptManager.RegisterStartupScript(this, GetType(), Guid.NewGuid().ToString(), script, true);
+           /*script = "new BroadcastChannel('canal_cerrar').postMessage('FrmAlertaVencSP.aspx');";
+            ScriptManager.RegisterStartupScript(this, GetType(), Guid.NewGuid().ToString(), script, true);*/ 
             string SPNw = "window.open('/Forms/Almacen/FrmAlertaSolicitudNueva.aspx', '_blank');";
             string SPRp = "window.open('/Forms/Almacen/FrmAlertaSolicitudNuevaRepa.aspx', '_blank');";
-            string SPVenc = "window.open('/Forms/Almacen/FrmAlertaVencSP.aspx', '_blank');";
+            //string SPVenc = "window.open('/Forms/Almacen/FrmAlertaVencSP.aspx', '_blank');";
             ScriptManager.RegisterStartupScript(this, this.GetType(), Guid.NewGuid().ToString(), SPNw, true);
             ScriptManager.RegisterStartupScript(this, this.GetType(), Guid.NewGuid().ToString(), SPRp, true);
-            ScriptManager.RegisterStartupScript(this, this.GetType(), Guid.NewGuid().ToString(), SPVenc, true);
-            //Response.Redirect("~/Forms/Almacen/FrmAlertaSolicitudNuevaRepa.aspx");
+           // ScriptManager.RegisterStartupScript(this, this.GetType(), Guid.NewGuid().ToString(), SPVenc, true);
         }
         protected void BtnOpenCotiza_Click(object sender, EventArgs e)
         {
@@ -998,7 +1003,7 @@ namespace _77NeoWeb.Forms.Almacen
             (GrdDetSP.FooterRow.FindControl("TxtDescPP") as TextBox).Enabled = false;
             if (e.CommandName.Equals("BusqPN"))// buscar el PN que se va a agregar
             { /*ScriptManager.RegisterStartupScript(Page, Page.GetType(), "ModalBusqPN", "$('#ModalBusqPN').modal();", true);*/
-               ScriptManager.RegisterStartupScript((sender as Control), this.GetType(), "Popup", "ShowPopup();", true);
+                ScriptManager.RegisterStartupScript((sender as Control), this.GetType(), "Popup", "ShowPopup();", true);
             }
             if (TxtCodPedd.Text.Equals("")) // Es desde la DataTable Temporal
             {
@@ -1498,7 +1503,7 @@ namespace _77NeoWeb.Forms.Almacen
                 var dataSet = ExcelReader.AsDataSet(conf);
                 DataTable DT = dataSet.Tables[0];
 
-                if (DT.Rows.Count > 0) { GrdCargaMax.DataSource = DT; GrdCargaMax.DataBind(); Session["TablaRsvaResul"] = DT; }               
+                if (DT.Rows.Count > 0) { GrdCargaMax.DataSource = DT; GrdCargaMax.DataBind(); Session["TablaRsvaResul"] = DT; }
                 List<CsTypSubirReserva> ObjSubirRsva = new List<CsTypSubirReserva>();
                 foreach (GridViewRow Row in GrdCargaMax.Rows)
                 {

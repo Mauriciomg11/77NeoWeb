@@ -108,6 +108,28 @@ namespace _77NeoWeb.Forms.Configuracion.ControlPersonal
                 ViewState["TablaIdioma"] = Idioma;
             }
         }
+        protected void PerfilesGrid()
+        {
+            foreach (GridViewRow Row in GrdDatos.Rows)
+            {
+                if ((int)ViewState["VblModMS"] == 0)
+                {
+                    ImageButton imgE = Row.FindControl("IbtEdit") as ImageButton;
+                    if (imgE != null)
+                    {
+                        Row.Cells[2].Controls.Remove(imgE);
+                    }
+                }
+                if ((int)ViewState["VblEliMS"] == 0)
+                {
+                    ImageButton imgD = Row.FindControl("IbtDelete") as ImageButton;
+                    if (imgD != null)
+                    {
+                        Row.Cells[2].Controls.Remove(imgD);
+                    }
+                }
+            }
+        }
         protected void BindData(string VbConsultar, string Accion)
         {
             Idioma = (DataTable)ViewState["TablaIdioma"];
@@ -188,7 +210,7 @@ namespace _77NeoWeb.Forms.Configuracion.ControlPersonal
                     DataRow[] Result = Idioma.Select("Objeto= 'MstrMens06'");
                     foreach (DataRow row in Result)
                     { this.Master.SetObjMensj(row["Texto"].ToString().Trim()); }//Debe ingresar una descripción
-                    return;
+                    PerfilesGrid(); return;
                 }
                 Cnx.SelecBD();
                 using (SqlConnection sqlCon = new SqlConnection(Cnx.GetConex()))
@@ -212,6 +234,7 @@ namespace _77NeoWeb.Forms.Configuracion.ControlPersonal
                                     { Mensj = row["Texto"].ToString().Trim(); }
                                     this.Master.SetObjMensj(Convert.ToString(Mensj));//
                                     Transac.Rollback();
+                                    PerfilesGrid(); 
                                     return;
                                 }
                                 Transac.Commit();
@@ -243,7 +266,7 @@ namespace _77NeoWeb.Forms.Configuracion.ControlPersonal
                 DataRow[] Result = Idioma.Select("Objeto= 'MstrMens06'");
                 foreach (DataRow row in Result)
                 { this.Master.SetObjMensj(row["Texto"].ToString().Trim()); }//Debe ingresar una descripción')", true);
-                return;
+                PerfilesGrid(); return;
             }
             Cnx.SelecBD();
             using (SqlConnection sqlCon = new SqlConnection(Cnx.GetConex()))
@@ -268,7 +291,7 @@ namespace _77NeoWeb.Forms.Configuracion.ControlPersonal
                                 { Mensj = row["Texto"].ToString().Trim(); }
                                 this.Master.SetObjMensj(Convert.ToString(Mensj));
                                 Transac.Rollback();
-                                return;
+                                PerfilesGrid(); return;
                             }
                             Transac.Commit();
                             GrdDatos.EditIndex = -1;
@@ -294,11 +317,9 @@ namespace _77NeoWeb.Forms.Configuracion.ControlPersonal
             string VBQuery, VbCod;
             VbCod = GrdDatos.DataKeys[e.RowIndex].Value.ToString();
             Cnx.SelecBD();
-
             using (SqlConnection sqlCon = new SqlConnection(Cnx.GetConex()))
             {
                 sqlCon.Open();
-
                 using (SqlTransaction Transac = sqlCon.BeginTransaction())
                 {
                     VBQuery = "EXEC SP_PANTALLA_Persona 7,'',@US,@ID,'',0,0,@ICC,3,'01-1-2009','01-01-1900','01-01-1900'";
@@ -317,7 +338,7 @@ namespace _77NeoWeb.Forms.Configuracion.ControlPersonal
                                 { Mensj = row["Texto"].ToString().Trim(); }
                                 this.Master.SetObjMensj(Convert.ToString(Mensj));
                                 Transac.Rollback();
-                                return;
+                                PerfilesGrid(); return;
                             }
                             Transac.Commit();
                             BindData(TxtBusqueda.Text, "UPD");

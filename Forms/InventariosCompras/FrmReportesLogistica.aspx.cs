@@ -48,7 +48,7 @@ namespace _77NeoWeb.Forms.InventariosCompras
                 string VbM = Convert.ToString(DateTime.UtcNow.Month);
                 string VbY = Convert.ToString(DateTime.UtcNow.Year);
                 string fecha = string.Format("{0}-{1}-{2}", VbY, VbM, "01");
-                DateTime VbFecID = Convert.ToDateTime(fecha);
+                DateTime VbFecID = Convert.ToDateTime("01/01/1900");
                 TxtFechI.Text = string.Format("{0:yyyy-MM-dd}", VbFecID);
                 TxtFechF.Text = string.Format("{0:yyyy-MM-dd}", DateTime.UtcNow);
                 TxtFechECI.Text = string.Format("{0:yyyy-MM-dd}", VbFecID);
@@ -252,6 +252,9 @@ namespace _77NeoWeb.Forms.InventariosCompras
             }
         }
         // ************************************************************ Reparaciones ************************************************************
+        protected string AnchoGrid = "100%"; // Asignas width  dinámicamente al estilo CentrarGridV2
+        protected string TopGrid = "1px"; // Asigna top  dinámicamente al estilo CentrarGridV2
+        protected string AltoGrid = "400px"; // Asigna Alto de la Div
         protected void BindRepa()
         {
             try
@@ -505,7 +508,7 @@ namespace _77NeoWeb.Forms.InventariosCompras
                     if (RdbNoSrlzdInv.Checked == true)
                     {
                         VbNomArchivo = VbNomArchivo + "_" + ViewState["NS"];
-                        if (!DdlAlmacenInv.Text.Equals( "0"))
+                        if (!DdlAlmacenInv.Text.Equals("0"))
                         { VbNomDT = DdlAlmacenInv.SelectedItem.Text.Trim().Substring(0, 3) + "_" + DdlGrupoInv.SelectedItem.Text.Trim().Substring(0, 3) + "_" + ViewState["NS"].ToString().Trim().Substring(0, 6); }
                         else { VbNomDT = "ALL_" + DdlGrupoInv.SelectedItem.Text.Trim().Substring(0, 3) + "_" + ViewState["NS"].ToString().Trim().Substring(0, 6); }
                     }
@@ -522,12 +525,12 @@ namespace _77NeoWeb.Forms.InventariosCompras
                 case "02"://Comp
                     if (!DdlAlmacenInv.Text.Equals("0")) { VbNomDT = DdlAlmacenInv.SelectedItem.Text.Trim().Substring(0, 3) + "_" + DdlGrupoInv.SelectedItem.Text.Trim().Substring(0, 3); }
                     else { VbNomDT = "ALL_" + DdlGrupoInv.SelectedItem.Text.Trim().Substring(0, 3); }
-                   
+
                     break;
                 default:// Hta
                     if (!DdlAlmacenInv.Text.Equals("0")) { VbNomDT = DdlAlmacenInv.SelectedItem.Text.Trim().Substring(0, 3) + "_" + DdlGrupoInv.SelectedItem.Text.Trim().Substring(0, 3); }
                     else { VbNomDT = "ALL_" + DdlGrupoInv.SelectedItem.Text.Trim().Substring(0, 3); }
-                   
+
                     break;
             }
             CsTypExportarIdioma CursorIdioma = new CsTypExportarIdioma();
@@ -583,6 +586,9 @@ namespace _77NeoWeb.Forms.InventariosCompras
             else { RdbNoSrlzdInv.Enabled = false; RdbSrlzdInv.Enabled = false; RdbSrlzdInv.Checked = false; RdbNoSrlzdInv.Checked = false; }
         }
         // ************************************************************ Estado de la Compra ************************************************************
+        protected string AnchoGridC = "100%"; // Asignas width  dinámicamente al estilo CentrarGridV2
+        protected string TopGridC = "1px"; // Asigna top  dinámicamente al estilo CentrarGridV2
+        protected string AltoGridC = "400px"; // Asigna Alto de la Div
         protected void BtnCompraPend_Click(object sender, EventArgs e)
         { MlVw.ActiveViewIndex = 3; TxtFechECI.Focus(); }
         protected void IbtCerrarCompPend_Click(object sender, ImageClickEventArgs e)

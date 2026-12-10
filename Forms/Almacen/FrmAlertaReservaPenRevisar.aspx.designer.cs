@@ -24,31 +24,22 @@ namespace _77NeoWeb.Forms.Almacen
         protected global::System.Web.UI.WebControls.Label TitForm;
 
         /// <summary>
-        /// Control LblTitAlrt.
+        /// Control BtnVerificado.
         /// </summary>
         /// <remarks>
         /// Campo generado automáticamente.
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.Label LblTitAlrt;
+        protected global::System.Web.UI.WebControls.Button BtnVerificado;
 
         /// <summary>
-        /// Control UpPlAlert.
+        /// Control BtnExportar.
         /// </summary>
         /// <remarks>
         /// Campo generado automáticamente.
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
-        protected global::System.Web.UI.UpdatePanel UpPlAlert;
-
-        /// <summary>
-        /// Control LblTitAlerta.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Label LblTitAlerta;
+        protected global::System.Web.UI.WebControls.Button BtnExportar;
 
         /// <summary>
         /// Control GrdAlrta.
@@ -58,24 +49,6 @@ namespace _77NeoWeb.Forms.Almacen
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.GridView GrdAlrta;
-
-        /// <summary>
-        /// Control BtnExportarModl.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button BtnExportarModl;
-
-        /// <summary>
-        /// Control BtnCerrarAlerta.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button BtnCerrarAlerta;
 
         /// <summary>
         /// Propiedad Master.

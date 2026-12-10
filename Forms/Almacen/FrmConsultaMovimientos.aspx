@@ -2,16 +2,10 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style type="text/css">
-       
         .heightCampo {
             height: 25px;
             width: 95%;
             font-size: 12px;
-        }
-
-        .Font_btnCrud {
-            font-size: 12px;
-            font-stretch: condensed;
         }
 
         .ScrollAlter {
@@ -31,7 +25,6 @@
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="EncScriptDdl" runat="server">
     <script type="text/javascript">  
-
         function myFuncionddl() {
             $('#<%=DdlPN.ClientID%>').chosen();
             $('#<%=DdlSN.ClientID%>').chosen();
@@ -43,18 +36,17 @@
                 document.getElementById('<%= TxtModalBusq.ClientID %>').focus();
                 document.getElementById('<%= TxtModalBusq.ClientID %>').select();
             });
-        } <%-- --%>
-
+        }
     </script>
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="TituloPagina" runat="server">
-   <asp:Label ID="TitForm" runat="server" CssClass="CsTitulo" />
+    <asp:Label ID="TitForm" runat="server" CssClass="CsTitulo" />
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="CuerpoPagina" runat="server">
     <div id="ModalBusqSP" class="modal fade" tabindex="-1" role="dialog">
         <div class="modal-dialog modal-xl" role="document">
-            <div class="modal-content">                
-                <div class="modal-header">                    
+            <div class="modal-content">
+                <div class="modal-header">
                     <h4 class="modal-title">
                         <asp:Label ID="LblTitModalBusqPN" runat="server" Text="opciones de busqueda" /></h4>
                 </div>
@@ -77,7 +69,9 @@
                                 <asp:ImageButton ID="IbtModalBusq" runat="server" ToolTip="Consultar" CssClass="BtnImagenBusqueda" ImageUrl="~/images/FindV2.png" OnClick="IbtModalBusq_Click" /></td>
                         </tr>
                     </table>
-                    <br /><br /><br />
+                    <br />
+                    <br />
+                    <br />
                     <div class="CentrarGrid pre-scrollable">
                         <asp:GridView ID="GrdMdlBusq" runat="server" EmptyDataText="No existen registros ..!" AutoGenerateColumns="false"
                             DataKeyNames="PN, SN, LOTE, CodReferencia"
@@ -128,7 +122,10 @@
     </div>
     <asp:UpdatePanel ID="UplDatos" runat="server" UpdateMode="Conditional">
         <ContentTemplate>
-             <br /><br /><br /><br />
+            <br />
+            <br />
+            <br />
+            <br />
             <div class="CentrarContenedor DivMarco">
                 <div class="row">
                     <div class="col-sm-3">
@@ -153,51 +150,61 @@
                     </div>
                 </div>
                 <br />
-                <div id="Botones" class="row">
-                    <div class="col-sm-1">
-                        <asp:Button ID="BtnEjecutar" runat="server" CssClass="btn btn-primary Font_btnCrud" Width="100%" OnClick="BtnEjecutar_Click" OnClientClick="target ='';" Text="ejecutar" />
-                    </div>
-                    <div class="col-sm-1">
-                        <asp:Button ID="BtnConsultar" runat="server" CssClass="btn btn-primary Font_btnCrud" Width="100%" OnClick="BtnConsultar_Click" OnClientClick="target ='';" Text="consultar" />
-                    </div>
-                    <div class="col-sm-1">
-                        <asp:CheckBox ID="CkbAlterno" runat="server" CssClass="LblEtiquet" Text="alternos" />
-                    </div>
-                    <div class="col-sm-1">
-                        <asp:Label ID="LblStockActual" runat="server" CssClass="LblEtiquet" Text="stock actual" />
-                        <asp:TextBox ID="TxtStockActual" runat="server" CssClass="form-control-sm heightCampo" Enabled="false" Width="100%" />
-                    </div>
-                    <div class="col-sm-1">
-                        <asp:Button ID="BtnExport" runat="server" CssClass="btn btn-primary Font_btnCrud" Width="100%" OnClick="BtnExport_Click" OnClientClick="target ='';" Text="exportar" />
-                    </div>
-                    <div class="col-sm-4">
-                        <h6 class="TextoSuperior">
-                            <asp:Label ID="LblTitAlterno" runat="server" Text="partes alternos" />
-                        </h6>
-                        <div class="ScrollAlter pre-scrollable">
-                            <asp:GridView ID="GrdAlterno" runat="server" EmptyDataText="No existen registros ..!" AutoGenerateColumns="false"
-                                CssClass="GridControl DiseñoGrid table-sm" GridLines="Both" OnRowCommand="GrdMdlBusq_RowCommand" OnRowDataBound="GrdMdlBusq_RowDataBound">
-                                <Columns>
-                                    <asp:TemplateField HeaderText="P/N">
-                                        <ItemTemplate>
-                                            <asp:Label ID="LblPn" Text='<%# Eval("PN") %>' runat="server" />
-                                        </ItemTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="estado">
-                                        <ItemTemplate>
-                                            <asp:Label ID="LblEsta" Text='<%# Eval("Estado") %>' runat="server" />
-                                        </ItemTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="bloqueado">
-                                        <ItemTemplate>
-                                            <asp:Label ID="LblBloque" Text='<%# Eval("Bloqueado") %>' runat="server" />
-                                        </ItemTemplate>
-                                    </asp:TemplateField>
-                                </Columns>
-                                <HeaderStyle CssClass="GridCabecera" />
-                                <RowStyle CssClass="GridRowStyle" />
-                                <AlternatingRowStyle CssClass="GridFilasIntercaladas" />
-                            </asp:GridView>
+                <div id="Botones" class="container-fluid px-2">
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div id="Boton" class="row DisnFila mt-2" style="--tam-btn: 10px; --alt-btn: 24px; --pad-btn: 2px;">
+                                <div class="col-3 col-md-3 col-lg-3">
+                                    <asp:CheckBox ID="CkbAlterno" runat="server" CssClass="LblEtiquet" Text="alternos" OnCheckedChanged="CkbAlterno_CheckedChanged" AutoPostBack="true" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg-3">
+                                    <asp:Button ID="BtnEjecutar" runat="server" CssClass="DisnBotn btn btn-primary" Width="100%" OnClick="BtnEjecutar_Click" OnClientClick="target ='';" Text="ejecutar" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg-3">
+                                    <asp:Button ID="BtnConsultar" runat="server" CssClass="DisnBotn btn btn-primary" Width="100%" OnClick="BtnConsultar_Click" OnClientClick="target ='';" Text="consultar" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg-3">
+                                    <asp:Button ID="BtnExport" runat="server" CssClass="DisnBotn  btn btn-primary" Width="100%" OnClick="BtnExport_Click" OnClientClick="target ='';" Text="exportar" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="row">
+                                <div class="col-sm-2">
+                                    <asp:Label ID="LblStockActual" runat="server" CssClass="LblEtiquet" Text="stock actual" />
+                                    <asp:TextBox ID="TxtStockActual" runat="server" CssClass="form-control-sm heightCampo" Enabled="false" Width="100%" />
+                                </div>
+                                <div class="col-sm-8">
+                                    <h6 class="TextoSuperior">
+                                        <asp:Label ID="LblTitAlterno" runat="server" Text="partes alternos" />
+                                    </h6>
+                                    <div class="ScrollAlter pre-scrollable">
+                                        <asp:GridView ID="GrdAlterno" runat="server" EmptyDataText="No existen registros ..!" AutoGenerateColumns="false"
+                                            CssClass="GridControl DiseñoGrid table-sm" GridLines="Both" OnRowCommand="GrdMdlBusq_RowCommand" OnRowDataBound="GrdMdlBusq_RowDataBound">
+                                            <Columns>
+                                                <asp:TemplateField HeaderText="P/N">
+                                                    <ItemTemplate>
+                                                        <asp:Label ID="LblPn" Text='<%# Eval("PN") %>' runat="server" />
+                                                    </ItemTemplate>
+                                                </asp:TemplateField>
+                                                <asp:TemplateField HeaderText="estado">
+                                                    <ItemTemplate>
+                                                        <asp:Label ID="LblEsta" Text='<%# Eval("Estado") %>' runat="server" />
+                                                    </ItemTemplate>
+                                                </asp:TemplateField>
+                                                <asp:TemplateField HeaderText="bloqueado">
+                                                    <ItemTemplate>
+                                                        <asp:Label ID="LblBloque" Text='<%# Eval("Bloqueado") %>' runat="server" />
+                                                    </ItemTemplate>
+                                                </asp:TemplateField>
+                                            </Columns>
+                                            <HeaderStyle CssClass="GridCabecera" />
+                                            <RowStyle CssClass="GridRowStyle" />
+                                            <AlternatingRowStyle CssClass="GridFilasIntercaladas" />
+                                        </asp:GridView>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -274,62 +281,63 @@
                         <h6 class="TextoSuperior">
                             <asp:Label ID="LblTitMovimientos" runat="server" Text="movimientos" />
                         </h6>
-                        <div class="ScrollStockAlma">
+                        <%--<div class="ScrollStockAlma">--%>
+                        <div class="CentrarGridV2" style="--grid-top: <%= TopGrid %>; --grid-width: <%= AnchoGrid %>; --grid-height: <%= AltoGrid %>;">
                             <asp:GridView ID="GrdMvtos" runat="server" EmptyDataText="No existen registros ..!" AutoGenerateColumns="false"
                                 DataKeyNames="IdDoc" OnRowEditing="GrdMvtos_RowEditing" OnRowUpdating="GrdMvtos_RowUpdating" OnRowCancelingEdit="GrdMvtos_RowCancelingEdit"
-                                CssClass="GridControl DiseñoGrid table-sm" GridLines="Both" OnRowDataBound="GrdMvtos_RowDataBound">
+                                CssClass="GridControl DiseñoGrid table table-sm" GridLines="Both" OnRowDataBound="GrdMvtos_RowDataBound">
                                 <Columns>
-                                    <asp:TemplateField HeaderText="doc">
+                                    <asp:TemplateField HeaderText="doc" ItemStyle-CssClass="AutoColunmGV">
                                         <ItemTemplate>
                                             <asp:Label ID="LblIdDoc" Text='<%# Eval("IdDoc") %>' runat="server" />
                                         </ItemTemplate>
                                     </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="movimiento">
+                                    <asp:TemplateField HeaderText="movimiento" ItemStyle-CssClass="AutoColunmGV">
                                         <ItemTemplate>
                                             <asp:Label ID="LblMov" Text='<%# Eval("DescMov") %>' runat="server" />
                                         </ItemTemplate>
                                     </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="fecha">
+                                    <asp:TemplateField HeaderText="fecha" ItemStyle-CssClass="AutoColunmGV">
                                         <ItemTemplate>
                                             <asp:Label ID="LblFecha" Text='<%# Eval("FechaMov") %>' runat="server" />
                                         </ItemTemplate>
                                     </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="PN">
+                                    <asp:TemplateField HeaderText="PN" ItemStyle-CssClass="AutoColunmGV">
                                         <ItemTemplate>
                                             <asp:Label ID="LblPn" Text='<%# Eval("PN") %>' runat="server" />
                                         </ItemTemplate>
                                     </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="S/N - lote">
+                                    <asp:TemplateField HeaderText="S/N - lote" ItemStyle-CssClass="AutoColunmGV">
                                         <ItemTemplate>
                                             <asp:Label ID="LblSnlot" Text='<%# Eval("Sn") %>' runat="server" />
                                         </ItemTemplate>
                                     </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="entr.">
+                                    <asp:TemplateField HeaderText="entr." ItemStyle-CssClass="AutoColunmGV">
                                         <ItemTemplate>
                                             <asp:Label ID="LblEnt" Text='<%# Eval("Entrada") %>' runat="server" />
                                         </ItemTemplate>
                                     </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="salida">
+                                    <asp:TemplateField HeaderText="salida" ItemStyle-CssClass="AutoColunmGV">
                                         <ItemTemplate>
                                             <asp:Label ID="LblSal" Text='<%# Eval("Salida") %>' runat="server" />
                                         </ItemTemplate>
                                     </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="und med">
+                                    <asp:TemplateField HeaderText="und med" ItemStyle-CssClass="AutoColunmGV">
                                         <ItemTemplate>
                                             <asp:Label ID="LblUndMed" Text='<%# Eval("CodUnidMedida") %>' runat="server" />
                                         </ItemTemplate>
                                     </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="otros datos">
+                                    <asp:TemplateField HeaderText="otros datos" ItemStyle-CssClass="AutoColunmGV">
                                         <ItemTemplate>
                                             <asp:Label ID="LblOtrDat" Text='<%# Eval("Documento") %>' runat="server" />
                                         </ItemTemplate>
                                     </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="w.o">
+                                    <asp:TemplateField HeaderText="w.o" ItemStyle-CssClass="AutoColunmGV">
                                         <ItemTemplate>
                                             <asp:Label ID="LblCln" Text='<%# Eval("Reserva") %>' runat="server" />
                                         </ItemTemplate>
                                     </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="posc">
+                                    <asp:TemplateField HeaderText="posc" ItemStyle-CssClass="AutoColunmGV">
                                         <ItemTemplate>
                                             <asp:Label ID="Lblposc" Text='<%# Eval("Pos") %>' runat="server" />
                                         </ItemTemplate>
@@ -342,7 +350,7 @@
                                             <asp:TextBox ID="TxtMotvoE" runat="server" Text='<%# Eval("Observacion") %>' Width="100%" TextMode="MultiLine" Font-Size="10px" MaxLength="350" />
                                         </EditItemTemplate>
                                     </asp:TemplateField>
-                                    <asp:TemplateField>
+                                    <asp:TemplateField ItemStyle-CssClass="AutoColunmGV">
                                         <ItemTemplate>
                                             <asp:ImageButton ID="IbtEdit" CssClass="BotonEditGrid" ImageUrl="~/images/Edit.png" runat="server" CommandName="Edit" ToolTip="editar" />
                                         </ItemTemplate>

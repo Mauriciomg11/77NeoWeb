@@ -214,9 +214,11 @@ namespace _77NeoWeb
                 }
                 if (e.CommandName.Equals("Abrir"))
                 {
+                    Session["Al3r7"] = "";
                     GridViewRow gvr = (GridViewRow)((Control)e.CommandSource).NamingContainer;
                     string VbIdx = GrdDatos.DataKeys[gvr.RowIndex].Values["RutaFormulario"].ToString();
                     if (VbIdx != String.Empty && !VbIdx.Equals("#")) { Response.Redirect(VbIdx); }
+                    
                 }
             }
             catch (Exception ex)

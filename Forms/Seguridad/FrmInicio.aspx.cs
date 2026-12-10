@@ -5,18 +5,18 @@ using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
+using System.Text;
 using System.Threading;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
-
 namespace _77NeoWeb.Forms.Seguridad
 {
     public partial class FrmInicio : System.Web.UI.Page
     {
         ClsConexion Cnx = new ClsConexion();
         AlertRvaNew Alrt = new AlertRvaNew();
-        DataTable Idioma = new DataTable();      
+        DataTable Idioma = new DataTable();
         protected void Page_Load(object sender, EventArgs e)
         {
             Page.Title = string.Format("Inicio");
@@ -48,7 +48,25 @@ namespace _77NeoWeb.Forms.Seguridad
                     TitForm.Text = "Sistema Gestión Aeronáutico";
                 }
                 else { TitForm.Text = "Aeronautical Management System"; }
-                 this.Master.AlrtNewRva();               
+                //this.Master.AlrtNewRva();
+                //01 Codigo para Abrir las alertas que se ejecuta solo al iniciar el sistema
+                DataSet DSAlrta = new DataSet();
+                string LtxtSql = string.Format("EXEC SP_Generar_Alertas 1000,'{0}','','','',0,0,0,{1},'01-12-00','02-10-00','03-10-00'", Session["C77U"], Session["!dC!@"]);
+                DSAlrta = Cnx.DSET(LtxtSql);
+                DSAlrta.Tables[0].TableName = "Alerta";
+                var sb = new StringBuilder();
+                string S_NomFrm;
+                foreach (DataRow row in DSAlrta.Tables["Alerta"].Rows)
+                {
+                    S_NomFrm = row["Frm"].ToString();
+                    string url = ResolveUrl(row["RutaFRM"].ToString().TrimEnd('/') + "/" + S_NomFrm);
+                    string urlSegura = HttpUtility.JavaScriptStringEncode(url);
+                    Session["Al3r7_" + S_NomFrm.ToLower()] = "ALERTA";   // una clave por formulario
+                    sb.Append("window.open('" + urlSegura + "', '_blank');");
+                    CerrarFrmExterno.CerrarVentana(S_NomFrm);
+                }
+                ScriptManager.RegisterStartupScript(this, GetType(), "abrirTodos", sb.ToString(), true);
+                // Fin 01
             }
         }
     }

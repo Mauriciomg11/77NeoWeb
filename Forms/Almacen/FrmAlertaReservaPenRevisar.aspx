@@ -33,138 +33,135 @@
     </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="EncScriptDdl" runat="server">
+    <script type="text/javascript">  
+        var originalTitle = document.title;
+        var timer = null;
+
+        // Función para iniciar el parpadeo
+        function startFlash(TxtMensRecibo, color) {
+            if (timer) return; // Ya está parpadeando
+
+            timer = setInterval(function () {
+                // Alternar título
+                document.title = (document.title == originalTitle) ? TxtMensRecibo : originalTitle;
+
+                // Cambiar color del texto (ej. en un elemento con ID 'alertText')
+                var element = document.getElementById('alertText');
+                if (element) {
+                    element.style.color = (element.style.color == color) ? '' : color;
+                }
+            }, 1000); // Velocidad: 1 segundo
+        }
+
+        // Función para detener el parpadeo
+        function stopFlash() {
+            clearInterval(timer);
+            document.title = originalTitle;
+            timer = null;
+            // Restaurar color original
+            var element = document.getElementById('alertText');
+            if (element) element.style.color = '';
+        }
+
+        // Detener parpadeo cuando el usuario vuelve a la pestaña
+        window.onfocus = function () {
+            stopFlash();
+        };
+        /*Cerrar la alerta desde otro formulario o clase*/
+        var canalCerrar = new BroadcastChannel('canal_cerrar');
+        canalCerrar.onmessage = function (e) {
+            var actual = location.pathname.toLowerCase();
+            var destino = (e.data || '').toString().toLowerCase();
+            if (destino && actual.indexOf(destino) !== -1) {
+                window.close();
+            }
+        };
+    </script>
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="TituloPagina" runat="server">
     <asp:Label ID="TitForm" runat="server" CssClass="CsTitulo" />
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="CuerpoPagina" runat="server">
-    <div id="ModalAlerta" class="modal fade " tabindex="-1" role="dialog">
-        <div class="modal-dialog modal-lg" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h4 class="modal-title">
-                        <asp:Label ID="LblTitAlrt" runat="server" Text="Alertas" /></h4>
-                </div>
-                <div class="modal-body">
-                    <asp:UpdatePanel ID="UpPlAlert" runat="server" UpdateMode="Conditional">
-                        <ContentTemplate>
-                            <div class="row">
-                                <div class="col-sm-12 DivMarco">
-                                    <div class="CentrarGrid pre-scrollable">
-                                        <h6 class="TextoSuperior">
-                                            <asp:Label ID="LblTitAlerta" runat="server" Text="reservas nuevas" /></h6>
-                                        <asp:GridView ID="GrdAlrta" runat="server" EmptyDataText="No existen registros ..!" AutoGenerateColumns="false"
-                                            CssClass="GridControl DiseñoGrid table-sm" GridLines="Both" OnRowDataBound="GrdAlrta_RowDataBound">
-                                            <Columns>
-                                                <asp:TemplateField HeaderText="" HeaderStyle-Width="1%">
-                                                    <ItemTemplate>
-                                                        <asp:Literal ID="litSmfro" runat="server"></asp:Literal>
-                                                    </ItemTemplate>
-                                                </asp:TemplateField>
-                                                <asp:TemplateField HeaderText="ot">
-                                                    <ItemTemplate>
-                                                        <asp:Label Text='<%# Eval("Orden") %>' runat="server" />
-                                                    </ItemTemplate>
-                                                </asp:TemplateField>
-                                                <asp:TemplateField HeaderText="Pos">
-                                                    <ItemTemplate>
-                                                        <asp:Label Text='<%# Eval("Pos") %>' runat="server" />
-                                                    </ItemTemplate>
-                                                </asp:TemplateField>
-                                                <asp:TemplateField HeaderText="ref">
-                                                    <ItemTemplate>
-                                                        <asp:Label Text='<%# Eval("Referencia") %>' runat="server" />
-                                                    </ItemTemplate>
-                                                </asp:TemplateField>
-                                                <asp:TemplateField HeaderText="P/N">
-                                                    <ItemTemplate>
-                                                        <asp:Label Text='<%# Eval("PN") %>' runat="server" />
-                                                    </ItemTemplate>
-                                                </asp:TemplateField>
-                                                <asp:TemplateField HeaderText="cant sol">
-                                                    <ItemTemplate>
-                                                        <asp:Label Text='<%# Eval("Cant") %>' runat="server" />
-                                                    </ItemTemplate>
-                                                </asp:TemplateField>
-                                                <asp:TemplateField HeaderText="Cant. entregada">
-                                                    <ItemTemplate>
-                                                        <asp:Label Text='<%# Eval("CantidadEntregada") %>' runat="server" />
-                                                    </ItemTemplate>
-                                                </asp:TemplateField>
-                                                <asp:TemplateField HeaderText="camt.stock">
-                                                    <ItemTemplate>
-                                                        <asp:Label Text='<%# Eval("Cant_Stock") %>' runat="server" />
-                                                    </ItemTemplate>
-                                                </asp:TemplateField>
-                                                <asp:TemplateField HeaderText="cant. insp">
-                                                    <ItemTemplate>
-                                                        <asp:Label Text='<%# Eval("Cant_Insp") %>' runat="server" />
-                                                    </ItemTemplate>
-                                                </asp:TemplateField>
-                                                <asp:TemplateField HeaderText="Pedido">
-                                                    <ItemTemplate>
-                                                        <asp:Label Text='<%# Eval("Pedido") %>' runat="server" />
-                                                    </ItemTemplate>
-                                                </asp:TemplateField>
-                                                <asp:TemplateField HeaderText="Usuario">
-                                                    <ItemTemplate>
-                                                        <asp:Label Text='<%# Eval("Usuario") %>' runat="server" />
-                                                    </ItemTemplate>
-                                                </asp:TemplateField>
-                                                <asp:TemplateField HeaderText="fecha">
-                                                    <ItemTemplate>
-                                                        <asp:Label Text='<%# Eval("FechaModText") %>' runat="server" />
-                                                    </ItemTemplate>
-                                                </asp:TemplateField>
-                                            </Columns>
-                                            <HeaderStyle CssClass="GridCabecera" />
-                                            <RowStyle CssClass="GridRowStyle" />
-                                            <AlternatingRowStyle CssClass="GridFilasIntercaladas" />
-                                        </asp:GridView>
-                                    </div>
-                                </div>
-                            </div>
-                        </ContentTemplate>
-                        <Triggers>
-                            <%--<asp:AsyncPostBackTrigger ControlID ="BtnExportarModl" EventName ="Click" />--%>
-                            <asp:PostBackTrigger ControlID="BtnExportarModl" />
-                        </Triggers>
-                    </asp:UpdatePanel>
-                </div>
-                <div class="modal-footer">
-                    <asp:Button ID="BtnExportarModl" runat="server" class="btn btn-default" Text="exportar" OnClick="BtnExportarModl_Click" />
-                    <asp:Button ID="BtnCerrarAlerta" runat="server" CssClass="btn btn-default" Text="cerrar" data-dismiss="modal" />
-                </div>
+    <br />
+    <br />
+    <div class="container-fluid px-2">
+        <div id="Botones" class="row justify-content-center  DisnFila mt-2" style="--tam-btn: 11px; --alt-btn: 24px; --pad-btn: 2px;">
+            <div class="col-6 col-md-3 col-lg-2">
+                <asp:Button ID="BtnVerificado" runat="server" CssClass="DisnBotn btn btn-success" OnClick="BtnVerificado_Click" Text="Verificado" Width="100%" />
             </div>
-
+            <div class="col-6 col-md-3 col-lg-2">
+                <asp:Button ID="BtnExportar" runat="server" CssClass="DisnBotn btn btn-primary" OnClick="BtnExportar_Click" Text="Exportar" Width="100%" />
+            </div>
+        </div>
+        <div class="CentrarGridV2" style="--grid-top: <%= TopGrid %>; --grid-width: <%= AnchoGrid %>; --grid-height: <%= AltoGrid %>;">
+            <asp:GridView ID="GrdAlrta" runat="server" EmptyDataText="No existen registros ..!" AutoGenerateColumns="false"
+                CssClass="GridControl DiseñoGrid table-sm" GridLines="Both" OnRowDataBound="GrdAlrta_RowDataBound">
+                <Columns>
+                    <asp:TemplateField HeaderText="" ItemStyle-CssClass="AutoColunmGV">
+                        <ItemTemplate>
+                            <asp:Literal ID="litSmfro" runat="server"></asp:Literal>
+                        </ItemTemplate>
+                    </asp:TemplateField>
+                    <asp:TemplateField HeaderText="ot" ItemStyle-CssClass="AutoColunmGV">
+                        <ItemTemplate>
+                            <asp:Label Text='<%# Eval("Orden") %>' runat="server" />
+                        </ItemTemplate>
+                    </asp:TemplateField>
+                    <asp:TemplateField HeaderText="Pos" ItemStyle-CssClass="AutoColunmGV">
+                        <ItemTemplate>
+                            <asp:Label Text='<%# Eval("Pos") %>' runat="server" />
+                        </ItemTemplate>
+                    </asp:TemplateField>
+                    <asp:TemplateField HeaderText="ref" ItemStyle-CssClass="AutoColunmGV">
+                        <ItemTemplate>
+                            <asp:Label Text='<%# Eval("Referencia") %>' runat="server" />
+                        </ItemTemplate>
+                    </asp:TemplateField>
+                    <asp:TemplateField HeaderText="P/N" ItemStyle-CssClass="AutoColunmGV">
+                        <ItemTemplate>
+                            <asp:Label Text='<%# Eval("PN") %>' runat="server" />
+                        </ItemTemplate>
+                    </asp:TemplateField>
+                    <asp:TemplateField HeaderText="cant sol" ItemStyle-CssClass="AutoColunmGV">
+                        <ItemTemplate>
+                            <asp:Label Text='<%# Eval("Cant") %>' runat="server" />
+                        </ItemTemplate>
+                    </asp:TemplateField>
+                    <asp:TemplateField HeaderText="Cant. entregada" ItemStyle-CssClass="AutoColunmGV">
+                        <ItemTemplate>
+                            <asp:Label Text='<%# Eval("CantidadEntregada") %>' runat="server" />
+                        </ItemTemplate>
+                    </asp:TemplateField>
+                    <asp:TemplateField HeaderText="camt.stock" ItemStyle-CssClass="AutoColunmGV">
+                        <ItemTemplate>
+                            <asp:Label Text='<%# Eval("Cant_Stock") %>' runat="server" />
+                        </ItemTemplate>
+                    </asp:TemplateField>
+                    <asp:TemplateField HeaderText="cant. insp" ItemStyle-CssClass="AutoColunmGV">
+                        <ItemTemplate>
+                            <asp:Label Text='<%# Eval("Cant_Insp") %>' runat="server" />
+                        </ItemTemplate>
+                    </asp:TemplateField>
+                    <asp:TemplateField HeaderText="Pedido" ItemStyle-CssClass="AutoColunmGV">
+                        <ItemTemplate>
+                            <asp:Label Text='<%# Eval("Pedido") %>' runat="server" />
+                        </ItemTemplate>
+                    </asp:TemplateField>
+                    <asp:TemplateField HeaderText="Usuario" ItemStyle-CssClass="AutoColunmGV">
+                        <ItemTemplate>
+                            <asp:Label Text='<%# Eval("Usuario") %>' runat="server" />
+                        </ItemTemplate>
+                    </asp:TemplateField>
+                    <asp:TemplateField HeaderText="fecha" ItemStyle-CssClass="AutoColunmGV">
+                        <ItemTemplate>
+                            <asp:Label Text='<%# Eval("FechaModText") %>' runat="server" />
+                        </ItemTemplate>
+                    </asp:TemplateField>
+                </Columns>
+                <HeaderStyle CssClass="GridCabecera" />
+                <RowStyle CssClass="GridRowStyle" />
+                <AlternatingRowStyle CssClass="GridFilasIntercaladas" />
+            </asp:GridView>
         </div>
     </div>
-    <script type="text/javascript">
-        var originalTitle;
-        var timer;
-
-        // Función para iniciar el parpadeo
-        function StartBlink(newTitle) {
-            if (!timer) {
-                originalTitle = document.title;
-                timer = setInterval(function () {
-                    document.title = (document.title === originalTitle) ? newTitle : originalTitle;
-                }, 1000); // Cambia cada 1 segundo
-            }
-        }
-
-        // Función para detener el parpadeo
-        function StopBlink() {
-            if (timer) {
-                clearInterval(timer);
-                document.title = originalTitle;
-                timer = null;
-            }
-        }
-
-        // Detener el parpadeo cuando el usuario vuelve a la pestaña
-        window.onfocus = function () {
-            StopBlink();
-        };
-</script>
 </asp:Content>

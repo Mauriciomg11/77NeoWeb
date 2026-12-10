@@ -33,12 +33,12 @@
                 </table>
                 <div class="CentrarGridV2" style="--grid-width: <%= AnchoGrid %>;">
                     <asp:GridView ID="GrdDatos" runat="server" AutoGenerateColumns="False" AutoGenerateSelectButton="False" ShowFooter="true" DataKeyNames="IdRazonRemocion, CodRemocion"
-                        CssClass="GridControl DiseñoGrid table-sm" GridLines="Both" AllowPaging="true" PageSize="8"
+                        CssClass="GridControl DiseñoGrid table table-sm" GridLines="Both" AllowPaging="true" PageSize="8"
                         OnRowCommand="GrdDatos_RowCommand" OnSelectedIndexChanged="GrdDatos_SelectedIndexChanged" OnRowEditing="GrdDatos_RowEditing"
                         OnRowUpdating="GrdDatos_RowUpdating" OnRowCancelingEdit="GrdDatos_RowCancelingEdit"
                         OnRowDeleting="GrdDatos_RowDeleting" OnRowDataBound="GrdDatos_RowDataBound" OnPageIndexChanging="GrdDatos_PageIndexChanging">
                         <Columns>
-                            <asp:TemplateField HeaderText="Descripción"  ItemStyle-CssClass="90%">
+                            <asp:TemplateField HeaderText="Descripción"  HeaderStyle-Width="90%">
                                 <ItemTemplate>
                                     <asp:Label ID="LblDesc" Text='<%# Eval("Descripcion") %>' runat="server" Width="100%"/>
                                 </ItemTemplate>
@@ -81,7 +81,6 @@
                         <PagerSettings Mode="NumericFirstLast" PageButtonCount="8" FirstPageText="Primero" LastPageText="Último" />
                     </asp:GridView>
                 </div>
-
         </ContentTemplate>
         <Triggers>
             <asp:PostBackTrigger ControlID="IbtExpExcel" />

@@ -213,6 +213,15 @@ namespace _77NeoWeb.Forms.Almacen
         protected global::System.Web.UI.WebControls.TextBox TxtDescrPn;
 
         /// <summary>
+        /// Control CkbAlterno.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.CheckBox CkbAlterno;
+
+        /// <summary>
         /// Control BtnEjecutar.
         /// </summary>
         /// <remarks>
@@ -231,13 +240,13 @@ namespace _77NeoWeb.Forms.Almacen
         protected global::System.Web.UI.WebControls.Button BtnConsultar;
 
         /// <summary>
-        /// Control CkbAlterno.
+        /// Control BtnExport.
         /// </summary>
         /// <remarks>
         /// Campo generado automáticamente.
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.CheckBox CkbAlterno;
+        protected global::System.Web.UI.WebControls.Button BtnExport;
 
         /// <summary>
         /// Control LblStockActual.
@@ -256,15 +265,6 @@ namespace _77NeoWeb.Forms.Almacen
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox TxtStockActual;
-
-        /// <summary>
-        /// Control BtnExport.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.Button BtnExport;
 
         /// <summary>
         /// Control LblTitAlterno.

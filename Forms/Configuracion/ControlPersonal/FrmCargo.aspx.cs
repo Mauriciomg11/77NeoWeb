@@ -105,9 +105,9 @@ namespace _77NeoWeb.Forms.Configuracion.ControlPersonal
                     GrdDatos.Columns[1].HeaderText = bO.Equals("GrdDesc") ? bT : GrdDatos.Columns[1].HeaderText;
                     GrdDatos.Columns[2].HeaderText = bO.Equals("GrdTrip") ? bT : GrdDatos.Columns[2].HeaderText;
                     GrdDatos.Columns[3].HeaderText = bO.Equals("GrdGenRte") ? bT : GrdDatos.Columns[3].HeaderText;
-                    GrdDatos.Columns[4].HeaderText = bO.Equals("GrdDesRva") ? bT : GrdDatos.Columns[4].HeaderText;
-                    GrdDatos.Columns[5].HeaderText = bO.Equals("GrdTecn") ? bT : GrdDatos.Columns[5].HeaderText;
-                    GrdDatos.Columns[6].HeaderText = bO.Equals("GrdInsp") ? bT : GrdDatos.Columns[6].HeaderText;
+                   // GrdDatos.Columns[4].HeaderText = bO.Equals("GrdDesRva") ? bT : GrdDatos.Columns[4].HeaderText;
+                    GrdDatos.Columns[4].HeaderText = bO.Equals("GrdTecn") ? bT : GrdDatos.Columns[4].HeaderText;
+                    GrdDatos.Columns[5].HeaderText = bO.Equals("GrdInsp") ? bT : GrdDatos.Columns[5].HeaderText;
                 }
                 sqlCon.Close();
                 ViewState["TablaIdioma"] = Idioma;
@@ -175,13 +175,13 @@ namespace _77NeoWeb.Forms.Configuracion.ControlPersonal
                 {
                     ImageButton imgE = Row.FindControl("IbtEdit") as ImageButton;
                     if (imgE != null)
-                    { Row.Cells[7].Controls.Remove(imgE); }
+                    { Row.Cells[6].Controls.Remove(imgE); }
                 }
                 if ((int)ViewState["VblEliMS"] == 0)
                 {
                     ImageButton imgD = Row.FindControl("IbtDelete") as ImageButton;
                     if (imgD != null)
-                    { Row.Cells[7].Controls.Remove(imgD); }
+                    { Row.Cells[6].Controls.Remove(imgD); }
                 }
             }
             if (e.CommandName.Equals("AddNew"))
@@ -209,7 +209,7 @@ namespace _77NeoWeb.Forms.Configuracion.ControlPersonal
                             SC.Parameters.AddWithValue("@ICC", Session["!dC!@"]);
                             SC.Parameters.AddWithValue("@Tri", (GrdDatos.FooterRow.FindControl("CkbTripPP") as CheckBox).Checked == false ? 0 : 1);
                             SC.Parameters.AddWithValue("@GRt", (GrdDatos.FooterRow.FindControl("CkbGenRtePP") as CheckBox).Checked == false ? 0 : 1);
-                            SC.Parameters.AddWithValue("@DRv", (GrdDatos.FooterRow.FindControl("CkbDespRvaPP") as CheckBox).Checked == false ? 0 : 1);
+                            SC.Parameters.AddWithValue("@DRv", 0);//(GrdDatos.FooterRow.FindControl("CkbDespRvaPP") as CheckBox).Checked == false ? 0 : 1
                             SC.Parameters.AddWithValue("@Tec", (GrdDatos.FooterRow.FindControl("CkbTecnPP") as CheckBox).Checked == false ? 0 : 1);
                             SC.Parameters.AddWithValue("@Ins", (GrdDatos.FooterRow.FindControl("CkbInspPP") as CheckBox).Checked == false ? 0 : 1);
                             try
@@ -270,7 +270,7 @@ namespace _77NeoWeb.Forms.Configuracion.ControlPersonal
                         SC.Parameters.AddWithValue("@ICC", Session["!dC!@"]);
                         SC.Parameters.AddWithValue("@Tri", (GrdDatos.Rows[e.RowIndex].FindControl("CkbTrip") as CheckBox).Checked == false ? 0 : 1);
                         SC.Parameters.AddWithValue("@GRt", (GrdDatos.Rows[e.RowIndex].FindControl("CkbGenRte") as CheckBox).Checked == false ? 0 : 1);
-                        SC.Parameters.AddWithValue("@DRv", (GrdDatos.Rows[e.RowIndex].FindControl("CkbDespRva") as CheckBox).Checked == false ? 0 : 1);
+                        SC.Parameters.AddWithValue("@DRv", 0);//GrdDatos.Rows[e.RowIndex].FindControl("CkbDespRva") as CheckBox).Checked == false ? 0 : 1)
                         SC.Parameters.AddWithValue("@Tec", (GrdDatos.Rows[e.RowIndex].FindControl("CkbTecn") as CheckBox).Checked == false ? 0 : 1);
                         SC.Parameters.AddWithValue("@Ins", (GrdDatos.Rows[e.RowIndex].FindControl("CkbInsp") as CheckBox).Checked == false ? 0 : 1);
                         try
@@ -356,13 +356,13 @@ namespace _77NeoWeb.Forms.Configuracion.ControlPersonal
             {
                 ImageButton imgE = e.Row.FindControl("IbtEdit") as ImageButton;
                 if (imgE != null)
-                { e.Row.Cells[7].Controls.Remove(imgE); }
+                { e.Row.Cells[6].Controls.Remove(imgE); }
             }
             if ((int)ViewState["VblEliMS"] == 0)
             {
                 ImageButton imgD = e.Row.FindControl("IbtDelete") as ImageButton;
                 if (imgD != null)
-                { e.Row.Cells[7].Controls.Remove(imgD); }
+                { e.Row.Cells[6].Controls.Remove(imgD); }
             }
             if (e.Row.RowType == DataControlRowType.Footer)
             {

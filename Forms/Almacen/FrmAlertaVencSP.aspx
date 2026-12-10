@@ -1,7 +1,7 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MasterTransac.Master" AutoEventWireup="true" CodeBehind="FrmAlertaVencSP.aspx.cs" Inherits="_77NeoWeb.Forms.Almacen.FrmAlertaVencSP" %>
+
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style type="text/css">
-        
         .GridDivScroll {
             vertical-align: top;
             overflow: auto;
@@ -22,12 +22,55 @@
     </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="EncScriptDdl" runat="server">
+    <script type="text/javascript">  
+        var originalTitle = document.title;
+        var timer = null;
+
+        // Función para iniciar el parpadeo
+        function startFlash(TxtMensRecibo, color) {
+            if (timer) return; // Ya está parpadeando
+
+            timer = setInterval(function () {
+                // Alternar título
+                document.title = (document.title == originalTitle) ? TxtMensRecibo : originalTitle;
+
+                // Cambiar color del texto (ej. en un elemento con ID 'alertText')
+                var element = document.getElementById('alertText');
+                if (element) {
+                    element.style.color = (element.style.color == color) ? '' : color;
+                }
+            }, 1000); // Velocidad: 1 segundo
+        }
+
+        // Función para detener el parpadeo
+        function stopFlash() {
+            clearInterval(timer);
+            document.title = originalTitle;
+            timer = null;
+            // Restaurar color original
+            var element = document.getElementById('alertText');
+            if (element) element.style.color = '';
+        }
+
+        // Detener parpadeo cuando el usuario vuelve a la pestaña
+        window.onfocus = function () {
+            stopFlash();
+        };
+        var canalCerrar = new BroadcastChannel('canal_cerrar');
+        canalCerrar.onmessage = function (e) {
+            var actual = location.pathname.toLowerCase();
+            var destino = (e.data || '').toString().toLowerCase();
+            if (destino && actual.indexOf(destino) !== -1) {
+                window.close();
+            }
+        };
+    </script>
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="TituloPagina" runat="server">
-     <asp:Label ID="TitForm" runat="server" CssClass="CsTitulo" />
+    <asp:Label ID="TitForm" runat="server" CssClass="CsTitulo" />
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="CuerpoPagina" runat="server">
-     <div id="ModalAlerta" class="modal fade " tabindex="-1" role="dialog">
+    <div id="ModalAlerta" class="modal fade " tabindex="-1" role="dialog">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content">
                 <div class="modal-header">
@@ -54,7 +97,7 @@
                                                         <asp:Label Text='<%# Eval("Estado") %>' runat="server" />
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
-                                                 <asp:TemplateField HeaderText="fecha">
+                                                <asp:TemplateField HeaderText="fecha">
                                                     <ItemTemplate>
                                                         <asp:Label Text='<%# Eval("Fecha_Pedido") %>' runat="server" />
                                                     </ItemTemplate>
@@ -64,7 +107,7 @@
                                                         <asp:Label Text='<%# Eval("Prioridad") %>' runat="server" />
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
-                                                 <asp:TemplateField HeaderText="Criterio">
+                                                <asp:TemplateField HeaderText="Criterio">
                                                     <ItemTemplate>
                                                         <asp:Label Text='<%# Eval("Criterio") %>' runat="server" />
                                                     </ItemTemplate>
@@ -74,7 +117,7 @@
                                                         <asp:Label Text='<%# Eval("Proyeccion") %>' runat="server" />
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
-                                                  <asp:TemplateField HeaderText="Remanente">
+                                                <asp:TemplateField HeaderText="Remanente">
                                                     <ItemTemplate>
                                                         <asp:Label Text='<%# Eval("Remanente") %>' runat="server" />
                                                     </ItemTemplate>
@@ -84,12 +127,12 @@
                                                         <asp:Label Text='<%# Eval("Seguimiento") %>' runat="server" />
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
-                                                 <asp:TemplateField HeaderText="Tipo">
+                                                <asp:TemplateField HeaderText="Tipo">
                                                     <ItemTemplate>
                                                         <asp:Label Text='<%# Eval("Tipo") %>' runat="server" />
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
-                                                 <asp:TemplateField HeaderText="Aprobada">
+                                                <asp:TemplateField HeaderText="Aprobada">
                                                     <ItemTemplate>
                                                         <asp:Label Text='<%# Eval("Aprobada") %>' runat="server" />
                                                     </ItemTemplate>
@@ -113,7 +156,7 @@
                                                     <ItemTemplate>
                                                         <asp:Label Text='<%# Eval("Descripcion") %>' runat="server" />
                                                     </ItemTemplate>
-                                                </asp:TemplateField>                                                 
+                                                </asp:TemplateField>
                                             </Columns>
                                             <HeaderStyle CssClass="GridCabecera" />
                                             <RowStyle CssClass="GridRowStyle" />
@@ -134,5 +177,5 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div>   
 </asp:Content>

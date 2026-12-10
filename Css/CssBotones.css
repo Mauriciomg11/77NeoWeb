@@ -8,6 +8,44 @@
     left: 95%;
     top: 1%;
 }
+/* La fila reparte la misma altura a todas las columnas */
+.DisnFila {
+    --tam-btn: 12px; /* valor por defecto Font texto*/
+    --alt-btn: 38px; /* alto mínimo del botón */
+    --pad-btn: 6px; /* padding vertical */
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch; /* todas las columnas igual de altas */
+}
+
+    /* Cada columna es flex para que su hijo (el botón) crezca */
+    .DisnFila > [class*="col-"] {
+        display: flex;
+        margin-bottom: 6px;
+    }
+
+.DisnBotn {
+    flex: 1 1 auto; /* el botón llena la columna en ancho y alto */
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    min-height: var(--alt-btn);
+    display: flex; /* centra el texto vertical y horizontalmente */
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.2;
+    padding: var(--pad-btn) 8px; /*Es la distancia del texto 6px superior e inferior  8px lados Der e Izq*/
+    /*font-size: clamp(10px, 1.1vw, 11px);*/
+    font-size: var(--tam-btn);
+}
+.DisnFila .DisnBotn {
+    font-size: var(--tam-btn);
+    --bs-btn-font-size: var(--tam-btn); /* por si usas Bootstrap 5.2+ */
+}
 
 .BotonCerrarPagExportar {
     position: absolute;
@@ -18,11 +56,12 @@
     left: 95%;
     top: 1%;
 }
+
 .BtnSalirSistema {
     display: block;
     padding: 4px 18px 4px 18px;
     float: left;
-    background-image: url("../Images/ExitV1.png")  ;
+    background-image: url("../Images/ExitV1.png");
     background: transparent url('~/Images/ExitV1.png') no-repeat;
     */ color: Black;
     font-weight: bold;
@@ -40,16 +79,16 @@ background-size: cover;
 
 .BotonIr {
     /*position: absolute;*/
-   /* background-image: url("../Images/FlechaIrV1.png");
+    /* background-image: url("../Images/FlechaIrV1.png");
     background-size: cover;*/
-   /* top: 25%;*/
+    /* top: 25%;*/
     left: 92%;
     width: 70px;
     height: 70px;
 }
 
 .BotonVolver {
-   /* position: absolute;
+    /* position: absolute;
     background-image: url("../Images/FlechaRegresarV1.png");
     background-size: cover;
     top: 25%;*/

@@ -1,4 +1,5 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MasterTransac.Master" AutoEventWireup="true" CodeBehind="FrmPropuestaValorizacion.aspx.cs" Inherits="_77NeoWeb.Forms.MRO.FrmPropuestaValorizacion" %>
+
 <%@ MasterType VirtualPath="~/MasterTransac.master" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style type="text/css">
@@ -7,22 +8,7 @@
             width: 95%;
             font-size: 12px;
         }
-
-        .Font_btnCrud {
-            font-size: 12px;
-            font-stretch: condensed;
-            font-weight: bold;
-            /*width: 8%;*/
-            height: 27px;
-        }
-
-        .Font_btnSelect {
-            font-size: 12px;
-            font-stretch: condensed;
-            /*width: 14%;*/
-            height: 27px;
-        }
-
+       
         .Font_btnExportar {
             font-size: 12px;
             font-stretch: condensed;
@@ -84,7 +70,7 @@
     </script>
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="TituloPagina" runat="server">
-  <asp:Label ID="TitForm" runat="server" CssClass="CsTitulo" />
+    <asp:Label ID="TitForm" runat="server" CssClass="CsTitulo" />
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="CuerpoPagina" runat="server">
     <asp:UpdatePanel ID="UplDatos" runat="server" UpdateMode="Conditional">
@@ -92,48 +78,41 @@
             <asp:MultiView ID="MultVw" runat="server">
                 <asp:View ID="Vw0Datos" runat="server">
                     <br />
-                    <br />
-                    <div class="CentrarContenedor DivMarco">
-                        <div class="row">
-                            <div class="col-sm-3">
-                                <asp:Table ID="Table1" runat="server">
-                                    <asp:TableRow>
-                                        <asp:TableCell Width="30%">
-                                            <asp:Label ID="LblNumPpt" runat="server" CssClass="LblEtiquet" Text="Propuesta:" />
-                                        </asp:TableCell>
-                                        <asp:TableCell Width="60%">
-                                            <asp:DropDownList ID="DdlNumPpt" runat="server" CssClass="Campos" Width="100%" OnTextChanged="DdlNumPpt_TextChanged" AutoPostBack="true" />
-                                        </asp:TableCell>
-                                    </asp:TableRow>
-                                </asp:Table>
+                    <br />                   
+                        <div class="container-fluid px-2">
+                            <div id="Botones" class="row justify-content-center DisnFila mt-2" style="--tam-btn: 10px; --alt-btn: 24px; --pad-btn: 2px;">
+                                 <div class="col-sm-2">                                   
+                                     <asp:Label ID="LblNumPpt" runat="server" CssClass="LblEtiquet" Text="Propuesta:" />
+                                      <asp:DropDownList ID="DdlNumPpt" runat="server" CssClass="heightCampo" Width="100%" OnTextChanged="DdlNumPpt_TextChanged" AutoPostBack="true" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg">
+                                    <asp:Button ID="BtnValorizar" runat="server" CssClass="DisnBotn btn btn-success"  Width="100%" OnClick="BtnValorizar_Click" OnClientClick="target ='';" Text="Valorizar" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg">
+                                    <asp:Button ID="BtnReValorizar" runat="server" CssClass="DisnBotn btn btn-success" Width="100%" OnClick="BtnReValorizar_Click" OnClientClick="target ='';" Text="Revalorizar" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg">
+                                    <asp:Button ID="BtnPlantilla" runat="server" CssClass="DisnBotn btn btn-success" Width="100%" OnClick="BtnPlantilla_Click" OnClientClick="target ='';" Text="Plantilla" />
+                                    <asp:FileUpload ID="FileUp" runat="server" Font-Size="9px" Visible="false" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg">
+                                    <asp:Button ID="BtnExportar" runat="server" CssClass="DisnBotn btn btn-primary" Width="100%" OnClick="BtnExportar_Click" OnClientClick="target ='';" Text="exportar" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg">
+                                    <asp:Button ID="BtnPNSinValorizar" runat="server" CssClass="DisnBotn btn btn-primary" Width="100%" OnClick="BtnPNSinValorizar_Click" OnClientClick="target ='';" Text="PN sin Valorizar" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg">
+                                    <asp:Button ID="BtnSolPed" runat="server" CssClass="DisnBotn btn btn-primary" Width="100%" OnClick="BtnSolPed_Click" OnClientClick="target ='';" Text="solicitud pedido" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg">
+                                    <asp:Button ID="BtnCotizacion" runat="server" CssClass="DisnBotn btn btn-primary" Width="100%" OnClick="BtnCotizacion_Click" OnClientClick="target ='';" Text="cotización" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg">
+                                    <asp:Button ID="BtnCuadroComprtv" runat="server" CssClass="DisnBotn btn btn-primary" Width="100%" OnClick="BtnCuadroComprtv_Click" OnClientClick="target ='';" Text="cuadro comparativo" />
+                                </div>
                             </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnValorizar" runat="server" CssClass="btn btn-success Font_btnCrud" OnClick="BtnValorizar_Click" OnClientClick="target ='';" Text="Valorizar" />
-                            </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnReValorizar" runat="server" CssClass="btn btn-success Font_btnCrud" OnClick="BtnReValorizar_Click" OnClientClick="target ='';" Text="Revalorizar" />
-                            </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnPlantilla" runat="server" CssClass="btn btn-success Font_btnCrud" Width="100%" OnClick="BtnPlantilla_Click" OnClientClick="target ='';" Text="Plantilla" />
-                                <asp:FileUpload ID="FileUp" runat="server" Font-Size="9px" Visible="false" />
-                            </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnExportar" runat="server" CssClass="btn btn-primary Font_btnCrud" Width="100%" OnClick="BtnExportar_Click" OnClientClick="target ='';" Text="exportar" />
-                            </div>
-                            <div class="col-sm-2">
-                                <asp:Button ID="BtnPNSinValorizar" runat="server" CssClass="btn btn-primary Font_btnSelect" Width="100%" OnClick="BtnPNSinValorizar_Click" OnClientClick="target ='';" Text="PN sin Valorizar" />
-                            </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnSolPed" runat="server" CssClass="btn btn-primary Font_btnSelect" Width="100%" OnClick="BtnSolPed_Click" OnClientClick="target ='';" Text="solicitud pedido" />
-                            </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnCotizacion" runat="server" CssClass="btn btn-primary Font_btnSelect" Width="100%" OnClick="BtnCotizacion_Click" OnClientClick="target ='';" Text="cotización" />
-                            </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnCuadroComprtv" runat="server" CssClass="btn btn-primary Font_btnSelect" Width="100%" OnClick="BtnCuadroComprtv_Click" OnClientClick="target ='';" Text="cuadro comparativo" />
-                            </div>
-
                         </div>
+                     <div class="CentrarContenedor DivMarco">
                         <div class="row">
                             <div class="col-sm-1">
                                 <br />

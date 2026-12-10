@@ -49,6 +49,19 @@ namespace _77NeoWeb.Forms.Ingenieria
                 ModSeguridad();
                 BindData("UPD");
                 MultVw.ActiveViewIndex = 0;
+                // ALERTA Llama a la función JavaScript para iniciar el parpadeo
+                string nom = System.IO.Path.GetFileName(Request.Path).ToLower();
+                string clave = "Al3r7_" + nom;
+                if (Convert.ToString(Session[clave]) == "ALERTA")
+                {                   
+                    string S_Mensj = "";
+                    DataRow[] Result = Idioma.Select("Objeto= 'MensjAlert'");
+                    foreach (DataRow row in Result)
+                    { S_Mensj = row["Texto"].ToString().Trim(); }//NUEVA ALERTA.
+                    string script = string.Format("startFlash('{0}','{1}');", S_Mensj, "red");
+                    ScriptManager.RegisterStartupScript(this, this.GetType(), "FlashTitle", script, true);
+                    Session.Remove(clave);   // ya la consumió
+                }
             }
             ScriptManager.RegisterClientScriptBlock(this, GetType(), "none", "<script>myFuncionddl();</script>", false);
         }

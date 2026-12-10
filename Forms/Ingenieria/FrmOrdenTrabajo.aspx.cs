@@ -15,6 +15,7 @@ using System.IO;
 using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
+using System.Linq;
 
 namespace _77NeoWeb.Forms.Ingenieria
 {
@@ -79,7 +80,7 @@ namespace _77NeoWeb.Forms.Ingenieria
                 if (CodOTRepa > 0) // OT
                 { TraerDatosBusqOT(CodOTRepa, "UPD"); Session["PCodOT"] = "0"; }
                 else { TraerDatosBusqOT(0, "UPD"); }
-                BindDdlOTCondicional("",0);
+                BindDdlOTCondicional("", 0);
                 PerfilesGrid();
             }
             ScriptManager.RegisterClientScriptBlock(this, GetType(), "none", "<script>myFuncionddl();</script>", false);
@@ -929,7 +930,7 @@ namespace _77NeoWeb.Forms.Ingenieria
                 DdlOtEstaSec.DataTextField = "Descripcion";
                 DdlOtEstaSec.DataValueField = "Codigo";
                 DdlOtEstaSec.DataBind();
-                if (DSTOTGrl.Tables[0].Rows.Count > 0)
+                if (DSTOTGrl.Tables["DatosOT"].Rows.Count > 0)
                 {
                     TxtOt.Text = HttpUtility.HtmlDecode(DSTOTGrl.Tables[0].Rows[0]["CodNumOrdenTrab"].ToString().Trim());
                     TxtCodOt.Text = HttpUtility.HtmlDecode(DSTOTGrl.Tables[0].Rows[0]["CodigoOT"].ToString().Trim());
@@ -996,18 +997,18 @@ namespace _77NeoWeb.Forms.Ingenieria
                     { BtnOTEliminar.Enabled = false; }
                     string VbFecSt;
                     DateTime? VbFecDT;
-                    VbFecSt = DSTOTGrl.Tables[0].Rows[0]["FechaReg"].ToString().Trim().Equals("") ? "01/01/1900" : DSTOTGrl.Tables[0].Rows[0]["FechaReg"].ToString().Trim();
+                    VbFecSt = DSTOTGrl.Tables["DatosOT"].Rows[0]["FechaReg"].ToString().Trim().Equals("") ? "01/01/1900" : DSTOTGrl.Tables[0].Rows[0]["FechaReg"].ToString().Trim();
                     VbFecDT = Convert.ToDateTime(VbFecSt);
                     TxtOTFechReg.Text = VbFecSt.Equals("01/01/1900") ? "" : string.Format("{0:yyyy-MM-dd}", VbFecDT);
                     //TxtOTFechReg.Text = HttpUtility.HtmlDecode(DSTOTGrl.Tables[0].Rows[0]["FechaReg"].ToString().Trim());
                     //CalPasoFechI.StartDate = Convert.ToDateTime(TxtOTFechReg.Text);
-                    VbFecSt = DSTOTGrl.Tables[0].Rows[0]["FechaIni"].ToString().Trim().Equals("") ? "01/01/1900" : DSTOTGrl.Tables[0].Rows[0]["FechaIni"].ToString().Trim();
+                    VbFecSt = DSTOTGrl.Tables["DatosOT"].Rows[0]["FechaIni"].ToString().Trim().Equals("") ? "01/01/1900" : DSTOTGrl.Tables[0].Rows[0]["FechaIni"].ToString().Trim();
                     VbFecDT = Convert.ToDateTime(VbFecSt);
                     TxtOTFechini.Text = VbFecSt.Equals("01/01/1900") ? "" : string.Format("{0:yyyy-MM-dd}", VbFecDT);
-                    VbFecSt = DSTOTGrl.Tables[0].Rows[0]["FechaFin"].ToString().Trim().Equals("") ? "01/01/1900" : DSTOTGrl.Tables[0].Rows[0]["FechaFin"].ToString().Trim();
+                    VbFecSt = DSTOTGrl.Tables["DatosOT"].Rows[0]["FechaFin"].ToString().Trim().Equals("") ? "01/01/1900" : DSTOTGrl.Tables[0].Rows[0]["FechaFin"].ToString().Trim();
                     VbFecDT = Convert.ToDateTime(VbFecSt);
                     TxtOTFechFin.Text = VbFecSt.Equals("01/01/1900") ? "" : string.Format("{0:yyyy-MM-dd}", VbFecDT);
-                    VbFecSt = DSTOTGrl.Tables[0].Rows[0]["FechaVence"].ToString().Trim().Equals("") ? "01/01/1900" : DSTOTGrl.Tables[0].Rows[0]["FechaVence"].ToString().Trim();
+                    VbFecSt = DSTOTGrl.Tables["DatosOT"].Rows[0]["FechaVence"].ToString().Trim().Equals("") ? "01/01/1900" : DSTOTGrl.Tables[0].Rows[0]["FechaVence"].ToString().Trim();
                     VbFecDT = Convert.ToDateTime(VbFecSt);
                     TxtOTFechVenc.Text = VbFecSt.Equals("01/01/1900") ? "" : string.Format("{0:yyyy-MM-dd}", VbFecDT);
                     CkbCancel.Checked = Convert.ToBoolean(HttpUtility.HtmlDecode(DSTOTGrl.Tables[0].Rows[0]["CancelOT"].ToString().Trim()));
@@ -1023,20 +1024,20 @@ namespace _77NeoWeb.Forms.Ingenieria
                     TxtCSR.Text = HttpUtility.HtmlDecode(DSTOTGrl.Tables[0].Rows[0]["OCSR"].ToString().Trim());
                     ViewState["TtlOTRegDet"] = Convert.ToInt32(DSTOTGrl.Tables[0].Rows[0]["TtlRegDet"].ToString());
                     ViewState["CarpetaCargaMasiva"] = DSTOTGrl.Tables[0].Rows[0]["CargaMasiva"].ToString();
-                    ViewState["P1"] = DSTOTGrl.Tables[0].Rows[0]["P1"].ToString(); ViewState["EP1"] = DSTOTGrl.Tables[0].Rows[0]["EP1"].ToString();
-                    ViewState["P2"] = DSTOTGrl.Tables[0].Rows[0]["P2"].ToString(); ViewState["EP2"] = DSTOTGrl.Tables[0].Rows[0]["EP2"].ToString();
-                    ViewState["P3"] = DSTOTGrl.Tables[0].Rows[0]["P3"].ToString(); ViewState["EP3"] = DSTOTGrl.Tables[0].Rows[0]["EP3"].ToString();
-                    ViewState["P4"] = DSTOTGrl.Tables[0].Rows[0]["P4"].ToString(); ViewState["EP4"] = DSTOTGrl.Tables[0].Rows[0]["EP4"].ToString();
-                    ViewState["P5"] = DSTOTGrl.Tables[0].Rows[0]["P5"].ToString(); ViewState["EP5"] = DSTOTGrl.Tables[0].Rows[0]["EP5"].ToString();
-                    ViewState["P6"] = DSTOTGrl.Tables[0].Rows[0]["P6"].ToString(); ViewState["EP6"] = DSTOTGrl.Tables[0].Rows[0]["EP6"].ToString();
-                    ViewState["P7"] = DSTOTGrl.Tables[0].Rows[0]["P7"].ToString(); ViewState["EP7"] = DSTOTGrl.Tables[0].Rows[0]["EP7"].ToString();
-                    ViewState["P8"] = DSTOTGrl.Tables[0].Rows[0]["P8"].ToString(); ViewState["EP8"] = DSTOTGrl.Tables[0].Rows[0]["EP8"].ToString();
-                    ViewState["CodIdDetSrvManto"] = DSTOTGrl.Tables[0].Rows[0]["CodIdDetSrvManto"].ToString();
-                    ViewState["EsInspector"] = DSTOTGrl.Tables[0].Rows[0]["TipoUsu"].ToString();
-                    ViewState["UltTec"] = DSTOTGrl.Tables[0].Rows[0]["CodUltTec"].ToString(); ViewState["UltLicTec"] = DSTOTGrl.Tables[0].Rows[0]["CodUltLicTec"].ToString();
-                    ViewState["UltInsp"] = DSTOTGrl.Tables[0].Rows[0]["CodUltInsp"].ToString(); ViewState["UltLicInsp"] = DSTOTGrl.Tables[0].Rows[0]["CodUltLicInsp"].ToString();
-                    ViewState["IdentificadorCorrPrev"] = DSTOTGrl.Tables[0].Rows[0]["IdentificadorCorrPrev"].ToString();
-                    ViewState["BanCerrado"] = Convert.ToInt32(DSTOTGrl.Tables[0].Rows[0]["BanCerrado"].ToString());
+                    ViewState["P1"] = DSTOTGrl.Tables["DatosOT"].Rows[0]["P1"].ToString(); ViewState["EP1"] = DSTOTGrl.Tables[0].Rows[0]["EP1"].ToString();
+                    ViewState["P2"] = DSTOTGrl.Tables["DatosOT"].Rows[0]["P2"].ToString(); ViewState["EP2"] = DSTOTGrl.Tables[0].Rows[0]["EP2"].ToString();
+                    ViewState["P3"] = DSTOTGrl.Tables["DatosOT"].Rows[0]["P3"].ToString(); ViewState["EP3"] = DSTOTGrl.Tables[0].Rows[0]["EP3"].ToString();
+                    ViewState["P4"] = DSTOTGrl.Tables["DatosOT"].Rows[0]["P4"].ToString(); ViewState["EP4"] = DSTOTGrl.Tables[0].Rows[0]["EP4"].ToString();
+                    ViewState["P5"] = DSTOTGrl.Tables["DatosOT"].Rows[0]["P5"].ToString(); ViewState["EP5"] = DSTOTGrl.Tables[0].Rows[0]["EP5"].ToString();
+                    ViewState["P6"] = DSTOTGrl.Tables["DatosOT"].Rows[0]["P6"].ToString(); ViewState["EP6"] = DSTOTGrl.Tables[0].Rows[0]["EP6"].ToString();
+                    ViewState["P7"] = DSTOTGrl.Tables["DatosOT"].Rows[0]["P7"].ToString(); ViewState["EP7"] = DSTOTGrl.Tables[0].Rows[0]["EP7"].ToString();
+                    ViewState["P8"] = DSTOTGrl.Tables["DatosOT"].Rows[0]["P8"].ToString(); ViewState["EP8"] = DSTOTGrl.Tables[0].Rows[0]["EP8"].ToString();
+                    ViewState["CodIdDetSrvManto"] = DSTOTGrl.Tables["DatosOT"].Rows[0]["CodIdDetSrvManto"].ToString();
+                    ViewState["EsInspector"] = DSTOTGrl.Tables["DatosOT"].Rows[0]["TipoUsu"].ToString();
+                    ViewState["UltTec"] = DSTOTGrl.Tables["DatosOT"].Rows[0]["CodUltTec"].ToString(); ViewState["UltLicTec"] = DSTOTGrl.Tables[0].Rows[0]["CodUltLicTec"].ToString();
+                    ViewState["UltInsp"] = DSTOTGrl.Tables["DatosOT"].Rows[0]["CodUltInsp"].ToString(); ViewState["UltLicInsp"] = DSTOTGrl.Tables[0].Rows[0]["CodUltLicInsp"].ToString();
+                    ViewState["IdentificadorCorrPrev"] = DSTOTGrl.Tables["DatosOT"].Rows[0]["IdentificadorCorrPrev"].ToString();
+                    ViewState["BanCerrado"] = Convert.ToInt32(DSTOTGrl.Tables["DatosOT"].Rows[0]["BanCerrado"].ToString());
                     LblTitCancel.Visible = false;
                     if (CkbCancel.Checked == true)
                     {
@@ -1059,8 +1060,10 @@ namespace _77NeoWeb.Forms.Ingenieria
         }
         protected void DdlLicInsp(string Insp, string lic)
         {
-            string LtxtSql = string.Format("EXEC SP_PANTALLA_OrdenTrabajo2 5,'{0}','{1}','','','LINSP',0,0,0,0,'01-01-01','01-01-01','01-01-01'", Insp, lic);
-            DdlOtLicInsp.DataSource = Cnx.DSET(LtxtSql);
+           
+            string LtxtSql = string.Format("EXEC SP_PANTALLA_OrdenTrabajo2 5,'{0}','{1}','','','LINSP',0,0,0,{2},'01-01-01','01-01-01','01-01-01'", Insp, lic, Session["!dC!@"]);
+            DataSet DS = Cnx.DSET(LtxtSql);
+            DdlOtLicInsp.DataSource = DS.Tables[0];
             DdlOtLicInsp.DataMember = "Datos";
             DdlOtLicInsp.DataTextField = "Licencia";
             DdlOtLicInsp.DataValueField = "Codigo";
@@ -1163,9 +1166,9 @@ namespace _77NeoWeb.Forms.Ingenieria
                     BtnMroPrueF.Visible = Estado;
                     BtnMroCumpl.Visible = Estado;
                     BtnMroTrabEje.Visible = Estado;
-                    LblMroPpt.Visible = Estado; TxtMroPpt.Visible = Estado;
-                    LblMroCliente.Visible = Estado; TxtMroCliente.Visible = Estado;
-                    LblMroTaller.Visible = Estado; DdlMroTaller.Visible = Estado;
+                    //LblMroPpt.Visible = Estado; TxtMroPpt.Visible = Estado;
+                    //LblMroCliente.Visible = Estado; TxtMroCliente.Visible = Estado;
+                    //LblMroTaller.Visible = Estado; DdlMroTaller.Visible = Estado;
                 }
                 else
                 {
@@ -1177,9 +1180,9 @@ namespace _77NeoWeb.Forms.Ingenieria
                     BtnMroPrueF.Visible = false;
                     BtnMroCumpl.Visible = false;
                     BtnMroTrabEje.Visible = false;
-                    LblMroPpt.Visible = false; TxtMroPpt.Visible = false;
-                    LblMroCliente.Visible = false; TxtMroCliente.Visible = false;
-                    LblMroTaller.Visible = false; DdlMroTaller.Visible = false;
+                    //LblMroPpt.Visible = false; TxtMroPpt.Visible = false;
+                    // LblMroCliente.Visible = false; TxtMroCliente.Visible = false;
+                    // LblMroTaller.Visible = false; DdlMroTaller.Visible = false;
                 }
             }
         }
@@ -1247,11 +1250,10 @@ namespace _77NeoWeb.Forms.Ingenieria
                     DdlLicInsp(ViewState["InsptAnt"].ToString().Trim(), VbLInsp);
                     string VbResp = DdlOtRespons.Text.Trim();
                     ViewState["CCstAnt"] = DdlOtCCosto.Text.Trim();
-                    BindDdlOTCondicional(VbResp,0);
+                    BindDdlOTCondicional(VbResp, 0);
                     DdlOtLicInsp.Text = VbLInsp;
                     DdlOtRespons.Text = VbResp;
-                    ActivarBtnOT(false, true, false, false, false);
-                    ViewState["Accion"] = "UPDATE";
+                    ActivarBtnOT(false, true, false, false, false);                   
                     DataRow[] Result1 = Idioma.Select("Objeto= 'BotonIngOk'");
                     foreach (DataRow row in Result1)
                     { BtnOtModificar.Text = row["Texto"].ToString().Trim(); }
@@ -1261,6 +1263,7 @@ namespace _77NeoWeb.Forms.Ingenieria
                     ActivarCampOT(true, true, "UPDATE");
                     DdlBusqOT.SelectedValue = "0";
                     DdlBusqOT.Enabled = false;
+                    ViewState["Accion"] = "UPDATE";
                     // CalOTFechVenc.StartDate = Convert.ToDateTime(TxtOTFechReg.Text);
                 }
                 else
@@ -1276,6 +1279,7 @@ namespace _77NeoWeb.Forms.Ingenieria
                         DdlBusqOT.Enabled = true;
                         TraerDatosBusqOT(Convert.ToInt32(TxtOt.Text), "SEL");
                         BtnOtModificar.OnClientClick = "";
+                        ViewState["Accion"] = "";
                         return;
                     }
                     DateTime? FecFin; DateTime? fecVenc;
@@ -1349,6 +1353,7 @@ namespace _77NeoWeb.Forms.Ingenieria
                         { Mensj = row["Texto"].ToString(); }
                         ScriptManager.RegisterClientScriptBlock(this.UplOT, UplOT.GetType(), "alert", "alert('" + Mensj + "');", true);
                         UplOT.Update();
+                        ViewState["Accion"] = "";
                     }
                     ActivarBtnOT(true, true, true, true, true);
                     DataRow[] Result3 = Idioma.Select("Objeto= 'BotonMod'");
@@ -1381,6 +1386,7 @@ namespace _77NeoWeb.Forms.Ingenieria
         protected void BtnOTReserva_Click(object sender, EventArgs e)
         {
             Page.Title = ViewState["PageTit"].ToString().Trim();
+            ViewState["Accion"] = "";
             Idioma = (DataTable)ViewState["TablaIdioma"];
             if (!TxtOt.Text.Equals(""))
             {
@@ -1420,6 +1426,7 @@ namespace _77NeoWeb.Forms.Ingenieria
         protected void BtnOTConsultar_Click(object sender, EventArgs e)
         {
             Page.Title = ViewState["PageTit"].ToString().Trim();
+            ViewState["Accion"] = "";
             Idioma = (DataTable)ViewState["TablaIdioma"];
             DataRow[] Result = Idioma.Select("Objeto= 'LblTitOTOpcBusqueda'");
             foreach (DataRow row in Result)
@@ -1434,6 +1441,7 @@ namespace _77NeoWeb.Forms.Ingenieria
         }
         protected void BtnOTImprimir_Click(object sender, EventArgs e)
         {
+            ViewState["Accion"] = "";
             Page.Title = ViewState["PageTit"].ToString().Trim();
             Idioma = (DataTable)ViewState["TablaIdioma"];
             if (TxtOt.Text.Equals(""))
@@ -1494,6 +1502,7 @@ namespace _77NeoWeb.Forms.Ingenieria
         protected void BtnOTEliminar_Click(object sender, EventArgs e)
         {
             Page.Title = ViewState["PageTit"].ToString().Trim();
+            ViewState["Accion"] = "";
             if (TxtOt.Text.Equals(""))
             { return; }
             Idioma = (DataTable)ViewState["TablaIdioma"];
@@ -1545,17 +1554,20 @@ namespace _77NeoWeb.Forms.Ingenieria
         }
         protected void BtnOtAbiertas8PasCump_Click(object sender, EventArgs e)
         {
+            ViewState["Accion"] = "";
             Page.Title = ViewState["PageTit"].ToString().Trim();
             BIndDPasoCOTA(); MlVwOT.ActiveViewIndex = 10;
         }
         protected void BtNOTExportar_Click(object sender, EventArgs e)
         {
             Page.Title = ViewState["PageTit"].ToString().Trim();
+            ViewState["Accion"] = "";
             Exportar("OTGeneral");
         }
         protected void BtnOTDetTec_Click(object sender, EventArgs e)
         {
             Page.Title = ViewState["PageTit"].ToString().Trim();
+            ViewState["Accion"] = "";
             if (!TxtOt.Text.Equals(""))
             {
                 BindDOTDetTec();
@@ -3843,6 +3855,7 @@ namespace _77NeoWeb.Forms.Ingenieria
         protected void BtnOtReporte_Click(object sender, EventArgs e)
         {
             Page.Title = ViewState["PageTit"].ToString().Trim();
+            ViewState["Accion"] = "";
             if (!TxtOt.Text.Equals(""))
             {
                 ViewState["OrigRte"] = "OT";
@@ -4035,16 +4048,16 @@ namespace _77NeoWeb.Forms.Ingenieria
             DSTOTGrl = (DataSet)ViewState["DSTOTGrl"];
             DataRow[] Result; String VbCodAnt;
 
-            if (DSTOTGrl.Tables[13].Rows.Count > 0)
+            if (DSTOTGrl.Tables["TipRte"].Rows.Count > 0)
             {
                 DataTable DT = new DataTable();
-                DT = DSTOTGrl.Tables[13].Clone();
+                DT = DSTOTGrl.Tables["TipRte"].Clone();
 
-                Result = DSTOTGrl.Tables[13].Select("CodReporte=" + ViewState["TipRteAnt"]);// trae el codigo actual por si esta inactivo
+                Result = DSTOTGrl.Tables["TipRte"].Select("CodReporte=" + ViewState["TipRteAnt"]);// trae el codigo actual por si esta inactivo
                 foreach (DataRow Row in Result)
                 { DT.ImportRow(Row); }
 
-                Result = DSTOTGrl.Tables[13].Select("Activo=1");
+                Result = DSTOTGrl.Tables["TipRte"].Select("Activo=1");
                 foreach (DataRow Row in Result)
                 { DT.ImportRow(Row); }
 
@@ -4056,17 +4069,17 @@ namespace _77NeoWeb.Forms.Ingenieria
             }
 
             VbCodAnt = DdlFuente.Text.Trim();
-            DdlFuente.DataSource = DSTOTGrl.Tables[14];
+            DdlFuente.DataSource = DSTOTGrl.Tables["FteRte"];
             DdlFuente.DataTextField = "Descripcion";
             DdlFuente.DataValueField = "Codigo";
             DdlFuente.DataBind();
             DdlFuente.Text = VbCodAnt;
 
-            if (DSTOTGrl.Tables[5].Rows.Count > 0)
+            if (DSTOTGrl.Tables["Tllr"].Rows.Count > 0)
             {
                 DataTable DT = new DataTable();
-                DT = DSTOTGrl.Tables[5].Clone();
-                DataRow[] DR = DSTOTGrl.Tables[5].Select("Activo=1 OR CodTaller= '" + ViewState["TllAnt"] + "'");
+                DT = DSTOTGrl.Tables["Tllr"].Clone();
+                DataRow[] DR = DSTOTGrl.Tables["Tllr"].Select("Activo=1 OR CodTaller= '" + ViewState["TllAnt"] + "'");
                 if (IsIENumerableLleno(DR))
                 { DT = DR.CopyToDataTable(); }
                 DdlTall.DataSource = DT;
@@ -4077,17 +4090,17 @@ namespace _77NeoWeb.Forms.Ingenieria
             }
 
             VbCodAnt = DdlRteEstad.Text.Trim().Equals("") ? "A" : DdlRteEstad.Text.Trim();
-            DdlRteEstad.DataSource = DSTOTGrl.Tables[15];
+            DdlRteEstad.DataSource = DSTOTGrl.Tables["EstadoRte"];
             DdlRteEstad.DataTextField = "Descripcion";
             DdlRteEstad.DataValueField = "CodStatus";
             DdlRteEstad.DataBind();
             DdlRteEstad.Text = VbCodAnt;
 
-            if (DSTOTGrl.Tables[16].Rows.Count > 0)
+            if (DSTOTGrl.Tables["ClasifRte"].Rows.Count > 0)
             {
                 DataTable DT = new DataTable();
-                DT = DSTOTGrl.Tables[16].Clone();
-                DataRow[] DR = DSTOTGrl.Tables[16].Select("Activo=1 OR Codigo= '" + ViewState["ClsfcnAnt"] + "'");
+                DT = DSTOTGrl.Tables["ClasifRte"].Clone();
+                DataRow[] DR = DSTOTGrl.Tables["ClasifRte"].Select("Activo=1 OR Codigo= '" + ViewState["ClsfcnAnt"] + "'");
                 if (IsIENumerableLleno(DR))
                 { DT = DR.CopyToDataTable(); }
                 DdlRteClasf.DataSource = DT;
@@ -4104,11 +4117,11 @@ namespace _77NeoWeb.Forms.Ingenieria
             DdlCatgr.DataValueField = "IdCategoria";
             DdlCatgr.DataBind();
 
-            if (DSTOTGrl.Tables[17].Rows.Count > 0)
+            if (DSTOTGrl.Tables["Posicion"].Rows.Count > 0)
             {
                 DataTable DT = new DataTable();
-                DT = DSTOTGrl.Tables[17].Clone();
-                DataRow[] DR = DSTOTGrl.Tables[17].Select("Activo=1 OR Codigo= '" + ViewState["PscnAnt"] + "'");
+                DT = DSTOTGrl.Tables["Posicion"].Clone();
+                DataRow[] DR = DSTOTGrl.Tables["Posicion"].Select("Activo=1 OR Codigo= '" + ViewState["PscnAnt"] + "'");
                 if (IsIENumerableLleno(DR))
                 { DT = DR.CopyToDataTable(); }
                 DdlPosRte.DataSource = DT;
@@ -4119,42 +4132,47 @@ namespace _77NeoWeb.Forms.Ingenieria
             }
 
             VbCodAnt = DdlAtaRte.Text.Trim();
-            DdlAtaRte.DataSource = DSTOTGrl.Tables[18];
+            DdlAtaRte.DataSource = DSTOTGrl.Tables["ATA"];
             DdlAtaRte.DataTextField = "Descripcion";
             DdlAtaRte.DataValueField = "CodCapitulo";
             DdlAtaRte.DataBind();
             DdlAtaRte.Text = VbCodAnt;
 
-            if (DSTOTGrl.Tables[19].Rows.Count > 0) // Datos de tecnicos abrir, cierre, difiere y verificado
+            if (DSTOTGrl.Tables["GeneradoPor"].Rows.Count > 0) // Datos de tecnicos abrir, cierre, difiere y verificado
             {
                 DataTable DTGnrd = new DataTable();
                 DataTable DTCmpl = new DataTable();
                 DataTable DTDfr = new DataTable();
                 DataTable DTVrfc = new DataTable();
 
-                DTGnrd = DSTOTGrl.Tables[19].Clone();
-                Result = DSTOTGrl.Tables[19].Select("CodPersona= '" + ViewState["GnrdAnt"] + "'");
+                DTGnrd = DSTOTGrl.Tables["GeneradoPor"].Clone();
+                Result = DSTOTGrl.Tables["GeneradoPor"].Select("CodPersona= '" + ViewState["GnrdAnt"] + "'");
                 foreach (DataRow Row in Result)
                 { DTGnrd.ImportRow(Row); }
 
-                DTCmpl = DSTOTGrl.Tables[19].Clone();
-                Result = DSTOTGrl.Tables[19].Select("CodPersona= '" + ViewState["CmplAnt"] + "'");
-                foreach (DataRow Row in Result)
-                { DTCmpl.ImportRow(Row); }
+                string S_Us = ViewState["CmplAnt"].ToString().Equals("") ? Session["C77U"].ToString() : ViewState["CmplAnt"].ToString();
+                string[] valores = { S_Us, "" };
+                IEnumerable<DataRow> VbQry = from A in DSTOTGrl.Tables["GeneradoPor"].AsEnumerable() where valores.Contains(A.Field<string>("CodPersona")) select A;
+                if (Cnx.ValidaDataRowVacio(VbQry))
+                { DTCmpl = VbQry.CopyToDataTable(); }
 
-                DTDfr = DSTOTGrl.Tables[19].Clone();
-                Result = DSTOTGrl.Tables[19].Select("CodPersona= '" + ViewState["DfrAnt"] + "'");
+
+                DTDfr = DSTOTGrl.Tables["GeneradoPor"].Clone();
+                Result = DSTOTGrl.Tables["GeneradoPor"].Select("CodPersona= '" + ViewState["DfrAnt"] + "'");
                 foreach (DataRow Row in Result)
                 { DTDfr.ImportRow(Row); }
 
-                DTVrfc = DSTOTGrl.Tables[19].Clone();
-                Result = DSTOTGrl.Tables[19].Select("CodPersona= '" + ViewState["VrfcAnt"] + "'");
-                foreach (DataRow Row in Result)
-                { DTVrfc.ImportRow(Row); }
+                S_Us = ViewState["VrfcAnt"].ToString().Equals("") ? Session["C77U"].ToString() : ViewState["CmplAnt"].ToString();
+                string[] ArrVerif = { S_Us, "" };
+                IEnumerable<DataRow> VbQryVrf = from B in DSTOTGrl.Tables["GeneradoPor"].AsEnumerable()
+                                                where ArrVerif.Contains(B.Field<string>("CodPersona")) && B.Field<int>("EsInspector") == 1
+                                                select B;
+                if (Cnx.ValidaDataRowVacio(VbQryVrf))
+                { DTVrfc = VbQryVrf.CopyToDataTable(); }
 
-                Result = DSTOTGrl.Tables[19].Select("CrearReporte= 1 AND Estado = 'ACTIVO'");
+                Result = DSTOTGrl.Tables["GeneradoPor"].Select("CrearReporte= 1 AND Estado = 'ACTIVO'");
                 foreach (DataRow Row in Result)
-                { DTGnrd.ImportRow(Row); DTCmpl.ImportRow(Row); DTDfr.ImportRow(Row); DTVrfc.ImportRow(Row); }
+                { DTGnrd.ImportRow(Row); DTCmpl.ImportRow(Row); DTDfr.ImportRow(Row); }
 
                 DdlGenerado.DataSource = DTGnrd;
                 DdlGenerado.DataTextField = "Tecnico";
@@ -4177,14 +4195,14 @@ namespace _77NeoWeb.Forms.Ingenieria
                 DdlVerif.DataBind();
             }
 
-            if (DSTOTGrl.Tables[10].Rows.Count > 0) //"Licencia"
+            if (DSTOTGrl.Tables["Licencias"].Rows.Count > 0) //"Licencia"
             {
                 DataTable DTG = new DataTable();
-                DTG = DSTOTGrl.Tables[10].Clone();
-                DataRow[] DR = DSTOTGrl.Tables[10].Select("Activo = 1 AND CodPersona = '" + ViewState["GnrdAnt"].ToString().Trim() + "'");
+                DTG = DSTOTGrl.Tables["Licencias"].Clone();
+                DataRow[] DR = DSTOTGrl.Tables["Licencias"].Select("Activo = 1 AND CodPersona = '" + ViewState["GnrdAnt"].ToString().Trim() + "'");
                 if (IsIENumerableLleno(DR)) { DTG = DR.CopyToDataTable(); }
                 DTG.Rows.Add("10. licencias", "-", "", "1", "");
-                Result = DSTOTGrl.Tables[10].Select("Licencia= '" + LicGen.Trim() + "' AND CodPersona = '" + ViewState["GnrdAnt"].ToString().Trim() + "'");
+                Result = DSTOTGrl.Tables["Licencias"].Select("Licencia= '" + LicGen.Trim() + "' AND CodPersona = '" + ViewState["GnrdAnt"].ToString().Trim() + "'");
                 foreach (DataRow Row in Result) { DTG.ImportRow(Row); }
                 DdlLicGene.DataSource = DTG;
                 DdlLicGene.DataTextField = "Licencia";
@@ -4192,11 +4210,11 @@ namespace _77NeoWeb.Forms.Ingenieria
                 DdlLicGene.DataBind();
 
                 DataTable DTC = new DataTable();
-                DTC = DSTOTGrl.Tables[10].Clone();
-                DR = DSTOTGrl.Tables[10].Select("Activo = 1 AND CodPersona = '" + ViewState["CmplAnt"].ToString().Trim() + "'");
+                DTC = DSTOTGrl.Tables["Licencias"].Clone();
+                DR = DSTOTGrl.Tables["Licencias"].Select("Activo = 1 AND CodPersona = '" + ViewState["CmplAnt"].ToString().Trim() + "'");
                 if (IsIENumerableLleno(DR)) { DTC = DR.CopyToDataTable(); }
                 DTC.Rows.Add("10. licencias", "-", "", "1", "");
-                Result = DSTOTGrl.Tables[10].Select("Licencia= '" + LicCump.Trim() + "' AND CodPersona = '" + ViewState["CmplAnt"].ToString().Trim() + "'");
+                Result = DSTOTGrl.Tables["Licencias"].Select("Licencia= '" + LicCump.Trim() + "' AND CodPersona = '" + ViewState["CmplAnt"].ToString().Trim() + "'");
                 foreach (DataRow Row in Result) { DTC.ImportRow(Row); }
                 DdlLicCump.DataSource = DTC;
                 DdlLicCump.DataTextField = "Licencia";
@@ -4204,11 +4222,11 @@ namespace _77NeoWeb.Forms.Ingenieria
                 DdlLicCump.DataBind();
 
                 DataTable DTV = new DataTable();
-                DTV = DSTOTGrl.Tables[10].Clone();
-                DR = DSTOTGrl.Tables[10].Select("Activo = 1 AND CodPersona = '" + ViewState["VrfcAnt"].ToString().Trim() + "'");
+                DTV = DSTOTGrl.Tables["Licencias"].Clone();
+                DR = DSTOTGrl.Tables["Licencias"].Select("Activo = 1 AND CodPersona = '" + ViewState["VrfcAnt"].ToString().Trim() + "'");
                 if (IsIENumerableLleno(DR)) { DTV = DR.CopyToDataTable(); }
                 DTV.Rows.Add("10. licencias", "-", "", "1", "");
-                Result = DSTOTGrl.Tables[10].Select("Licencia= '" + LicVer.Trim() + "' AND CodPersona = '" + ViewState["VrfcAnt"].ToString().Trim() + "'");
+                Result = DSTOTGrl.Tables["Licencias"].Select("Licencia= '" + LicVer.Trim() + "' AND CodPersona = '" + ViewState["VrfcAnt"].ToString().Trim() + "'");
                 foreach (DataRow Row in Result) { DTV.ImportRow(Row); }
                 DdlLicVer.DataSource = DTV;
                 DdlLicVer.DataTextField = "Licencia";
@@ -4216,7 +4234,7 @@ namespace _77NeoWeb.Forms.Ingenieria
                 DdlLicVer.DataBind();
             }
 
-            if (DSTOTGrl.Tables[6].Rows.Count > 0) //"Base"
+            if (DSTOTGrl.Tables["Base"].Rows.Count > 0) //"Base"
             {
                 DataTable DT = new DataTable();
                 DataRow[] DR = DSTOTGrl.Tables[6].Select("Activo=1 OR CodBase= '" + ViewState["BaseAnt"] + "'");
@@ -4229,7 +4247,7 @@ namespace _77NeoWeb.Forms.Ingenieria
                 DdlBasRte.SelectedValue = ViewState["BaseAnt"].ToString().Trim();
             }
 
-            if (DSTOTGrl.Tables[12].Rows.Count > 0) //"P/N"
+            if (DSTOTGrl.Tables["PN_Rsva"].Rows.Count > 0) //"P/N"
             {
                 DataTable DT = new DataTable();
                 DataRow[] DR = DSTOTGrl.Tables[12].Select("CodTipoElemento <> ''");
@@ -4408,15 +4426,16 @@ namespace _77NeoWeb.Forms.Ingenieria
                     DdlRteEstad.Enabled = Edi;
                     if (DdlVerif.Text.Equals(""))
                     {
-                        DdlVerif.Text = Session["C77U"].ToString().Trim();
+                        ListItem item = DdlVerif.Items.FindByValue(Session["C77U"].ToString().Trim());
+                        if (item != null) { DdlVerif.Text = Session["C77U"].ToString().Trim(); }
 
                         DSTOTGrl = (DataSet)ViewState["DSTOTGrl"];
                         DataTable DTV = new DataTable();
-                        DTV = DSTOTGrl.Tables[10].Clone();
-                        DataRow[] DR = DSTOTGrl.Tables[10].Select("Activo = 1 AND CodPersona = '" + DdlVerif.Text.Trim() + "'");
+                        DTV = DSTOTGrl.Tables["Licencias"].Clone();
+                        DataRow[] DR = DSTOTGrl.Tables["Licencias"].Select("Activo = 1 AND CodPersona = '" + DdlVerif.Text.Trim() + "'");
                         if (IsIENumerableLleno(DR)) { DTV = DR.CopyToDataTable(); }
                         DTV.Rows.Add("10. licencias", "-", "", "1", "");
-                        DataRow[] Result = DSTOTGrl.Tables[10].Select("Licencia= '' AND CodPersona = '" + DdlVerif.Text.Trim() + "'");
+                        DataRow[] Result = DSTOTGrl.Tables["Licencias"].Select("Licencia= '' AND CodPersona = '" + DdlVerif.Text.Trim() + "'");
                         foreach (DataRow Row in Result) { DTV.ImportRow(Row); }
                         DdlLicVer.DataSource = DTV;
                         DdlLicVer.DataTextField = "Licencia";
@@ -4867,11 +4886,11 @@ namespace _77NeoWeb.Forms.Ingenieria
                     DdlLicCump.Text = "";
 
                     DataTable DT = new DataTable();
-                    DT = DSTOTGrl.Tables[10].Clone();
-                    DataRow[] DR = DSTOTGrl.Tables[10].Select("Activo = 1 AND CodPersona = '" + DdlCumpl.Text.Trim() + "'");
+                    DT = DSTOTGrl.Tables["Licencias"].Clone();
+                    DataRow[] DR = DSTOTGrl.Tables["Licencias"].Select("Activo = 1 AND CodPersona = '" + DdlCumpl.Text.Trim() + "'");
                     if (IsIENumerableLleno(DR)) { DT = DR.CopyToDataTable(); }
                     DT.Rows.Add("10. licencias", "-", "", "1", "");
-                    DataRow[] Result = DSTOTGrl.Tables[10].Select("Licencia= '' AND CodPersona = '" + DdlCumpl.Text.Trim() + "'");
+                    DataRow[] Result = DSTOTGrl.Tables["Licencias"].Select("Licencia= '' AND CodPersona = '" + DdlCumpl.Text.Trim() + "'");
                     foreach (DataRow Row in Result)
                     { DT.ImportRow(Row); }
                     DdlLicCump.DataSource = DT;
@@ -4995,7 +5014,7 @@ namespace _77NeoWeb.Forms.Ingenieria
                 {
                     ActivarBtnRpt(true, false, false, false, false);
                     ViewState["Accion"] = "INSERT";
-                    LimpiarCamposRte();                   
+                    LimpiarCamposRte();
                     DdlAeroRte.Text = DdlOTAero.Text;
                     TxtRteFecDet.Text = String.Format("{0:dd/MM/yyyy}", DateTime.Now);
                     TxtFecPry.Text = TxtRteFecDet.Text;
@@ -5168,7 +5187,6 @@ namespace _77NeoWeb.Forms.Ingenieria
                     DdlTecDif.Text = ViewState["DfrAnt"].ToString().Trim();
                     DdlVerif.Text = ViewState["VrfcAnt"].ToString().Trim();
                     ActivarBtnRpt(false, true, false, false, false);
-                    ViewState["Accion"] = "UPDATE";
                     DataRow[] Result1 = Idioma.Select("Objeto= 'BotonIngOk'");
                     foreach (DataRow row in Result1)
                     { BtnModificar.Text = row["Texto"].ToString().Trim(); }
@@ -5178,6 +5196,7 @@ namespace _77NeoWeb.Forms.Ingenieria
                     ActivarCampRte(true, true, "UPDATE");
                     DdlBusqRte.SelectedValue = "0";
                     DdlBusqRte.Enabled = false;
+                    ViewState["Accion"] = "UPDATE";
                 }
                 else
                 {
@@ -5357,6 +5376,7 @@ namespace _77NeoWeb.Forms.Ingenieria
                     sqlCon.Open();
                     using (SqlTransaction Transac = sqlCon.BeginTransaction())
                     {
+                        string S_Correo = "", S_Asunto = "", S_Cuerpo = "";
                         string VBQuery = string.Format("EXEC SP_TablasManto 3,@Usu,'','','','','','','','','','','','','','',@Rte,0,0,0,0,@ICC,'01-01-1','02-01-1','03-01-1'");
                         using (SqlCommand SC = new SqlCommand(VBQuery, sqlCon, Transac))
                         {
@@ -5365,7 +5385,16 @@ namespace _77NeoWeb.Forms.Ingenieria
                                 SC.Parameters.AddWithValue("@Usu", Session["C77U"].ToString());
                                 SC.Parameters.AddWithValue("@Rte", TxtNroRte.Text);
                                 SC.Parameters.AddWithValue("@ICC", Session["!dC!@"]);
-                                SC.ExecuteNonQuery();
+                                SqlDataReader SDR = SC.ExecuteReader();
+                                if (SDR.Read())
+                                {
+                                    S_Correo = HttpUtility.HtmlDecode(SDR["Correo"].ToString().Trim());
+                                    S_Asunto = HttpUtility.HtmlDecode(SDR["Asunto"].ToString().Trim());
+                                    S_Cuerpo = HttpUtility.HtmlDecode(SDR["Cuerpo"].ToString().Trim());
+                                    string S_From = "Notificación 77NEO <" + "soporteneosystem@gmail.com" + ">";
+                                    Cnx.EnviarCorreo(S_From, S_Correo, S_Asunto, S_Cuerpo);
+                                }
+                                SDR.Close();
                                 Transac.Commit();
                                 CkbNotif.Checked = true;
                                 BtnNotificar.Enabled = false;
@@ -5388,7 +5417,7 @@ namespace _77NeoWeb.Forms.Ingenieria
             }
         }
         protected void BtnExporRte_Click(object sender, EventArgs e)
-        { Page.Title = ViewState["PageTit"].ToString().Trim();  Exportar("ReporteGeneral"); }
+        { Page.Title = ViewState["PageTit"].ToString().Trim(); Exportar("ReporteGeneral"); }
         protected void BtnReserva_Click(object sender, EventArgs e)
         {
             Page.Title = ViewState["PageTit"].ToString().Trim();

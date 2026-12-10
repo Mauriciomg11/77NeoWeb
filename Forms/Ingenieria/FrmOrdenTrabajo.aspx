@@ -174,12 +174,12 @@
                         <asp:Button ID="BtnMroTrabEje" CssClass="btn btn-info" runat="server" Text="Trabajo ejecutado" OnClick="BtnMroTrabEje_Click" Font-Size="11px" Visible="false" />
                     </div>
                     <div>
-                        <asp:Label ID="LblMroPpt" runat="server" CssClass="LblEtiquet" Text="Propuesta:" Visible="false" />&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
-                        <asp:TextBox ID="TxtMroPpt" runat="server" CssClass="Form-control-sm heightCampo" Width="8%" step="0.01" Enabled="false" Visible="false" />
+                        <asp:Label ID="LblMroPpt" runat="server" CssClass="LblEtiquet" Text="Propuesta:" Visible="true" />&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
+                        <asp:TextBox ID="TxtMroPpt" runat="server" CssClass="Form-control-sm heightCampo" Width="8%" step="0.01" Enabled="false" Visible="true" />
                         <asp:Label ID="LblMroCliente" runat="server" CssClass="LblEtiquet" Text="Cliente:" Visible="false" />
-                        <asp:TextBox ID="TxtMroCliente" runat="server" CssClass="Form-control-sm heightCampo" Width="40%" Enabled="false" Visible="false" />
-                        <asp:Label ID="LblMroTaller" runat="server" CssClass="LblEtiquet" Text="Taller:" Visible="false" />
-                        <asp:DropDownList ID="DdlMroTaller" runat="server" CssClass="heightCampo" Width="15%" Enabled="false" Visible="false" />
+                        <asp:TextBox ID="TxtMroCliente" runat="server" CssClass="Form-control-sm heightCampo" Width="40%" Enabled="false" Visible="true" />
+                        <asp:Label ID="LblMroTaller" runat="server" CssClass="LblEtiquet" Text="Taller:" Visible="true" />
+                        <asp:DropDownList ID="DdlMroTaller" runat="server" CssClass="heightCampo" Width="15%" Enabled="false" Visible="true" />
                     </div>
                     <br />
                     <div class="TitDatosOT">

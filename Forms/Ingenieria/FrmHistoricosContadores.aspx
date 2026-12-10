@@ -113,7 +113,7 @@
                                         <br />
                                         <asp:ImageButton ID="IbtHisC1Excel" runat="server" ToolTip="Exportar histórico" CssClass=" BtnExpExcel" Height="38px" Width="40px" ImageUrl="~/images/ExcelV1.png" OnClick="IbtHisC1Excel_Click" />
                                     </div>
-                                    <div class="CentarGridAsig Scroll">
+                                   <div class="CentrarGridV2" style="--grid-top: <%= TopGrid %>; --grid-width: <%= AnchoGrid %>; --grid-height: <%= AltoGrid %>;">
                                         <asp:GridView ID="GrdHisC1" runat="server" AutoGenerateColumns="False" AutoGenerateSelectButton="False" ShowFooter="true" DataKeyNames="CodIdHist,CodIdCont,SumIndiv,VlrMax,Descripcion"
                                             CssClass="DiseñoGrid Table table-sm" GridLines="Both"
                                             OnRowDeleting="GrdHisC1_RowDeleting" OnRowCommand="GrdHisC1_RowCommand" OnRowDataBound="GrdHisC1_RowDataBound">
@@ -122,7 +122,7 @@
                                             <RowStyle CssClass="GridRowStyle" />
                                             <AlternatingRowStyle CssClass="GridFilasIntercaladas" />
                                             <Columns>
-                                                <asp:TemplateField HeaderText="Fecha" HeaderStyle-Width="15%">
+                                                <asp:TemplateField HeaderText="Fecha" ItemStyle-CssClass="AutoColunmGV">
                                                     <ItemTemplate>
                                                         <asp:Label ID="LblWS" Text='<%# Eval("FechaHist") %>' runat="server" Width="90%" Enabled="false" />
                                                     </ItemTemplate>
@@ -130,25 +130,25 @@
                                                         <asp:TextBox ID="TxtHC1FechaPP" runat="server" Width="90%" TextMode="Date" MaxLength="10" />
                                                     </FooterTemplate>
                                                 </asp:TemplateField>
-                                                <asp:TemplateField HeaderText="Individual">
+                                                <asp:TemplateField HeaderText="Individual" ItemStyle-CssClass="AutoColunmGV">
                                                     <ItemTemplate>
                                                         <asp:Label ID="LblHK" Text='<%# Eval("Horas") %>' runat="server" Width="100%" Enabled="false" />
                                                     </ItemTemplate>
                                                     <FooterTemplate>
-                                                        <asp:TextBox ID="TxtVlrIndivPP" runat="server" Width="50%" TextMode="Number" step="0.01" />
+                                                        <asp:TextBox ID="TxtVlrIndivPP" runat="server" Width="100%" TextMode="Number" step="0.01" />
                                                     </FooterTemplate>
                                                 </asp:TemplateField>
-                                                <asp:TemplateField HeaderText="Acumulado">
+                                                <asp:TemplateField HeaderText="Acumulado" ItemStyle-CssClass="AutoColunmGV">
                                                     <ItemTemplate>
                                                         <asp:Label ID="LblDesc" Text='<%# Eval("TSN_Actual") %>' runat="server" Width="100%" Enabled="false" />
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
-                                                <asp:TemplateField HeaderText="Libro de Vuelo">
+                                                <asp:TemplateField HeaderText="Libro de Vuelo" ItemStyle-CssClass="AutoColunmGV">
                                                     <ItemTemplate>
                                                         <asp:Label ID="LblFec" Text='<%# Eval("CodlV") %>' runat="server" Width="100%" Enabled="false" />
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
-                                                <asp:TemplateField HeaderStyle-Width="8%">
+                                                <asp:TemplateField ItemStyle-CssClass="AutoColunmGV">
                                                     <ItemTemplate>
                                                         <asp:ImageButton ID="IbtDelete" CssClass="BotonDeleteGrid" ImageUrl="~/images/deleteV3.png" runat="server" CommandName="Delete" ToolTip="Eliminar" OnClientClick="javascript:return confirm('¿Está seguro de querer eliminar el registro seleccionado?', 'Mensaje de sistema')" />
                                                     </ItemTemplate>
@@ -206,7 +206,7 @@
                                         <br />
                                         <asp:ImageButton ID="IbtHisC2Excel" runat="server" ToolTip="Exportar histórico" CssClass=" BtnExpExcel" Height="38px" Width="40px" ImageUrl="~/images/ExcelV1.png" OnClick="IbtHisC2Excel_Click" />
                                     </div>
-                                    <div class="CentarGridAsig Scroll">
+                                 <div class="CentrarGridV2" style="--grid-top: <%= TopGrid2 %>; --grid-width: <%= AnchoGrid2 %>; --grid-height: <%= AltoGrid2 %>;">
                                         <asp:GridView ID="GrdHisC2" runat="server" AutoGenerateColumns="False" AutoGenerateSelectButton="False" ShowFooter="true" DataKeyNames="CodIdHist,CodIdCont,SumIndiv,VlrMax,Descripcion"
                                             CssClass="DiseñoGrid table-sm" GridLines="Both"
                                             OnRowCommand="GrdHisC2_RowCommand" OnRowDeleting="GrdHisC2_RowDeleting" OnRowDataBound="GrdHisC2_RowDataBound">
@@ -215,7 +215,7 @@
                                             <RowStyle CssClass="GridRowStyle" />
                                             <AlternatingRowStyle CssClass="GridFilasIntercaladas" />
                                             <Columns>
-                                                <asp:TemplateField HeaderText="Fecha" HeaderStyle-Width="15%">
+                                                <asp:TemplateField HeaderText="Fecha" ItemStyle-CssClass="AutoColunmGV">
                                                     <ItemTemplate>
                                                         <asp:Label ID="LblWS2" Text='<%# Eval("FechaHist") %>' runat="server" Width="90%" Enabled="false" />
                                                     </ItemTemplate>
@@ -223,25 +223,25 @@
                                                         <asp:TextBox ID="TxtHC2FechaPP" runat="server" Width="90%" TextMode="Date" MaxLength="10" />
                                                     </FooterTemplate>
                                                 </asp:TemplateField>
-                                                <asp:TemplateField HeaderText="Individual">
+                                                <asp:TemplateField HeaderText="Individual" ItemStyle-CssClass="AutoColunmGV">
                                                     <ItemTemplate>
                                                         <asp:Label ID="LblHK2" Text='<%# Eval("Horas") %>' runat="server" Width="100%" Enabled="false" />
                                                     </ItemTemplate>
                                                     <FooterTemplate>
-                                                        <asp:TextBox ID="TxtVlrIndiv2PP" runat="server" Width="50%" TextMode="Number" step="0.01" />
+                                                        <asp:TextBox ID="TxtVlrIndiv2PP" runat="server" Width="100%" TextMode="Number" step="0.01" />
                                                     </FooterTemplate>
                                                 </asp:TemplateField>
-                                                <asp:TemplateField HeaderText="Acumulado">
+                                                <asp:TemplateField HeaderText="Acumulado" ItemStyle-CssClass="AutoColunmGV">
                                                     <ItemTemplate>
                                                         <asp:Label ID="LblDesc2" Text='<%# Eval("TSN_Actual") %>' runat="server" Width="100%" Enabled="false" />
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
-                                                <asp:TemplateField HeaderText="Libro de Vuelo">
+                                                <asp:TemplateField HeaderText="Libro de Vuelo" ItemStyle-CssClass="AutoColunmGV">
                                                     <ItemTemplate>
                                                         <asp:Label ID="LblFec2" Text='<%# Eval("CodlV") %>' runat="server" Width="100%" Enabled="false" />
                                                     </ItemTemplate>
                                                 </asp:TemplateField>
-                                                <asp:TemplateField HeaderStyle-Width="8%">
+                                                <asp:TemplateField ItemStyle-CssClass="AutoColunmGV">
                                                     <ItemTemplate>
                                                         <asp:ImageButton ID="IbtDelete" CssClass="BotonDeleteGrid" ImageUrl="~/images/deleteV3.png" runat="server" CommandName="Delete" ToolTip="Eliminar" OnClientClick="javascript:return confirm('¿Está seguro de querer eliminar el registro seleccionado?', 'Mensaje de sistema')" />
                                                     </ItemTemplate>

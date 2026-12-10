@@ -43,6 +43,9 @@ namespace _77NeoWeb.Forms.Configuracion.InventarioLogistica
                 BindData(TxtBusqueda.Text, "UPD");
             }
         }
+        protected string AnchoGrid = "25%"; // Asignas width  dinámicamente al estilo CentrarGridV2
+        protected string TopGrid = "65px"; // Asigna top  dinámicamente al estilo CentrarGridV2
+        protected string AltoGrid = "300px"; // Asigna Alto de la Div
         protected void ModSeguridad()
         {
             ViewState["VblIngMS"] = 1;

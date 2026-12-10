@@ -214,20 +214,7 @@
     <div class="TextoSuperior">
         <h1>
             <asp:Label ID="TitForm" runat="server" CssClass="CsTitulo" Text="77NEO Access" /></h1>
-    </div>
-    <%--<div class="text">
-        <div class="centrarCuadroSCV">
-            <div style="color: black">
-                <h2>77NEO System</h2>
-                <h5>
-                    <asp:Label ID="LblText1" runat="server" Text="Aeronautical management system" /></h5>
-                <h5>
-                    <asp:Label ID="LblText2" runat="server" CssClass="CsTitulo" Text="We take care of your data" /></h5>
-                <h5>
-                    <asp:Label ID="LblText3" runat="server" CssClass="CsTitulo" Text="We fly with them..." /></h5>
-            </div>
-        </div>
-    </div>--%>
+    </div>   
     <div class="login-page login-card login-logo ContenedorLogin">
         <%--ContenedorLogin contenedor-imagen--%>
         <div>

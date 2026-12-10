@@ -36,16 +36,14 @@
     </script>
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="TituloPagina" runat="server">
-   <asp:Label ID="TitForm" runat="server" CssClass="CsTitulo" />
+    <asp:Label ID="TitForm" runat="server" CssClass="CsTitulo" />
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="CuerpoPagina" runat="server">
     <asp:UpdatePanel ID="UplDatos" runat="server" UpdateMode="Conditional">
         <ContentTemplate>
             <asp:MultiView ID="MultVw" runat="server">
                 <asp:View ID="Vw0Datos" runat="server">
-                    <div class="Scroll">
-                        <br />
-                        <br />
+                    <div class="CentrarCamposFrm" style="--grid-width: <%= Ancho1 %>;">
                         <div class="row">
                             <div class="col-sm-9">
                                 <asp:Label ID="LblBusq" runat="server" CssClass="LblEtiquet" Text=" Consultar Persona" />
@@ -81,21 +79,24 @@
                             </div>
                         </div>
                         <br />
-                        <div class="row">
-                            <div class="col-sm-2">
-                                <asp:Button ID="BtnIngresar" runat="server" CssClass="btn btn-success botones" Width="100%" OnClick="BtnIngresar_Click" Text="nuevo" />
-                            </div>
-                            <div class="col-sm-2">
-                                <asp:Button ID="BtnModificar" runat="server" CssClass="btn btn-success botones" Width="100%" OnClick="BtnModificar_Click" Text="modificar" />
-                            </div>
-                            <div class="col-sm-2">
-                                <asp:Button ID="BtnEliminar" runat="server" CssClass="btn btn-success botones" Width="100%" OnClick="BtnEliminar_Click" Text="Elimina" />
-                            </div>
-                            <div class="col-sm-2">
-                                <asp:Button ID="BtnAsigPers" runat="server" CssClass="btn btn-primary botones" Width="100%" OnClick="BtnAsigPers_Click" Text="Elimina" />
+                        <div class="container-fluid px-2">
+                            <div id="Botones" class="row justify-content-center DisnFila mt-2">
+                                <div class="col-6 col-md-3 col-lg-2">
+                                    <%-- <div class="col-sm-2">--%>
+                                    <asp:Button ID="BtnIngresar" runat="server" CssClass="DisnBotn btn btn-success botones" Width="100%" OnClick="BtnIngresar_Click" Text="nuevo" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg-2">
+                                    <asp:Button ID="BtnModificar" runat="server" CssClass="DisnBotn btn btn-success botones" Width="100%" OnClick="BtnModificar_Click" Text="modificar" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg-2">
+                                    <asp:Button ID="BtnEliminar" runat="server" CssClass="DisnBotn btn btn-success botones" Width="100%" OnClick="BtnEliminar_Click" Text="Elimina" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg-2">
+                                    <asp:Button ID="BtnAsigPers" runat="server" CssClass="DisnBotn btn btn-primary botones" Width="100%" OnClick="BtnAsigPers_Click" Text="Elimina" />
+                                </div>
                             </div>
                         </div>
-                        <div class="DivGrid DivContendorGrid">
+                        <div class="CentrarGridV2" style="--grid-top: <%= TopGrid %>; --grid-width: <%= AnchoGrid %>; --grid-height: <%= AltoGrid %>;">
                             <h6 class="TextoSuperior">
                                 <asp:Label ID="LblTitUbicaAsig" runat="server" Text="Ubica" /></h6>
                             <asp:GridView ID="GrdDetalle" runat="server" AutoGenerateColumns="False" AutoGenerateSelectButton="False" ShowFooter="true" DataKeyNames="CodUbicaBodega"

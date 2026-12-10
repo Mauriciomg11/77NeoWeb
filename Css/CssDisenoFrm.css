@@ -7,16 +7,29 @@
     height: 90%;
     padding: 5px;
 }
+
+.CentrarCamposFrm {
+    position: relative;
+    top: 45px;
+    left: auto;
+    width: var(--grid-width, 99%); /* 99% es el valor por defecto */
+    height: auto;
+    margin: 0 auto;
+    /*overflow: auto;*/
+    border-collapse: collapse;
+    border: 1px solid #ccc;
+    padding: 5px;
+}
+
 .ScrollDet2 {
     vertical-align: top;
     overflow: auto;
     width: 100%;
     height: 90%;
 }
+
 .DivMarco {
     /*background: #e0e0e0;*/
     /*margin: 0 0 1rem;*/
     /*border: 1px solid #808080;*/
 }
-
-

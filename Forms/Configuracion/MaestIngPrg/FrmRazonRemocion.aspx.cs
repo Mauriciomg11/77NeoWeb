@@ -222,7 +222,7 @@ namespace _77NeoWeb.Forms.Configuracion.MaestIngPrg
                     ImageButton imgE = Row.FindControl("IbtEdit") as ImageButton;
                     if (imgE != null)
                     {
-                        Row.Cells[3].Controls.Remove(imgE);
+                        Row.Cells[2].Controls.Remove(imgE);
                     }
                 }
                 if ((int)ViewState["VblEliMS"] == 0)
@@ -230,7 +230,7 @@ namespace _77NeoWeb.Forms.Configuracion.MaestIngPrg
                     ImageButton imgD = Row.FindControl("IbtDelete") as ImageButton;
                     if (imgD != null)
                     {
-                        Row.Cells[3].Controls.Remove(imgD);
+                        Row.Cells[2].Controls.Remove(imgD);
                     }
                 }
             }
@@ -307,7 +307,7 @@ namespace _77NeoWeb.Forms.Configuracion.MaestIngPrg
                     ImageButton imgE = Row.FindControl("IbtEdit") as ImageButton;
                     if (imgE != null)
                     {
-                        Row.Cells[3].Controls.Remove(imgE);
+                        Row.Cells[2].Controls.Remove(imgE);
                     }
                 }
                 if ((int)ViewState["VblEliMS"] == 0)
@@ -315,7 +315,7 @@ namespace _77NeoWeb.Forms.Configuracion.MaestIngPrg
                     ImageButton imgD = Row.FindControl("IbtDelete") as ImageButton;
                     if (imgD != null)
                     {
-                        Row.Cells[3].Controls.Remove(imgD);
+                        Row.Cells[2].Controls.Remove(imgD);
                     }
                 }
             }
@@ -481,7 +481,7 @@ namespace _77NeoWeb.Forms.Configuracion.MaestIngPrg
                 ImageButton imgE = e.Row.FindControl("IbtEdit") as ImageButton;
                 if (imgE != null)
                 {
-                    e.Row.Cells[3].Controls.Remove(imgE);
+                    e.Row.Cells[2].Controls.Remove(imgE);
                 }
             }
             if ((int)ViewState["VblEliMS"] == 0)
@@ -489,7 +489,7 @@ namespace _77NeoWeb.Forms.Configuracion.MaestIngPrg
                 ImageButton imgD = e.Row.FindControl("IbtDelete") as ImageButton;
                 if (imgD != null)
                 {
-                    e.Row.Cells[3].Controls.Remove(imgD);
+                    e.Row.Cells[2].Controls.Remove(imgD);
                 }
             }
         }

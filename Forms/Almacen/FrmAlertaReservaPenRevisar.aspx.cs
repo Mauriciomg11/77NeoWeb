@@ -44,12 +44,13 @@ namespace _77NeoWeb.Forms.Almacen
                 TitForm.Text = "";
                 IdiomaControles();
                 BindModalRvNew();
-                ScriptManager.RegisterStartupScript(Page, Page.GetType(), "ModalAlerta", "$('#ModalAlerta').modal();", true);
-                string mensaje = "¡Nueva Alerta!";
-                // Llama a la función JavaScript "StartBlink"
-                string script = $"StartBlink('{mensaje}');";
-
-                ScriptManager.RegisterStartupScript(this, this.GetType(), "blinkScript", script, true);
+                // Llama a la función JavaScript para iniciar el parpadeo
+                string S_Mensj = "";
+                DataRow[] Result = Idioma.Select("Objeto= 'MensjAlert'");
+                foreach (DataRow row in Result)
+                { S_Mensj = row["Texto"].ToString().Trim(); }//NUEVA ALERTA.
+                string script = string.Format("startFlash('{0}','{1}');", S_Mensj, "red");
+                ScriptManager.RegisterStartupScript(this, this.GetType(), "FlashTitle", script, true);
             }
         }
         protected void IdiomaControles()
@@ -74,9 +75,7 @@ namespace _77NeoWeb.Forms.Almacen
                     Idioma.Rows.Add(bO, bT);
                     if (bO.Equals("Caption"))
                     { Page.Title = bT; ViewState["PageTit"] = bT; }
-                    TitForm.Text = bO.Equals("Titulo") ? bT : TitForm.Text;
-                    LblTitAlrt.Text = bO.Equals("Titulo") ? bT : LblTitAlrt.Text;
-                    LblTitAlerta.Text = bO.Equals("LblTitAlerta") ? bT : LblTitAlerta.Text;
+                    TitForm.Text = bO.Equals("Titulo") ? bT : TitForm.Text;                    
                     GrdAlrta.EmptyDataText = bO.Equals("SinRegistros") ? bT : GrdAlrta.EmptyDataText;
                     GrdAlrta.Columns[1].HeaderText = bO.Equals("LblOTMstr") ? bT : GrdAlrta.Columns[1].HeaderText;
                     GrdAlrta.Columns[2].HeaderText = bO.Equals("GrdPos") ? bT : GrdAlrta.Columns[2].HeaderText;
@@ -88,13 +87,16 @@ namespace _77NeoWeb.Forms.Almacen
                     GrdAlrta.Columns[9].HeaderText = bO.Equals("GrdSP") ? bT : GrdAlrta.Columns[9].HeaderText;
                     GrdAlrta.Columns[10].HeaderText = bO.Equals("LblUsrMstr") ? bT : GrdAlrta.Columns[10].HeaderText;
                     GrdAlrta.Columns[11].HeaderText = bO.Equals("GrdDate") ? bT : GrdAlrta.Columns[11].HeaderText;
-                    BtnExportarModl.Text = bO.Equals("BtnExportMstr") ? bT : BtnExportarModl.Text;
-                    BtnCerrarAlerta.Text = bO.Equals("BtnCerrarMst") ? bT : BtnCerrarAlerta.Text;
+                    BtnExportar.Text = bO.Equals("BtnExportMstr") ? bT : BtnExportar.Text;
+                    BtnVerificado.Text = bO.Equals("BtnCerrarMst") ? bT : BtnVerificado.Text;
                 }
                 sqlCon.Close();
                 ViewState["TablaIdioma"] = Idioma;
             }
         }
+        protected string AnchoGrid = "80%"; // Asignas width  dinámicamente al estilo CentrarGridV2
+        protected string TopGrid = "15px"; // Asigna top  dinámicamente al estilo CentrarGridV2
+        protected string AltoGrid = "400px"; // Asigna Alto de la Div
         protected void BindModalRvNew()
         {
             Cnx.SelecBD();
@@ -118,8 +120,32 @@ namespace _77NeoWeb.Forms.Almacen
                     }
                 }
             }
+        }       
+        protected void GrdAlrta_RowDataBound(object sender, GridViewRowEventArgs e)
+        {
+            if (e.Row.RowType == DataControlRowType.DataRow)
+            {
+                DataRowView dr = e.Row.DataItem as DataRowView;
+                Literal litSmfro = (Literal)e.Row.FindControl("litSmfro");
+
+                if (dr["Revisado"].ToString().Equals("0")) { litSmfro.Text = "<i class='bi bi-circle-fill semaforo-alerta' style='color:Orange; font-size:20px;'></i>"; }
+                else { litSmfro.Text = "<i class='bi bi-circle-fill' style='color:Green; font-size:20px;'></i>"; }
+            }
         }
-        protected void BtnExportarModl_Click(object sender, EventArgs e)
+        protected void BtnVerificado_Click(object sender, EventArgs e)
+        {
+            Cnx.SelecBD();
+            using (SqlConnection SCx = new SqlConnection(Cnx.GetConex()))
+            {
+                string S_Qry = string.Format("DELETE FROM TblAlertaUsuario WHERE CodUsuario = '{0}' AND IdAlerta= {1} AND IdConfigCia ={2}",
+                                                Session["C77U"].ToString(), 3, Session["!dC!@"]);
+                SCx.Open();
+                using (SqlCommand SC = new SqlCommand(S_Qry, SCx))
+                { SC.ExecuteNonQuery(); }
+            }
+            ScriptManager.RegisterStartupScript(this, GetType(), Guid.NewGuid().ToString(), "window.close();", true);
+        }
+        protected void BtnExportar_Click(object sender, EventArgs e)
         {
             try
             {
@@ -177,17 +203,6 @@ namespace _77NeoWeb.Forms.Almacen
             {
                 string VbcatUs = Session["C77U"].ToString(), VbcatNArc = ViewState["PFileName"].ToString(), VbcatVer = Session["77Version"].ToString(), VbcatAct = Session["77Act"].ToString();
                 Cnx.UpdateErrorV2(VbcatUs, VbcatNArc, "Exportar Alerta Reservas nuevas", Ex.StackTrace.Substring(Ex.StackTrace.Length > 300 ? Ex.StackTrace.Length - 300 : 0, 300), Ex.Message, VbcatVer, VbcatAct);
-            }
-        }
-        protected void GrdAlrta_RowDataBound(object sender, GridViewRowEventArgs e)
-        {
-            if (e.Row.RowType == DataControlRowType.DataRow)
-            {
-                DataRowView dr = e.Row.DataItem as DataRowView;
-                Literal litSmfro = (Literal)e.Row.FindControl("litSmfro");
-
-                if (dr["Revisado"].ToString().Equals("0")) { litSmfro.Text = "<i class='bi bi-circle-fill semaforo-alerta' style='color:Orange; font-size:20px;'></i>"; }
-                else { litSmfro.Text = "<i class='bi bi-circle-fill' style='color:Green; font-size:20px;'></i>"; }
             }
         }
     }
