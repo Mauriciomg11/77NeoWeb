@@ -121,7 +121,7 @@ namespace _77NeoWeb
                         int Nu = Convert.ToInt32(ViewState["NU"]);
                         if (!ControlSesiones.Registrar(empresaId, codUsuario, Nu))
                         {
-                            DataRow[] rLim = Idioma.Select("Objeto= 'MensAcc02'");
+                            DataRow[] rLim = Idioma.Select("Objeto= 'MensAcc05'");
                             foreach (DataRow row in rLim)
                             {
                                 // ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('" + row["Texto"].ToString() + "')", true);

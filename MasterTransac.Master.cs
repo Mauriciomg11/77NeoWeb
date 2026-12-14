@@ -32,7 +32,7 @@ namespace _77NeoWeb
             {
                 ControlSesiones.Cerrar(Session.SessionID);
                 Session.Abandon();
-                Response.Redirect("~/Login.aspx");
+                Response.Redirect("~/FrmAcceso.aspx");
                 return;
             }
             LblCia.Text = Session["SigCia"].ToString() + " - " + Session["N77U"].ToString();

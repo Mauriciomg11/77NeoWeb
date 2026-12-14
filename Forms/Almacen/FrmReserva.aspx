@@ -16,12 +16,7 @@
             margin-left: -30%;
             height: 85%;
             padding: 5px;
-        }
-
-        .Font_btnCrud {
-            font-size: 12px;
-            font-stretch: condensed;
-        }
+        }        
     </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="EncScriptDdl" runat="server">
@@ -94,30 +89,32 @@
                             </div>
                         </div>
                         <br />
-                        <div id="botones" class="row">
-                            <div class="col-sm-1">
-                                <br />
-                                <asp:Button ID="BtnConsultar" runat="server" CssClass="btn btn-primary Font_btnCrud" Width="100%" OnClick="BtnConsultar_Click" OnClientClick="target ='';" Text="consultar" />
-                            </div>
-                            <div class="col-sm-1">
-                                <br />
-                                <asp:Button ID="BtnExprt" runat="server" CssClass="btn btn-primary Font_btnCrud" Width="100%" OnClick="BtnExprt_Click" OnClientClick="target ='';" Text="exportar" />
-                            </div>
-                            <div class="col-sm-1">
-                                <br />
-                                <asp:Button ID="BtnAlerta" runat="server" CssClass="btn btn-primary Font_btnCrud" Width="100%" OnClick="BtnAlerta_Click" OnClientClick="target ='';" Text="alerta" />
-                            </div>
-                            <div class="col-sm-2">
-                                <asp:Label ID="LblMatr" runat="server" CssClass="LblEtiquet" Text="Hk" />
-                                <asp:TextBox ID="TxtMatr" runat="server" CssClass=" heightCampo" Enabled="false" Width="100%" />
-                            </div>
-                            <div class="col-sm-3">
-                                <asp:Label ID="LblPnElem" runat="server" CssClass="LblEtiquet" Text="P/N" />
-                                <asp:TextBox ID="TxtPnElem" runat="server" CssClass=" heightCampo" Enabled="false" Width="100%" />
-                            </div>
-                            <div class="col-sm-2">
-                                <asp:Label ID="LblSnElem" runat="server" CssClass="LblEtiquet" Text="S/N" />
-                                <asp:TextBox ID="TxtSnElem" runat="server" CssClass=" heightCampo" Enabled="false" Width="100%" />
+                        <div id="Botones" class="container-fluid px-2">
+                            <div id="Boton" class="row DisnFila mt-2" style="--tam-btn: 12px; --alt-btn: 24px; --pad-btn: 2px;">
+                                 <div class="col-6 col-md-3 col-lg-1">
+                                    <br />
+                                    <asp:Button ID="BtnConsultar" runat="server" CssClass="DisnBotn btn btn-primary" Width="100%" OnClick="BtnConsultar_Click" OnClientClick="target ='';" Text="consultar" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg-1">
+                                    <br />
+                                    <asp:Button ID="BtnExprt" runat="server" CssClass="DisnBotn btn btn-primary" Width="100%" OnClick="BtnExprt_Click" OnClientClick="target ='';" Text="exportar" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg-1">
+                                    <br />
+                                    <asp:Button ID="BtnAlerta" runat="server" CssClass="DisnBotn btn btn-primary" Width="100%" OnClick="BtnAlerta_Click" OnClientClick="target ='';" Text="alerta" />
+                                </div>
+                               <div class="col-6 col-md-3 col-lg-2">
+                                    <asp:Label ID="LblMatr" runat="server" CssClass="LblEtiquet" Text="Hk" />
+                                    <asp:TextBox ID="TxtMatr" runat="server" CssClass=" heightCampo" Enabled="false" Width="100%" />
+                                </div>
+                               <div class="col-6 col-md-3 col-lg-3">
+                                    <asp:Label ID="LblPnElem" runat="server" CssClass="LblEtiquet" Text="P/N" />
+                                    <asp:TextBox ID="TxtPnElem" runat="server" CssClass=" heightCampo" Enabled="false" Width="100%" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg-3">
+                                    <asp:Label ID="LblSnElem" runat="server" CssClass="LblEtiquet" Text="S/N" />
+                                    <asp:TextBox ID="TxtSnElem" runat="server" CssClass=" heightCampo" Enabled="false" Width="100%" />
+                                </div>
                             </div>
                         </div>
                         <div id="Grids" class="row">

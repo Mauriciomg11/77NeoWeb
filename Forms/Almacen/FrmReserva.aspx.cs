@@ -211,8 +211,11 @@ namespace _77NeoWeb.Forms.Almacen
         protected void BtnAlerta_Click(object sender, EventArgs e)
         {
             Page.Title = ViewState["PageTit"].ToString().Trim();
-            //Response.Redirect("~/Forms/Almacen/FrmAlertaReservaPenRevisar.aspx"); // como se crea la alerta en el modal se debe eliminar este formulario
-            this.Master.AlrtNewRva();
+            string script = "new BroadcastChannel('canal_cerrar').postMessage('FrmAlertaReservaPenRevisar.aspx');";
+            ScriptManager.RegisterStartupScript(this, GetType(), Guid.NewGuid().ToString(), script, true);
+            string SRPR = "window.open('/Forms/Almacen/FrmAlertaReservaPenRevisar.aspx', '_blank');";
+            ScriptManager.RegisterStartupScript(this, this.GetType(), Guid.NewGuid().ToString(), SRPR, true);
+            // Response.Redirect("~/Forms/Almacen/FrmAlertaReservaPenRevisar.aspx"); // como se crea la alerta en el modal se debe eliminar este formulario           
         }
         //*************************************** BUSQUEDA ***************************************
         protected void BtnConsultar_Click(object sender, EventArgs e)

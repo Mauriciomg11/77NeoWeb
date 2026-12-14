@@ -7,11 +7,11 @@ using System.Web;
 
 public static class ControlSesiones
 {
-  
-    public const int TimeoutMin = 30;       // igual al timeout de sesión en web.config
-    private const int IntervaloTouchMin = 1; // no golpear la BD en cada request
 
-    public static bool Registrar(string empresaId, string usuarioId,int NumUsu)
+    public const int TimeoutMin = 30;       // igual al timeout de sesión en web.config
+    private const int IntervaloTouchMin = 2; // no golpear la BD en cada request
+
+    public static bool Registrar(string empresaId, string usuarioId, int NumUsu)
     {
         ClsConexion Cnx = new ClsConexion();
         Cnx.SelecBD();
@@ -48,8 +48,7 @@ public static class ControlSesiones
             return true;
 
         using (var cn = new SqlConnection(Cnx.GetConex()))
-        using (var cmd = new SqlCommand(
-            "UPDATE SesionesActivas SET UltimaActividad = SYSUTCDATETIME() WHERE SessionId = @sid", cn))
+        using (var cmd = new SqlCommand("EXEC SPNEO_Upd_UltAct @sid", cn))
         {
             cmd.Parameters.AddWithValue("@sid", ses.SessionID);
             cn.Open();

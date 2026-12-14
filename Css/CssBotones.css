@@ -22,6 +22,31 @@
     .DisnFila > [class*="col-"] {
         display: flex;
         margin-bottom: 6px;
+        min-width: 0;
+    }
+
+        .DisnFila > [class*="col-"].ConLabel {
+            flex-direction: column;
+        }
+
+.ConLabel select,
+.ConLabel input:not([type="checkbox"]):not([type="radio"]),
+.ConLabel textarea {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.ConLabel input[type="checkbox"],
+.ConLabel input[type="radio"] {
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+    .ConLabel input[type="checkbox"] + label,
+    .ConLabel input[type="radio"] + label {
+        vertical-align: middle;
     }
 
 .DisnBotn {
@@ -42,6 +67,7 @@
     /*font-size: clamp(10px, 1.1vw, 11px);*/
     font-size: var(--tam-btn);
 }
+
 .DisnFila .DisnBotn {
     font-size: var(--tam-btn);
     --bs-btn-font-size: var(--tam-btn); /* por si usas Bootstrap 5.2+ */

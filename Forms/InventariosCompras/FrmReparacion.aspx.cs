@@ -111,7 +111,7 @@ namespace _77NeoWeb.Forms.InventariosCompras
                 SqlCommand SC = new SqlCommand(LtxtSql, sqlCon);
                 SC.Parameters.AddWithValue("@I", Session["77IDM"].ToString().Trim());
                 SC.Parameters.AddWithValue("@F1", ViewState["PFileName"]);
-                SC.Parameters.AddWithValue("@F2", "");
+                SC.Parameters.AddWithValue("@F2", "FrmOrdenTrabajo");
                 SC.Parameters.AddWithValue("@F3", "");
                 SC.Parameters.AddWithValue("@F4", "");
                 sqlCon.Open();
@@ -283,6 +283,10 @@ namespace _77NeoWeb.Forms.InventariosCompras
             { isFull = true; break; }
             return isFull;
         }
+        protected string AnchoGrid = "70%"; // Asignas width  dinámicamente al estilo CentrarGridV2
+        protected string TopGrid = "1px"; // Asigna top  dinámicamente al estilo CentrarGridV2
+        protected string AltoGrid = "400px"; // Asigna Alto de la Div
+
         protected void BindDdlLugarEntrega(string TipoRepa)
         {
             DSTDdl = (DataSet)ViewState["DSTDdl"];

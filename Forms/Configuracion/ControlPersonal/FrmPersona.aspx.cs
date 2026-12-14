@@ -147,6 +147,9 @@ namespace _77NeoWeb.Forms.Configuracion.ControlPersonal
                 ViewState["TablaIdioma"] = Idioma;
             }
         }
+        protected string AnchoGrid = "90%"; // Asignas width  dinámicamente al estilo CentrarGridV2
+        protected string TopGrid = "15px"; // Asigna top  dinámicamente al estilo CentrarGridV2
+        protected string AltoGrid = "200px"; // Asigna Alto de la Div
         protected void PerfilesGrid()
         {
             foreach (GridViewRow Row in GrdLicencias.Rows)
@@ -699,7 +702,7 @@ namespace _77NeoWeb.Forms.Configuracion.ControlPersonal
                 { GrdLicencias.Rows[0].Cells[0].Text = row["Texto"].ToString(); }
                 GrdLicencias.Rows[0].Cells[0].HorizontalAlign = HorizontalAlign.Center;
             }
-
+           
             if (DSTDdl.Tables["Tercero"].Rows.Count > 0)
             {
                 DataTable DTL = new DataTable();

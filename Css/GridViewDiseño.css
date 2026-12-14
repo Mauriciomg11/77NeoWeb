@@ -1,4 +1,72 @@
-﻿.DivContendorGrid {
+﻿.CentrarGridV2 {
+    position: relative;
+    /*top: 70px;*/
+    top: var(--grid-top, 70px); /* 70px es el valor por defecto */
+    left: auto;
+    width: var(--grid-width, 20%); /* 20% es el valor por defecto */
+    height: auto;
+    min-height: 0;
+    max-height: var(--grid-height, 400px); /* 400px valor por defecto */
+    /* Opcional: Si el contenido del Grid supera los 400px, añade barra de desplazamiento */
+    margin: 0 auto;
+    overflow: auto;
+    /* Estilos estéticos opcionales */
+    border-collapse: collapse;
+    border: 1px solid #ccc;
+}
+
+.CentrarGridV3 {
+    position: relative;
+    top: var(--grid-top, 70px);
+    width: var(--grid-width, 20%);
+    height: var(--grid-height, 400px); /* alto fijo */
+    margin: 0 auto;
+    overflow: auto;
+    border: 1px solid #ccc;
+}
+
+    .CentrarGridV3 table {
+        width: 100%;
+        margin-bottom: 0;
+        border-collapse: separate; /*new*/
+        border-spacing: 0; /*new*/
+    }
+
+    .CentrarGridV3 th {
+        position: sticky;
+        top: 0;
+        /*z-index: 2;*/
+        z-index: 4; /*new*/
+        background-color: #0000ff; /*new*/
+    }
+
+    .CentrarGridV3 .GridFooterStyle td {
+        position: sticky;
+        bottom: 0;
+        /*z-index: 2;*/
+        z-index: 3; /*new*/
+    }
+
+    .CentrarGridV3 select {
+        width: 100% !important;
+        max-width: none !important;
+        min-width: 0 !important;
+        box-sizing: border-box;
+    }
+
+    .CentrarGridV3 .chosen-container {
+        width: 100% !important;
+    }
+
+    .CentrarGridV3 .chosen-container {
+        width: 100% !important;
+    }
+
+    .CentrarGridV3 .chosen-container-active.chosen-with-drop {
+        z-index: 5;
+    }
+
+.DivContendorGrid {
     /*overflow: scroll;*/
     overflow-y: scroll;
     overflow-x: hidden;
@@ -46,10 +114,18 @@
     color: midnightblue; /*Color del texto*/
     padding: 1px;
 }
+
 .AutoColunmGV {
     white-space: nowrap;
     width: 1%; /* Ayuda a que se contraiga al mínimo necesario */
 }
+
+.TxtMinAncho {
+    width: var(--txt-ancho, 6ch); /* 6ch es el valor por defecto */
+    min-width: 0;
+    box-sizing: content-box;
+}
+
 .GridRowStyle {
     height: 25px;
 }
@@ -68,9 +144,9 @@
     /*position: absolute;*/
     position: relative;
     top: expression(this.offsetParent.scrollTop-3);
-   background-color: #0000ff;
+    background-color: #0000ff;
     font-weight: bold;
-    color: white; 
+    color: white;
     text-align: left;
     height: 25px;
 }

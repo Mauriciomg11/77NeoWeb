@@ -9,11 +9,6 @@
             font-size: 12px;
         }
 
-        .Font_btnCrud {
-            font-size: 12px;
-            font-stretch: condensed;
-        }
-
         .CentrarBotonesRepa {
             left: 50%;
             /*determinamos una anchura*/
@@ -95,7 +90,7 @@
     </script>
 </asp:Content>
 <asp:Content ID="Content3" ContentPlaceHolderID="TituloPagina" runat="server">
-   <asp:Label ID="TitForm" runat="server" CssClass="CsTitulo" />
+    <asp:Label ID="TitForm" runat="server" CssClass="CsTitulo" />
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="CuerpoPagina" runat="server">
     <div id="ModalBusqRepa" class="modal fade" tabindex="-1" role="dialog">
@@ -174,7 +169,7 @@
                                         <asp:Label Text='<%# Eval("PN") %>' runat="server" />
                                     </ItemTemplate>
                                 </asp:TemplateField>
-                                <asp:TemplateField HeaderText="S/N"  HeaderStyle-Width="10%">
+                                <asp:TemplateField HeaderText="S/N" HeaderStyle-Width="10%">
                                     <ItemTemplate>
                                         <asp:Label ID="LblSN" Text='<%# Eval("SN") %>' runat="server" />
                                     </ItemTemplate>
@@ -273,10 +268,10 @@
             </div>
         </div>
     </div>
-
     <asp:UpdatePanel ID="UpPnlBtnPpl" runat="server" UpdateMode="Conditional">
         <ContentTemplate>
-            <br /><br />
+            <br />
+            <br />
             <div class="CentrarBotonesRepa DivMarco">
                 <div id="BotonTipoRepa" class="row">
                     <div class="col-sm-2">
@@ -289,7 +284,7 @@
                         <asp:TextBox ID="TxtCCosto" runat="server" CssClass="form-control-sm heightCampo" Width="100%" Height="35px" Enabled="false" ToolTip="centro de costo" />
                     </div>
                     <div class="col-sm-2">
-                                              <asp:Table ID="TblAprob" runat="server">
+                        <asp:Table ID="TblAprob" runat="server">
                             <asp:TableRow>
                                 <asp:TableCell>
                                     <asp:CheckBox ID="CkbAprobad" runat="server" CssClass="LblEtiquet" Text="Aprobada" Enabled="false" />
@@ -305,42 +300,44 @@
             </div>
             <asp:MultiView ID="MultVw" runat="server">
                 <asp:View ID="Vw0Datos" runat="server">
-                    <div class="CentrarContenedor DivMarco">
-                        <div id="Botones" class="row">
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnConsultar" runat="server" CssClass="btn btn-primary Font_btnCrud" Width="100%" OnClick="BtnConsultar_Click" OnClientClick="target ='';" Text="consultar" />
+                    <div id="Botones" class="container-fluid px-2">
+                        <div id="Boton" class="row DisnFila mt-2" style="--tam-btn: 10px; --alt-btn: 24px; --pad-btn: 2px;">
+                            <div class="col-6 col-md-3 col-lg">
+                                <asp:Button ID="BtnConsultar" runat="server" CssClass="DisnBotn btn btn-primary" Width="100%" OnClick="BtnConsultar_Click" OnClientClick="target ='';" Text="consultar" />
                             </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnIngresar" runat="server" CssClass="btn btn-success Font_btnCrud" Width="100%" OnClick="BtnIngresar_Click" OnClientClick="target ='';" Text="nuevo" />
+                            <div class="col-6 col-md-3 col-lg">
+                                <asp:Button ID="BtnIngresar" runat="server" CssClass="DisnBotn btn btn-success" Width="100%" OnClick="BtnIngresar_Click" OnClientClick="target ='';" Text="nuevo" />
                             </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnModificar" runat="server" CssClass="btn btn-success Font_btnCrud" Width="100%" OnClick="BtnModificar_Click" OnClientClick="target ='';" Text="modificar" />
+                            <div class="col-6 col-md-3 col-lg">
+                                <asp:Button ID="BtnModificar" runat="server" CssClass="DisnBotn btn btn-success" Width="100%" OnClick="BtnModificar_Click" OnClientClick="target ='';" Text="modificar" />
                             </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnOT" runat="server" CssClass="btn btn-success Font_btnCrud" Width="100%" OnClick="BtnOT_Click" OnClientClick="target ='';" Text="O.T." />
+                            <div class="col-6 col-md-3 col-lg">
+                                <asp:Button ID="BtnOT" runat="server" CssClass="DisnBotn btn btn-success" Width="100%" OnClick="BtnOT_Click" OnClientClick="target ='';" Text="O.T." />
                             </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnAsentar" runat="server" CssClass="btn btn-success Font_btnCrud" Width="100%" OnClick="BtnAsentar_Click" OnClientClick="target ='';" Text="asentar" />
+                            <div class="col-6 col-md-3 col-lg">
+                                <asp:Button ID="BtnAsentar" runat="server" CssClass="DisnBotn btn btn-success" Width="100%" OnClick="BtnAsentar_Click" OnClientClick="target ='';" Text="asentar" />
                             </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnImprimir" runat="server" CssClass="btn btn-primary Font_btnCrud" Width="100%" OnClick="BtnImprimir_Click" OnClientClick="target ='';" Text="imprimir" />
+                            <div class="col-6 col-md-3 col-lg">
+                                <asp:Button ID="BtnImprimir" runat="server" CssClass="DisnBotn btn btn-primary" Width="100%" OnClick="BtnImprimir_Click" OnClientClick="target ='';" Text="imprimir" />
                             </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnOpenCotiza" runat="server" CssClass="btn btn-primary Font_btnCrud" Width="100%" OnClick="BtnOpenCotiza_Click" OnClientClick="target ='';" Text="cotizacion" />
+                            <div class="col-6 col-md-3 col-lg">
+                                <asp:Button ID="BtnOpenCotiza" runat="server" CssClass="DisnBotn btn btn-primary" Width="100%" OnClick="BtnOpenCotiza_Click" OnClientClick="target ='';" Text="cotizacion" />
                             </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnSolPedInter" runat="server" CssClass="btn btn-success Font_btnCrud" Width="100%" OnClick="BtnSolPedInter_Click" OnClientClick="target ='';" Text="Pedido" />
+                            <div class="col-6 col-md-3 col-lg">
+                                <asp:Button ID="BtnSolPedInter" runat="server" CssClass="DisnBotn btn btn-success" Width="100%" OnClick="BtnSolPedInter_Click" OnClientClick="target ='';" Text="Pedido" />
                             </div>
-                            <div class="col-sm-2">
+                            <div class="col-6 col-md-3 col-lg-2 d-flex align-items-center gap-2">
                                 <asp:Label ID="LblCotizac" runat="server" CssClass="LblEtiquet" Text="Cotizacion" />
-                                <asp:TextBox ID="TxtCotizac" runat="server" CssClass="form-control-sm heightCampo" Width="60%" Enabled="false" />
+                                <asp:TextBox ID="TxtCotizac" runat="server" CssClass="form-control-sm heightCampo flex-grow-1" Width="60%" Enabled="false" />
                             </div>
-                            <div class="col-sm-2">
+                            <div class="col-6 col-md-3 col-lg-2 d-flex align-items-center gap-2">
                                 <asp:Label ID="LblPedido" runat="server" CssClass="LblEtiquet" Text="Pedido" />
-                                <asp:TextBox ID="TxtPedido" runat="server" CssClass="form-control-sm heightCampo" Width="60%" Enabled="false" />
+                                <asp:TextBox ID="TxtPedido" runat="server" CssClass="form-control-sm heightCampo flex-grow-1" Width="60%" Enabled="false" />
                             </div>
                         </div>
-                        <br />
+                    </div>
+                    <br />
+                    <div class="CentrarContenedor DivMarco">
                         <div class="row">
                             <div class="col-sm-2">
                                 <asp:Label ID="LblNumRepa" runat="server" CssClass="LblEtiquet" Text="Nro." />
@@ -352,7 +349,7 @@
                             </div>
                             <div class="col-sm-1">
                                 <asp:Label ID="LblOT" runat="server" CssClass="LblEtiquet" Text="num O.T." />
-                                <asp:TextBox ID="TxtOT" runat="server" CssClass=" heightCampo" Enabled="false" Width="100%" Visible ="false" />
+                                <asp:TextBox ID="TxtOT" runat="server" CssClass=" heightCampo" Enabled="false" Width="100%" Visible="false" />
                                 <asp:TextBox ID="TxtCodigoOT" runat="server" CssClass=" heightCampo" Enabled="false" Width="100%" />
                             </div>
                             <div class="col-sm-1">
@@ -372,7 +369,7 @@
                                 <asp:TextBox ID="TxtPpt" runat="server" CssClass=" heightCampo" Enabled="false" Width="100%" />
                             </div>
                             <div class="col-sm-2">
-                                 <asp:Label ID="LblFactura" runat="server" CssClass="LblEtiquet" Text="factura ref" />
+                                <asp:Label ID="LblFactura" runat="server" CssClass="LblEtiquet" Text="factura ref" />
                                 <asp:TextBox ID="TxtFactura" runat="server" CssClass="form-control-sm heightCampo TextR" MaxLength="50" Width="100%" step="0" onkeypress="return solonumeros(event);" Enabled="false" />
                             </div>
                         </div>
@@ -552,25 +549,28 @@
                     </div>
                 </asp:View>
                 <asp:View ID="Vw1SolPedInter" runat="server">
-                    <h6 class="TextoSuperior">
-                        <asp:Label ID="LblTitSolPedInter" runat="server" Text="Solicitud de Pedido." />
-                    </h6>
-                    <div class="CentrarContenedor  DivMarco">
-                        <asp:ImageButton ID="IbtCerrarSolPedInter" runat="server" ToolTip="Cerrar" CssClass="BtnCerrar" ImageAlign="Right" ImageUrl="~/images/CerrarV1.png" OnClick="IbtCerrarSolPedInter_Click" />
+                    <div class="CentrarContenedor DivMarco">
+                        <h6 class="TextoSuperior">
+                            <asp:Label ID="LblTitSolPedInter" runat="server" Text="Solicitud de Pedido." />
+                            <br />
+                            <asp:ImageButton ID="IbtCerrarSolPedInter" runat="server" ToolTip="Cerrar" CssClass="BtnCerrar" ImageAlign="Right" ImageUrl="~/images/CerrarV1.png" OnClick="IbtCerrarSolPedInter_Click" />
+                        </h6>
+                    </div>
+                    <div class="CentrarGridV3" style="--grid-top: <%= TopGrid %>; --grid-width: <%= AnchoGrid %>; --grid-height: <%= AltoGrid %>;">
                         <asp:GridView ID="GrdSolPedInter" runat="server" AutoGenerateColumns="False" AutoGenerateSelectButton="False" ShowFooter="true"
                             DataKeyNames="IDRepaDetSolPed,IdDetPedido,IdPedido"
-                            CssClass="DiseñoGrid table table-sm SubTituloLicencia" GridLines="Both" AllowPaging="true"
+                            CssClass="DiseñoGrid table table-sm" GridLines="Both" AllowPaging="true"
                             OnRowCommand="GrdSolPedInter_RowCommand" OnRowDeleting="GrdSolPedInter_RowDeleting" OnRowDataBound="GrdSolPedInter_RowDataBound">
                             <Columns>
-                                <asp:TemplateField HeaderText="Pedido" HeaderStyle-Width="15%">
+                                <asp:TemplateField HeaderText="Pedido" HeaderStyle-Width="2%">
                                     <ItemTemplate>
                                         <asp:Label ID="LblCodPedido" Text='<%# Eval("CodPedido") %>' runat="server" />
                                     </ItemTemplate>
                                     <FooterTemplate>
-                                        <asp:DropDownList ID="DdlSolPed" runat="server" Width="100%" Height="28px" AutoPostBack="true" OnTextChanged="DdlSolPed_TextChanged" />
+                                        <asp:DropDownList ID="DdlSolPed" runat="server" Height="28px" AutoPostBack="true" OnTextChanged="DdlSolPed_TextChanged" />
                                     </FooterTemplate>
                                 </asp:TemplateField>
-                                <asp:TemplateField HeaderText="P/N" HeaderStyle-Width="15%">
+                                <asp:TemplateField HeaderText="P/N" ItemStyle-CssClass="AutoColunmGV">
                                     <ItemTemplate>
                                         <asp:Label Text='<%# Eval("PN") %>' runat="server" Width="100%" Enabled="false" />
                                     </ItemTemplate>
@@ -578,7 +578,7 @@
                                         <asp:TextBox ID="TxtPn" runat="server" Width="100%" Enabled="false" />
                                     </FooterTemplate>
                                 </asp:TemplateField>
-                                <asp:TemplateField HeaderText="referencia" HeaderStyle-Width="15%">
+                                <asp:TemplateField HeaderText="referencia" ItemStyle-CssClass="AutoColunmGV">
                                     <ItemTemplate>
                                         <asp:Label Text='<%# Eval("CodReferencia") %>' runat="server" Width="100%" Enabled="false" />
                                     </ItemTemplate>
@@ -586,7 +586,7 @@
                                         <asp:TextBox ID="TxtRef" runat="server" Width="100%" Enabled="false" />
                                     </FooterTemplate>
                                 </asp:TemplateField>
-                                <asp:TemplateField HeaderText="S/N" HeaderStyle-Width="15%">
+                                <asp:TemplateField HeaderText="S/N" ItemStyle-CssClass="AutoColunmGV">
                                     <ItemTemplate>
                                         <asp:Label ID="LblSN" Text='<%# Eval("SN") %>' runat="server" />
                                     </ItemTemplate>
@@ -594,7 +594,7 @@
                                         <asp:TextBox ID="TxtSn" runat="server" Width="100%" Enabled="false" />
                                     </FooterTemplate>
                                 </asp:TemplateField>
-                                <asp:TemplateField HeaderText="descripcion" HeaderStyle-Width="30%">
+                                <asp:TemplateField HeaderText="descripcion" HeaderStyle-Width="2%">
                                     <ItemTemplate>
                                         <asp:Label Text='<%# Eval("Descripcion") %>' runat="server" Width="100%" Enabled="false" />
                                     </ItemTemplate>
@@ -602,15 +602,15 @@
                                         <asp:TextBox ID="TxtDescr" runat="server" Width="100%" Enabled="false" />
                                     </FooterTemplate>
                                 </asp:TemplateField>
-                                <asp:TemplateField HeaderText="cant" HeaderStyle-Width="5%">
+                                <asp:TemplateField HeaderText="cant" ItemStyle-CssClass="AutoColunmGV">
                                     <ItemTemplate>
-                                        <asp:Label Text='<%# Eval("CantidadTotal") %>' runat="server" Width="100%" Enabled="false" />
+                                        <asp:Label Text='<%# Eval("CantidadTotal") %>' runat="server" Enabled="false" />
                                     </ItemTemplate>
                                     <FooterTemplate>
-                                        <asp:TextBox ID="TxtCant" runat="server" Width="100%" Enabled="false" />
+                                        <asp:TextBox ID="TxtCant" runat="server" CssClass="TxtMinAncho" Style="--txt-ancho: 6ch;" Enabled="false" />
                                     </FooterTemplate>
                                 </asp:TemplateField>
-                                <asp:TemplateField FooterStyle-Width="7%">
+                                <asp:TemplateField ItemStyle-CssClass="AutoColunmGV">
                                     <ItemTemplate>
                                         <asp:ImageButton ID="IbtDelete" CssClass="BotonDeleteGrid" ImageUrl="~/images/deleteV3.png" runat="server" CommandName="Delete" ToolTip="Eliminar" OnClientClick="javascript:return confirm('¿Está seguro de querer eliminar el registro seleccionado?', 'Mensaje de sistema')" />
                                     </ItemTemplate>
@@ -632,20 +632,22 @@
                         <h6 class="TextoSuperior">
                             <asp:Label ID="LblTitNewOT" runat="server" Text="Generar Orden de trabajo" />
                         </h6>
-                        <div id="BotonesOT" class="row">
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnOTNew" runat="server" CssClass="btn btn-success Font_btnCrud" Width="100%" OnClick="BtnOTNew_Click" OnClientClick="target ='';" Text="nuevo" />
-                            </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnOpenOT" runat="server" CssClass="btn btn-success Font_btnCrud" Width="100%" OnClick="BtnOpenOT_Click" OnClientClick="target ='';" Text="o.t." />
-                            </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnOTCerrar" runat="server" CssClass="btn btn-primary Font_btnCrud" Width="100%" OnClick="BtnOTCerrar_Click" OnClientClick="target ='';" Text="cerrar" />
-                            </div>
-                            <div class="col-sm-2">
-                                <asp:Label ID="LblOtNumOT" runat="server" CssClass="LblEtiquet" Text="O.T." />
-                                <asp:TextBox ID="TxtOtNumOT" runat="server" CssClass="form-control-sm heightCampo" Enabled="false" Width="60%" Height="30px" Visible ="false" />
-                                <asp:TextBox ID="TxtOtCodigoOT" runat="server" CssClass="form-control-sm heightCampo" Enabled="false" Width="60%" Height="30px" />
+                        <div id="BotonesOT" class="container-fluid px-2">
+                            <div id="BotonOT" class="row justify-content-center  DisnFila mt-2" style="--tam-btn: 10px; --alt-btn: 24px; --pad-btn: 2px;">
+                                <div class="col-6 col-md-3 col-lg-1">
+                                    <asp:Button ID="BtnOTNew" runat="server" CssClass="DisnBotn btn btn-success" Width="100%" OnClick="BtnOTNew_Click" OnClientClick="target ='';" Text="nuevo" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg-1">
+                                    <asp:Button ID="BtnOpenOT" runat="server" CssClass="DisnBotn btn btn-success" Width="100%" OnClick="BtnOpenOT_Click" OnClientClick="target ='';" Text="o.t." />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg-1">
+                                    <asp:Button ID="BtnOTCerrar" runat="server" CssClass="DisnBotn btn btn-primary" Width="100%" OnClick="BtnOTCerrar_Click" OnClientClick="target ='';" Text="cerrar" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg-2 d-flex align-items-center gap-2">
+                                    <asp:Label ID="LblOtNumOT" runat="server" CssClass="LblEtiquet" Text="O.T." />
+                                    <asp:TextBox ID="TxtOtNumOT" runat="server" CssClass="form-control-sm heightCampo  flex-grow-1" Enabled="false" Width="60%" Height="30px" Visible="false" />
+                                    <asp:TextBox ID="TxtOtCodigoOT" runat="server" CssClass="form-control-sm heightCampo  flex-grow-1" Enabled="false" Width="60%" Height="30px" />
+                                </div>
                             </div>
                         </div>
                         <br />
@@ -695,8 +697,8 @@
                     <h6 class="TextoSuperior">
                         <asp:Label ID="LblTitImpresion" runat="server" Text="Impresión" />
                     </h6>
-                    <%-- <asp:Button ID="BtnImprPpal" runat="server" CssClass="btn btn-primary Font_btnCrud" Width="5%" OnClick="BtnImprPpal_Click" Text="Principal" />
-                    <asp:Button ID="BtnImprDet" runat="server" CssClass="btn btn-primary Font_btnCrud" Width="5%" OnClick="BtnImprDet_Click" Text="Detalle" />--%>
+                    <%-- <asp:Button ID="BtnImprPpal" runat="server" CssClass="btn btn-primary" Width="5%" OnClick="BtnImprPpal_Click" Text="Principal" />
+                    <asp:Button ID="BtnImprDet" runat="server" CssClass="btn btn-primary" Width="5%" OnClick="BtnImprDet_Click" Text="Detalle" />--%>
                     <asp:ImageButton ID="IbtCerrarImpr" runat="server" ToolTip="Cerrar" CssClass="BtnCerrar" ImageAlign="Right" ImageUrl="~/images/CerrarV1.png" OnClick="IbtCerrarImpr_Click" />
                     <br />
                     <RpVw:ReportViewer ID="RpVwAll" runat="server" Width="98%" />

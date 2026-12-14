@@ -95,22 +95,24 @@
                     <br />
                     <br />
                     <div class="CentrarContenedor DivMarco">
-                        <div class="row">
-                            <div class="col-sm-1">
-                                <asp:Label ID="LblCodUsu" runat="server" CssClass="LblEtiquet" Text="CodUsu" />
-                                <asp:TextBox ID="TxtCodUsu" runat="server" CssClass="form-control heightCampo" Enabled="false" Width="100%" />
-                            </div>
-                            <div class="col-sm-4">
-                                <asp:Label ID="LblBusqPers" runat="server" CssClass="LblEtiquet" Text=" Consultar Persona" />
-                                <asp:DropDownList ID="DdlBusqPers" runat="server" CssClass="heightCampo" Width="100%" OnTextChanged="DdlBusqPers_TextChanged" AutoPostBack="true" />
-                            </div>
-                            <div class="col-sm-4">
-                                <asp:Label ID="LblEmsa" runat="server" CssClass="LblEtiquet" Text=" Empresa" />
-                                <asp:DropDownList ID="DdlEmsa" runat="server" CssClass="heightCampo" Width="100%" Enabled="false" />
-                            </div>
-                            <div class="col-sm-2">
-                                <br />
-                                <asp:CheckBox ID="CkbActivo" runat="server" CssClass="LblEtiquet" Text="Activo" Enabled="false" Font-Size="17px" />
+                        <div id="Busqueda" class="container-fluid px-2">
+                            <div id="CodUsuario" class="row DisnFila mt-2" style="--tam-btn: 10px; --alt-btn: 24px; --pad-btn: 2px;">
+                                <div class="col-6 col-md-3 col-lg-2 ConLabel">
+                                    <asp:Label ID="LblCodUsu" runat="server" CssClass="LblEtiquet" Text="CodUsu" />
+                                    <asp:TextBox ID="TxtCodUsu" runat="server" CssClass="form-control heightCampo" Enabled="false" Width="100%" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg-4 ConLabel">
+                                    <asp:Label ID="LblBusqPers" runat="server" CssClass="LblEtiquet" Text=" Consultar Persona" />
+                                    <asp:DropDownList ID="DdlBusqPers" runat="server" CssClass="form-control heightCampo" Width="100%" OnTextChanged="DdlBusqPers_TextChanged" AutoPostBack="true" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg-4 ConLabel">
+                                    <asp:Label ID="LblEmsa" runat="server" CssClass="LblEtiquet" Text=" Empresa" />
+                                    <asp:DropDownList ID="DdlEmsa" runat="server" CssClass="heightCampo" Width="100%" Enabled="false" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg-2 ConLabel">
+                                    <br />
+                                    <asp:CheckBox ID="CkbActivo" runat="server" CssClass="LblEtiquet" Text="Activo" Enabled="false" Font-Size="17px" />
+                                </div>
                             </div>
                         </div>
                         <div class="row">
@@ -168,18 +170,20 @@
                             </div>
                         </div>
                         <br />
-                        <div class="row">
-                            <div class="col-sm-2">
-                                <asp:Button ID="BtnIngresar" runat="server" CssClass="btn btn-success botones" Width="100%" OnClick="BtnIngresar_Click" Text="nuevo" />
-                            </div>
-                            <div class="col-sm-2">
-                                <asp:Button ID="BtnModificar" runat="server" CssClass="btn btn-success botones" Width="100%" OnClick="BtnModificar_Click" Text="modificar" />
-                            </div>
-                            <div class="col-sm-2">
-                                <asp:Button ID="BtnAsigUsu" runat="server" CssClass="btn btn-primary" Width="100%" OnClick="BtnAsigUsu_Click" Text="Asignar usuario" />
-                            </div>
-                            <div class="col-sm-2">
-                                <asp:Button ID="BtnExportar" runat="server" CssClass="btn btn-primary" Width="100%" OnClick="BtnExportar_Click" Text="Exportar" />
+                        <div id="Botones" class="container-fluid px-2">
+                            <div class="row DisnFila mt-2" style="--tam-btn: 11px; --alt-btn: 24px; --pad-btn: 2px;">
+                                <div class="col-6 col-md-3 col-lg-2">
+                                    <asp:Button ID="BtnIngresar" runat="server" CssClass="DisnBotn btn btn-success" Width="100%" OnClick="BtnIngresar_Click" Text="nuevo" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg-2">
+                                    <asp:Button ID="BtnModificar" runat="server" CssClass="DisnBotn btn btn-success" Width="100%" OnClick="BtnModificar_Click" Text="modificar" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg-2">
+                                    <asp:Button ID="BtnAsigUsu" runat="server" CssClass="DisnBotn btn btn-primary" Width="100%" OnClick="BtnAsigUsu_Click" Text="Asignar usuario" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg-2">
+                                    <asp:Button ID="BtnExportar" runat="server" CssClass="DisnBotn btn btn-primary" Width="100%" OnClick="BtnExportar_Click" Text="Exportar" />
+                                </div>
                             </div>
                         </div>
                         <br />
@@ -187,101 +191,103 @@
                             <div class="col-sm-7">
                                 <h6 class="TextoSuperior">
                                     <asp:Label ID="LblTitLicencias" runat="server" Text="Licencias" /></h6>
-                                <asp:GridView ID="GrdLicencias" runat="server" AutoGenerateColumns="False" AutoGenerateSelectButton="False" ShowFooter="true" DataKeyNames="IdLicenciaxPer"
-                                    CssClass="DiseñoGrid table-sm" GridLines="Both" Width="100%" AllowPaging="true" PageSize="8"
-                                    OnRowCommand="GrdLicencias_RowCommand" OnRowEditing="GrdLicencias_RowEditing" OnRowUpdating="GrdLicencias_RowUpdating"
-                                    OnRowCancelingEdit="GrdLicencias_RowCancelingEdit" OnRowDeleting="GrdLicencias_RowDeleting" OnRowDataBound="GrdLicencias_RowDataBound"
-                                    OnPageIndexChanging="GrdLicencias_PageIndexChanging">
-                                    <Columns>
-                                        <asp:TemplateField HeaderText="Activo">
-                                            <ItemTemplate>
-                                                <asp:CheckBox ID="CkbActivoP" Checked='<%# Eval("Activo").ToString()=="1" ? true : false %>' runat="server" Enabled="false" />
-                                            </ItemTemplate>
-                                            <EditItemTemplate>
-                                                <asp:CheckBox ID="CkbActivo" Checked='<%# Eval("Activo").ToString()=="1" ? true : false %>' runat="server" />
-                                            </EditItemTemplate>
-                                            <FooterTemplate>
-                                                <asp:CheckBox ID="CkbActivoPP" runat="server" Checked="true" Enabled="false" />
-                                            </FooterTemplate>
-                                        </asp:TemplateField>
-                                        <asp:TemplateField HeaderText="Licencia" HeaderStyle-Width="13%">
-                                            <ItemTemplate>
-                                                <asp:Label ID="LblLicenRF" Text='<%# Eval("CodLicencia") %>' runat="server" />
-                                            </ItemTemplate>
-                                            <EditItemTemplate>
-                                                <asp:Label ID="LblLicen" Text='<%# Eval("CodLicencia") %>' runat="server" />
-                                                <%-- <asp:TextBox ID="TxtLicenRF" Text='<%# Eval("CodIdLicencia") %>' runat="server" Width="100%" Enabled="false" />--%>
-                                            </EditItemTemplate>
-                                            <FooterTemplate>
-                                                <asp:DropDownList ID="DdlLicenRFPP" runat="server" Width="100%" Height="28px" />
-                                            </FooterTemplate>
-                                        </asp:TemplateField>
-                                        <asp:TemplateField HeaderText="Numero" HeaderStyle-Width="13%">
-                                            <ItemTemplate>
-                                                <asp:Label ID="LblNum" Text='<%# Eval("Numero") %>' runat="server" Width="100%" TextMode="Number" />
-                                            </ItemTemplate>
-                                            <EditItemTemplate>
-                                                <asp:TextBox ID="TxtNum" Text='<%# Eval("Numero") %>' runat="server" Width="100%" TextMode="Number" onkeypress="return solonumeros(event);" />
-                                            </EditItemTemplate>
-                                            <FooterTemplate>
-                                                <asp:TextBox ID="TxtNumPP" runat="server" Width="100%" Text="0" TextMode="Number" step="0.01" onkeypress="return solonumeros(event);" />
-                                            </FooterTemplate>
-                                        </asp:TemplateField>
-                                        <asp:TemplateField HeaderText="Fecha Vence" HeaderStyle-Width="15%">
-                                            <ItemTemplate>
-                                                <asp:Label ID="LblFecVen" Text='<%# Eval("FechaExp") %>' runat="server" Width="100%" />
-                                            </ItemTemplate>
-                                            <EditItemTemplate>
-                                                <asp:TextBox ID="TxtFecVen" Text='<%# Eval("FechaExpedicion") %>' runat="server" Width="100%" onkeypress="return Fecha(event);" TextMode="Date" />
-                                            </EditItemTemplate>
-                                            <FooterTemplate>
-                                                <asp:TextBox ID="TxtFecVenPP" runat="server" Width="100%" onkeypress="return Fecha(event);" TextMode="Date" />
-                                            </FooterTemplate>
-                                        </asp:TemplateField>
-                                        <asp:TemplateField HeaderText="Modelo" HeaderStyle-Width="18%">
-                                            <ItemTemplate>
-                                                <asp:Label Text='<%# Eval("ModeloLP") %>' runat="server" Width="100%" />
-                                            </ItemTemplate>
-                                            <EditItemTemplate>
-                                                <asp:TextBox ID="TxtMod" Text='<%# Eval("ModeloLP") %>' runat="server" MaxLength="15" Width="100%" />
-                                            </EditItemTemplate>
-                                            <FooterTemplate>
-                                                <asp:TextBox ID="TxtModPP" runat="server" MaxLength="15" Width="100%" />
-                                            </FooterTemplate>
-                                        </asp:TemplateField>
-                                        <asp:TemplateField HeaderText="Especialidad" HeaderStyle-Width="30%">
-                                            <ItemTemplate>
-                                                <asp:Label Text='<%# Eval("EspecialidadLP") %>' runat="server" Width="100%" />
-                                            </ItemTemplate>
-                                            <EditItemTemplate>
-                                                <asp:TextBox ID="TxtEspec" Text='<%# Eval("EspecialidadLP") %>' runat="server" MaxLength="70" Width="100%" />
-                                            </EditItemTemplate>
-                                            <FooterTemplate>
-                                                <asp:TextBox ID="TxtEspecPP" runat="server" MaxLength="70" Width="100%" />
-                                            </FooterTemplate>
-                                        </asp:TemplateField>
-                                        <asp:TemplateField FooterStyle-Width="10%">
-                                            <ItemTemplate>
-                                                <asp:ImageButton ID="IbtEdit" CssClass="BotonEditGrid" ImageUrl="~/images/Edit.png" runat="server" CommandName="Edit" ToolTip="Editar" />
-                                                <asp:ImageButton ID="IbtDelete" CssClass="BotonDeleteGrid" ImageUrl="~/images/deleteV3.png" runat="server" CommandName="Delete" ToolTip="Eliminar" OnClientClick="javascript:return confirm('¿Está seguro de querer eliminar el registro seleccionado?', 'Mensaje de sistema')" />
-                                            </ItemTemplate>
-                                            <EditItemTemplate>
-                                                <asp:ImageButton ID="IbtUpdate" CssClass="BotonUpdateGrid" ImageUrl="~/images/Save.png" runat="server" CommandName="Update" ToolTip="Actualizar" />
-                                                <asp:ImageButton ID="IbtCancel" CssClass="BotonCancelGrid" ImageUrl="~/images/Cancel.png" runat="server" CommandName="Cancel" ToolTip="Cancelar" />
-                                            </EditItemTemplate>
-                                            <FooterTemplate>
-                                                <asp:ImageButton ID="IbtAddNew" CssClass="BotonNewGrid" ImageUrl="~/images/AddNew.png" runat="server" CommandName="AddNew" ToolTip="Nuevo" />
-                                            </FooterTemplate>
-                                        </asp:TemplateField>
-                                    </Columns>
-                                    <FooterStyle CssClass="GridFooterStyle" />
-                                    <HeaderStyle CssClass="GridCabecera" />
-                                    <RowStyle CssClass="GridRowStyle" />
-                                    <AlternatingRowStyle CssClass="GridFilasIntercaladas" />
-                                    <PagerSettings Mode="NumericFirstLast" PageButtonCount="8" />
-                                </asp:GridView>
+                                <div class="CentrarGridV3" style="--grid-top: <%= TopGrid %>; --grid-width: <%= AnchoGrid %>; --grid-height: <%= AltoGrid %>;">
+                                    <asp:GridView ID="GrdLicencias" runat="server" AutoGenerateColumns="False" AutoGenerateSelectButton="False" ShowFooter="true" DataKeyNames="IdLicenciaxPer"
+                                        CssClass="DiseñoGrid table-sm" GridLines="Both" Width="100%" AllowPaging="true" PageSize="8"
+                                        OnRowCommand="GrdLicencias_RowCommand" OnRowEditing="GrdLicencias_RowEditing" OnRowUpdating="GrdLicencias_RowUpdating"
+                                        OnRowCancelingEdit="GrdLicencias_RowCancelingEdit" OnRowDeleting="GrdLicencias_RowDeleting" OnRowDataBound="GrdLicencias_RowDataBound"
+                                        OnPageIndexChanging="GrdLicencias_PageIndexChanging">
+                                        <Columns>
+                                            <asp:TemplateField HeaderText="Activo" ItemStyle-CssClass="AutoColunmGV">
+                                                <ItemTemplate>
+                                                    <asp:CheckBox ID="CkbActivoP" Checked='<%# Eval("Activo").ToString()=="1" ? true : false %>' runat="server" Enabled="false" />
+                                                </ItemTemplate>
+                                                <EditItemTemplate>
+                                                    <asp:CheckBox ID="CkbActivo" Checked='<%# Eval("Activo").ToString()=="1" ? true : false %>' runat="server" />
+                                                </EditItemTemplate>
+                                                <FooterTemplate>
+                                                    <asp:CheckBox ID="CkbActivoPP" runat="server" Checked="true" Enabled="false" />
+                                                </FooterTemplate>
+                                            </asp:TemplateField>
+                                            <asp:TemplateField HeaderText="Licencia" HeaderStyle-Width="13%">
+                                                <ItemTemplate>
+                                                    <asp:Label ID="LblLicenRF" Text='<%# Eval("CodLicencia") %>' runat="server" />
+                                                </ItemTemplate>
+                                                <EditItemTemplate>
+                                                    <asp:Label ID="LblLicen" Text='<%# Eval("CodLicencia") %>' runat="server" />
+                                                    <%-- <asp:TextBox ID="TxtLicenRF" Text='<%# Eval("CodIdLicencia") %>' runat="server" Width="100%" Enabled="false" />--%>
+                                                </EditItemTemplate>
+                                                <FooterTemplate>
+                                                    <asp:DropDownList ID="DdlLicenRFPP" runat="server" Width="100%" Height="28px" />
+                                                </FooterTemplate>
+                                            </asp:TemplateField>
+                                            <asp:TemplateField HeaderText="Numero" ItemStyle-CssClass="AutoColunmGV">
+                                                <ItemTemplate>
+                                                    <asp:Label ID="LblNum" Text='<%# Eval("Numero") %>' runat="server" Width="100%" TextMode="Number" />
+                                                </ItemTemplate>
+                                                <EditItemTemplate>
+                                                    <asp:TextBox ID="TxtNum" Text='<%# Eval("Numero") %>' runat="server" Width="100%" TextMode="Number" onkeypress="return solonumeros(event);" />
+                                                </EditItemTemplate>
+                                                <FooterTemplate>
+                                                    <asp:TextBox ID="TxtNumPP" runat="server" Width="100%" Text="0" TextMode="Number" step="0.01" onkeypress="return solonumeros(event);" />
+                                                </FooterTemplate>
+                                            </asp:TemplateField>
+                                            <asp:TemplateField HeaderText="Fecha Vence" ItemStyle-CssClass="AutoColunmGV">
+                                                <ItemTemplate>
+                                                    <asp:Label ID="LblFecVen" Text='<%# Eval("FechaExp") %>' runat="server" Width="100%" />
+                                                </ItemTemplate>
+                                                <EditItemTemplate>
+                                                    <asp:TextBox ID="TxtFecVen" Text='<%# Eval("FechaExpedicion") %>' runat="server" Width="100%" onkeypress="return Fecha(event);" TextMode="Date" />
+                                                </EditItemTemplate>
+                                                <FooterTemplate>
+                                                    <asp:TextBox ID="TxtFecVenPP" runat="server" Width="100%" onkeypress="return Fecha(event);" TextMode="Date" />
+                                                </FooterTemplate>
+                                            </asp:TemplateField>
+                                            <asp:TemplateField HeaderText="Modelo" HeaderStyle-Width="18%">
+                                                <ItemTemplate>
+                                                    <asp:Label Text='<%# Eval("ModeloLP") %>' runat="server" Width="100%" />
+                                                </ItemTemplate>
+                                                <EditItemTemplate>
+                                                    <asp:TextBox ID="TxtMod" Text='<%# Eval("ModeloLP") %>' runat="server" MaxLength="15" Width="100%" />
+                                                </EditItemTemplate>
+                                                <FooterTemplate>
+                                                    <asp:TextBox ID="TxtModPP" runat="server" MaxLength="15" Width="100%" />
+                                                </FooterTemplate>
+                                            </asp:TemplateField>
+                                            <asp:TemplateField HeaderText="Especialidad" HeaderStyle-Width="30%">
+                                                <ItemTemplate>
+                                                    <asp:Label Text='<%# Eval("EspecialidadLP") %>' runat="server" Width="100%" />
+                                                </ItemTemplate>
+                                                <EditItemTemplate>
+                                                    <asp:TextBox ID="TxtEspec" Text='<%# Eval("EspecialidadLP") %>' runat="server" MaxLength="70" Width="100%" />
+                                                </EditItemTemplate>
+                                                <FooterTemplate>
+                                                    <asp:TextBox ID="TxtEspecPP" runat="server" MaxLength="70" Width="100%" />
+                                                </FooterTemplate>
+                                            </asp:TemplateField>
+                                            <asp:TemplateField ItemStyle-CssClass="AutoColunmGV">
+                                                <ItemTemplate>
+                                                    <asp:ImageButton ID="IbtEdit" CssClass="BotonEditGrid" ImageUrl="~/images/Edit.png" runat="server" CommandName="Edit" ToolTip="Editar" />
+                                                    <asp:ImageButton ID="IbtDelete" CssClass="BotonDeleteGrid" ImageUrl="~/images/deleteV3.png" runat="server" CommandName="Delete" ToolTip="Eliminar" OnClientClick="javascript:return confirm('¿Está seguro de querer eliminar el registro seleccionado?', 'Mensaje de sistema')" />
+                                                </ItemTemplate>
+                                                <EditItemTemplate>
+                                                    <asp:ImageButton ID="IbtUpdate" CssClass="BotonUpdateGrid" ImageUrl="~/images/Save.png" runat="server" CommandName="Update" ToolTip="Actualizar" />
+                                                    <asp:ImageButton ID="IbtCancel" CssClass="BotonCancelGrid" ImageUrl="~/images/Cancel.png" runat="server" CommandName="Cancel" ToolTip="Cancelar" />
+                                                </EditItemTemplate>
+                                                <FooterTemplate>
+                                                    <asp:ImageButton ID="IbtAddNew" CssClass="BotonNewGrid" ImageUrl="~/images/AddNew.png" runat="server" CommandName="AddNew" ToolTip="Nuevo" />
+                                                </FooterTemplate>
+                                            </asp:TemplateField>
+                                        </Columns>
+                                        <FooterStyle CssClass="GridFooterStyle" />
+                                        <HeaderStyle CssClass="GridCabecera" />
+                                        <RowStyle CssClass="GridRowStyle" />
+                                        <AlternatingRowStyle CssClass="GridFilasIntercaladas" />
+                                        <PagerSettings Mode="NumericFirstLast" PageButtonCount="8" />
+                                    </asp:GridView>
+                                </div>
                             </div>
-                           <%-- <div class="col-sm-5">
+                            <%-- <div class="col-sm-5">
                                 <h6 class="TextoSuperior">
                                     <asp:Label ID="LblTitCurso" runat="server" Text="Cursos" /></h6>
                                 <asp:GridView ID="GrdCursos" runat="server" AutoGenerateColumns="False" AutoGenerateSelectButton="False" ShowFooter="true" DataKeyNames="IdOperacionCursoXPer"

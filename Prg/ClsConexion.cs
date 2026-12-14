@@ -22,7 +22,7 @@ namespace _77NeoWeb.prg
         {
             this.VblConexion = "";
             Produccion = "Y";//N = para trabajar en el desarrollo | Y  =aplica para Producción
-            S_Sv = "23.102.100.143"; //23.102.100.143|20.1.170.14
+            S_Sv = "20.1.170.14"; // 20.1.170.14 | 23.102.100.143 servidor viejo |
             S_BD = "DbConfigWeb";
             S_Us = "sa";
             S_Ps = "Medellin2021**";
@@ -53,7 +53,7 @@ namespace _77NeoWeb.prg
                     SqlDataAdapter SDa = new SqlDataAdapter(sentencia, cnn);
                     SDa.Fill(ds, "Datos");
                 }
-                catch (SqlException)
+                catch (SqlException ex)
                 {
                     return null;
                 }
@@ -392,14 +392,24 @@ namespace _77NeoWeb.prg
                 return false;
             }
         }
+        private void Alerta(string mensaje)
+        {
+            Page page = HttpContext.Current?.CurrentHandler as Page;
+            if (page == null) return;
+
+            string msg = HttpUtility.JavaScriptStringEncode(mensaje);
+            ScriptManager.RegisterStartupScript(
+                page, page.GetType(), Guid.NewGuid().ToString(),
+                $"alert('{msg}');", true);
+        }
         //************************************** CONEXION TEMPORAL **************************************
-        public string GetUsr() { return "00000154"; }//00000082 Cirrus| 00000154 OPE | 00000157 OM-154 | 00000129 | 00000110
-        public int GetIdCia() { return 24; }// 1 TwoGoWo |21 Demp | 12 ADA | 20 HCT | 3 Alca | 24 MoonF Oper | 25 MoonFl Oma|26 MOONF
+        public string GetUsr() { return "00000157"; }//00000082 Cirrus| 00000154 OPE | 00000157 OM-154 | 00000129 | 00000110
+        public int GetIdCia() { return 25; }// 1 TwoGoWo |21 Demp | 12 ADA | 20 HCT | 3 Alca | 24 MoonF Oper | 25 MoonFl Oma|26 MOONF
         public string GetMonedLcl() { return "COP"; }//  "COP|USD"
         public int GetFormatFecha() { return 103; }// 103 formato europeo dd/MM/yyyy | 101 formato EEUU MM/dd/yyyyy
-        public string GetNit() { return "242424242-7"; } // 901338233-1 TwoGoWo-cirrus | P93000086218 - ALCA || 242424242-7  Opera  |2525252525-5 OMA|901463209-7 MOONF
-        public string GetBD() { return "DbNeoDempV2"; }// DbNeoDemp2016||DbNeoDempV2 |DbNeoAda | DbNeoHCT ||| BDNeoW  ||
-        public string GetSvr() { return @"23.102.100.143"; }// 77NEO01|| 23.102.100.143 || 20.1.170.14
+        public string GetNit() { return "2525252525-5"; } // 901338233-1 TwoGoWo-cirrus | P93000086218 - ALCA || 242424242-7  Opera  |2525252525-5 OMA|901463209-7 MOONF
+        public string GetBD() { return "DbNeoWDllo"; }//  DbNeoWDllo | BDNeoW |
+        public string GetSvr() { return @"20.1.170.14"; }// 77NEO01 | 20.1.170.14
         public string GetUsSvr() { return "sa"; }//  "sa"
         public string GetPas() { return "Medellin2021**"; }// admindemp|| Medellin2021**
         public string GetIdm()
@@ -414,6 +424,10 @@ namespace _77NeoWeb.prg
                 LtxtSql = string.Format("EXEC IdiomaALL {0}", DSIdm.Tables["Idioma"].Rows[0]["Idioma"].ToString().Trim());
                 IdiomaAll = DTIdioma(LtxtSql);
                 System.Web.HttpContext.Current.Session["TblIdmGrl"] = IdiomaAll;
+            }
+            if (!ControlSesiones.Registrar(Convert.ToString(GetIdCia()), GetUsr(), 99))
+            {
+                Alerta("Supera el numero de usuarios ");
             }
             return DSIdm.Tables["Idioma"].Rows[0]["Idioma"].ToString().Trim();
         }

@@ -17,7 +17,7 @@
 .LblEtiquet {
     color: cadetblue;
     font-size: 80%;
-}
+    margin-right: 8px;}
 
 .TituloDos {
     background-color: cadetblue; /*bg-info text-center*/
