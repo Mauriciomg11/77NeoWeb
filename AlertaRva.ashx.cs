@@ -62,8 +62,7 @@ namespace _77NeoWeb
         private List<AlertaItem> ObtenerAlertas(string usuario, string idCia)
         {
             var lista = new List<AlertaItem>();
-            const string sql = @"SELECT AU.IdAlerta, A.Frm, A.RutaFrm  FROM TblAlertaUsuario AU INNER JOIN TblAlertas A ON A.IdAlerta = AU.IdAlerta
-                                    WHERE AU.CodUsuario = @Us AND AU.IdConfigCia = @IdCia";
+            const string sql = @"EXEC SP_ConfiguracionV2_ 24, @Us,'','','','',0,0,0,@IdCia,'01-01-1','02-01-1','01-01-1'";
 
             // Instancia local: con IsReusable = true la instancia se comparte entre hilos            
             Cnx.SelecBD();

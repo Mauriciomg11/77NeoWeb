@@ -26,6 +26,7 @@ namespace _77NeoWeb
         protected void Session_Start(object sender, EventArgs e)
         {
             /*
+            10.02.05.46 | 15/12/2026 | FrmAcceso se agrega mensaje si un usuario ya tiene una sesion activa
             10.02.05.45 | 14/12/2026 | FrmAcceso se agrega mensaje cuando se supera el numero de usaurios permitidos
             10.02.05.44 | 10/12/2026 | FrmInicio Se implementa el codigo cuando inicie el sistema abra las alertas que se ejecuta solo al iniciar el sistema | MasterTransac el modal ModalAlertNewRva abrira cada 1 automaticamente en cualquier formulario por medio del archivo AlertaRva.ashx | Control numero usuarios
             10.02.05.43 | 22/11/2026 | FrmOrdenCompra el valor IVA debe ser Double y no int, porque sale error al asignar una SP a la nueva compra
@@ -54,7 +55,7 @@ namespace _77NeoWeb
             10.02.05.21 | 04/02/2025 | corrección formularios Incoming y Movimientos Almacen, no se visualizaba el detalle
             10.02.05.21 | 28/01/2025 | implementacion Menu
              */
-            Session["77Version"] = "10.02.05.45";
+            Session["77Version"] = "10.02.05.46";
             Session["77Act"] = "1";
             Session["$VR"] = "";
             Session["Nit77Cia"] = ""; // Nita cia 811035879-1

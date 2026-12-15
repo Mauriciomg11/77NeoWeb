@@ -13,6 +13,12 @@ public static class ControlSesiones
 
     public static bool Registrar(string empresaId, string usuarioId, int NumUsu)
     {
+        string S_Msj;
+        return Registrar(empresaId, usuarioId, NumUsu, out S_Msj);
+    }
+
+    public static bool Registrar(string empresaId, string usuarioId, int NumUsu, out string S_Msj)
+    {
         ClsConexion Cnx = new ClsConexion();
         Cnx.SelecBD();
         var ctx = HttpContext.Current;
@@ -27,16 +33,18 @@ public static class ControlSesiones
             cmd.Parameters.AddWithValue("@MaxUsuarios", NumUsu);
             cmd.Parameters.AddWithValue("@TimeoutMin", TimeoutMin);
             var p = new SqlParameter("@Permitido", SqlDbType.Bit) { Direction = ParameterDirection.Output };
+            var pMsg = new SqlParameter("@CodMsj", SqlDbType.NVarChar, 200) { Direction = ParameterDirection.Output };
             cmd.Parameters.Add(p);
-
+            cmd.Parameters.Add(pMsg);
             cn.Open();
             cmd.ExecuteNonQuery();
-            bool ok = (bool)p.Value;
+            //bool ok = (bool)p.Value;
+            bool ok = p.Value != DBNull.Value && (bool)p.Value;
+            S_Msj = pMsg.Value == DBNull.Value ? null : (string)pMsg.Value;
             if (ok) ctx.Session["UltimoTouch"] = DateTime.UtcNow;
             return ok;
         }
     }
-
     // Devuelve false si la sesión ya no existe en la BD (expirada o expulsada)
     public static bool Tocar()
     {

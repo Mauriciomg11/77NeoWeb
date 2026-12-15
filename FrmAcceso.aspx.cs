@@ -119,9 +119,10 @@ namespace _77NeoWeb
 
                         string empresaId = DdlBD.SelectedValue.Trim();
                         int Nu = Convert.ToInt32(ViewState["NU"]);
-                        if (!ControlSesiones.Registrar(empresaId, codUsuario, Nu))
+                        string S_Msj;
+                        if (!ControlSesiones.Registrar(empresaId, codUsuario, Nu, out S_Msj))
                         {
-                            DataRow[] rLim = Idioma.Select("Objeto= 'MensAcc05'");
+                            DataRow[] rLim = Idioma.Select("Objeto= '"+ S_Msj+"'");
                             foreach (DataRow row in rLim)
                             {
                                 // ClientScript.RegisterStartupScript(this.GetType(), "alert", "alert('" + row["Texto"].ToString() + "')", true);

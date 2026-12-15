@@ -8,11 +8,6 @@
             font-size: 12px;
         }
 
-        .Font_btnCrud {
-            font-size: 12px;
-            font-stretch: condensed;
-        }
-
         .CentrarBusq {
             position: absolute;
             left: 50%;
@@ -25,15 +20,6 @@
 
         .TextR {
             text-align: right;
-        }
-
-        .CentrarExportar {
-            position: absolute;
-            left: 50%;
-            width: 40%;
-            margin-left: -20%;
-            height: 15%;
-            padding: 5px;
         }
     </style>
 </asp:Content>
@@ -78,7 +64,7 @@
             $('#<%=DdlLugarEntrg.ClientID%>').chosen();
             $('#<%=DdlMedioCot.ClientID%>').chosen();
             $('[id *=DdlPN]').chosen();
-           /* $('[id *=DdlUM]').chosen();*/
+            /* $('[id *=DdlUM]').chosen();*/
         }
         function ShowPopup() {
             $('#ModalBusqSP').modal('show');
@@ -214,37 +200,42 @@
                             </div>
                         </div>
                     </div>
-                    <div class="CentrarContenedor">
-                        <div id="Botones" class="row">
-                            <div class="col-sm-4">
-                                <asp:Button ID="BtnCompra" runat="server" CssClass="btn btn-outline-primary Font_btnCrud" OnClick="BtnCompra_Click" Width="32%" Font-Size="13px" Font-Bold="true" Text="compra" />
-                                <asp:Button ID="BtnRepa" runat="server" CssClass="btn btn-outline-primary Font_btnCrud" OnClick="BtnRepa_Click" Width="32%" Font-Size="13px" Font-Bold="true" Text="reparacion" />
-                                <asp:Button ID="BtnInterc" runat="server" CssClass="btn btn-outline-primary Font_btnCrud" OnClick="BtnInterc_Click" Width="32%" Font-Size="13px" Font-Bold="true" Text="intercambio" />
+                    <div id="Botones" class="container-fluid px-2">
+                        <div id="Boton" class="row DisnFila mt-2" style="--tam-btn: 10px; --alt-btn: 24px; --pad-btn: 2px;">
+                            <div class="col-6 col-md-3 col-lg-2">
+                                <asp:Button ID="BtnCompra" runat="server" CssClass="DisnBotn btn btn-outline-primary" OnClick="BtnCompra_Click" Font-Size="13px" Font-Bold="true" Text="compra" />
                             </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnConsultar" runat="server" CssClass="btn btn-primary Font_btnCrud" Width="100%" OnClick="BtnConsultar_Click" OnClientClick="target ='';" Text="consultar" />
+                            <div class="col-6 col-md-3 col-lg-2">
+                                <asp:Button ID="BtnRepa" runat="server" CssClass="DisnBotn btn btn-outline-primary" OnClick="BtnRepa_Click" Font-Size="13px" Font-Bold="true" Text="reparacion" />
                             </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnIngresar" runat="server" CssClass="btn btn-success Font_btnCrud" Width="100%" OnClick="BtnIngresar_Click" OnClientClick="target ='';" Text="nuevo" />
+                            <div class="col-6 col-md-3 col-lg-2">
+                                <asp:Button ID="BtnInterc" runat="server" CssClass="DisnBotn btn btn-outline-primary" OnClick="BtnInterc_Click" Font-Size="13px" Font-Bold="true" Text="intercambio" />
                             </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnModificar" runat="server" CssClass="btn btn-success Font_btnCrud" Width="100%" OnClick="BtnModificar_Click" OnClientClick="target ='';" Text="modificar" />
+                            <div class="col-6 col-md-3 col-lg">
+                                <asp:Button ID="BtnConsultar" runat="server" CssClass="DisnBotn btn btn-primary" Width="100%" OnClick="BtnConsultar_Click" OnClientClick="target ='';" Text="consultar" />
                             </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnCargaMaxiva" runat="server" CssClass="btn btn-success Font_btnCrud" OnClick="BtnCargaMaxiva_Click" Text="Cargar" Width="100%" Enabled="false" />
+                            <div class="col-6 col-md-3 col-lg">
+                                <asp:Button ID="BtnIngresar" runat="server" CssClass="DisnBotn btn btn-success" Width="100%" OnClick="BtnIngresar_Click" OnClientClick="target ='';" Text="nuevo" />
+                            </div>
+                            <div class="col-6 col-md-3 col-lg">
+                                <asp:Button ID="BtnModificar" runat="server" CssClass="DisnBotn btn btn-success" Width="100%" OnClick="BtnModificar_Click" OnClientClick="target ='';" Text="modificar" />
+                            </div>
+                            <div class="col-6 col-md-3 col-lg ConLabel">
+                                <asp:Button ID="BtnCargaMaxiva" runat="server" CssClass="DisnBotn btn btn-success" OnClick="BtnCargaMaxiva_Click" Text="Cargar" Width="100%" Enabled="false" />
                                 <asp:FileUpload ID="FileUpCot" runat="server" Font-Size="9px" Visible="false" />
                             </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnEliminar" runat="server" CssClass="btn btn-success Font_btnCrud" Width="100%" OnClick="BtnEliminar_Click" OnClientClick="target ='';" Text="eliminar" />
+                            <div class="col-6 col-md-3 col-lg">
+                                <asp:Button ID="BtnEliminar" runat="server" CssClass="DisnBotn btn btn-success" Width="100%" OnClick="BtnEliminar_Click" OnClientClick="target ='';" Text="eliminar" />
                             </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnExportar" runat="server" CssClass="btn btn-primary Font_btnCrud" Width="100%" OnClick="BtnExportar_Click" OnClientClick="target ='';" Text="exportar" />
+                            <div class="col-6 col-md-3 col-lg">
+                                <asp:Button ID="BtnExportar" runat="server" CssClass="DisnBotn btn btn-primary" Width="100%" OnClick="BtnExportar_Click" OnClientClick="target ='';" Text="exportar" />
                             </div>
-                            <div class="col-sm-1">
-                                <asp:Button ID="BtnOpenSolPed" runat="server" CssClass="btn btn-primary Font_btnCrud" Width="100%" OnClick="BtnOpenSolPed_Click" OnClientClick="target ='';" Text="s. pedido" />
+                            <div class="col-6 col-md-3 col-lg">
+                                <asp:Button ID="BtnOpenSolPed" runat="server" CssClass="DisnBotn btn btn-primary" Width="100%" OnClick="BtnOpenSolPed_Click" OnClientClick="target ='';" Text="s. pedido" />
                             </div>
                         </div>
-                        <br />
+                    </div>
+                    <div class="CentrarContenedor">
                         <div class="row">
                             <div class="col-sm-3">
                                 <asp:Label ID="LblProvee" runat="server" CssClass="LblEtiquet" Text="proveedor" />
@@ -368,7 +359,7 @@
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="P/N" HeaderStyle-Width="15%" SortExpression="PN">
                                         <ItemTemplate>
-                                            <asp:DropDownList ID="DdlPN" runat="server" Width="100%" Height="20px" OnTextChanged="DdlPN_TextChanged" AutoPostBack="true" /><%--Enabled="false"--%> 
+                                            <asp:DropDownList ID="DdlPN" runat="server" Width="100%" Height="20px" OnTextChanged="DdlPN_TextChanged" AutoPostBack="true" /><%--Enabled="false"--%>
                                         </ItemTemplate>
                                     </asp:TemplateField>
                                     <asp:TemplateField HeaderText="descripc" HeaderStyle-Width="15%" SortExpression="DESPN">
@@ -535,13 +526,13 @@
                         <asp:Label ID="LblTitExport" runat="server" Text="opciones de búsq." />
                     </h6>
                     <asp:ImageButton ID="IbtCloseExport" runat="server" ToolTip="Cerrar" CssClass="BtnCerrar" ImageAlign="Right" ImageUrl="~/images/CerrarV1.png" OnClick="IbtCloseExport_Click" />
-                    <div class="CentrarExportar DivMarco">
-                        <div id="BtnesExport" class="row">
-                            <div class="col-sm-6">
-                                <asp:Button ID="BtnExportDetCotiza" runat="server" CssClass="btn btn-primary Font_btnCrud" Width="100%" OnClick="BtnExportDetCotiza_Click" OnClientClick="target ='';" Text="Detalle" />
+                    <div id="BotonesExp" class="container-fluid px-2">
+                        <div id="BotonExp" class="row justify-content-center DisnFila mt-2" style="--tam-btn: 12px; --alt-btn: 24px; --pad-btn: 2px;">
+                            <div class="col-6 col-md-3 col-lg-3">
+                                <asp:Button ID="BtnExportDetCotiza" runat="server" CssClass="DisnBotn btn btn-primary" Width="100%" OnClick="BtnExportDetCotiza_Click" OnClientClick="target ='';" Text="Detalle" />
                             </div>
-                            <div class="col-sm-6">
-                                <asp:Button ID="BtnExportDetUnidMed" runat="server" CssClass="btn btn-primary Font_btnCrud" Width="100%" OnClick="BtnExportDetUnidMed_Click" OnClientClick="target ='';" Text="Unidad de medida" />
+                            <div class="col-6 col-md-3 col-lg-3">
+                                <asp:Button ID="BtnExportDetUnidMed" runat="server" CssClass="DisnBotn btn btn-primary" Width="100%" OnClick="BtnExportDetUnidMed_Click" OnClientClick="target ='';" Text="Unidad de medida" />
                             </div>
                         </div>
                     </div>

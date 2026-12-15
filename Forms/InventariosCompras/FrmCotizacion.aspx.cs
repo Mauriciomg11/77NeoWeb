@@ -55,7 +55,7 @@ namespace _77NeoWeb.Forms.InventariosCompras
                 ViewState["Accion"] = "";
                 ViewState["IdCotiza"] = "0";
                 ViewState["TipoCotiza"] = "01";
-                BtnCompra.CssClass = "btn btn-primary";
+                BtnCompra.CssClass = "DisnBotn btn btn-primary";
                 ViewState["CodTerceroAnt"] = ""; //CodPriordAnt
                 ViewState["ContactoAnt"] = "";// ContactoAnt
                 ViewState["TipoPagoAnt"] = "";// TipoAnt
@@ -1437,20 +1437,20 @@ namespace _77NeoWeb.Forms.InventariosCompras
         protected void BotonesTipoCotiza(string Tipo)
         {
             ViewState["TtlRegDet"] = 0; LimpiarCampos("DEL"); EnablGridDet("Visible", false);
-            BtnCompra.CssClass = "btn btn-outline-primary";
-            BtnRepa.CssClass = "btn btn-outline-primary";
-            BtnInterc.CssClass = "btn btn-outline-primary";
+           BtnCompra.CssClass = "DisnBotn btn btn-outline-primary";
+            BtnRepa.CssClass = "DisnBotn btn btn-outline-primary";
+            BtnInterc.CssClass = "DisnBotn btn btn-outline-primary";
             LblSnRepa.Visible = false; TxtSnRepa.Visible = false; GrdBusq.DataSource = null; GrdBusq.DataBind();
             ViewState["TipoCotiza"] = Tipo.Trim();
             switch (Tipo)
             {
                 case "01":
-                    BtnCompra.CssClass = "btn btn-primary"; break;
+                    BtnCompra.CssClass = "DisnBotn btn btn-primary"; break;
                 case "02":
-                    BtnRepa.CssClass = "btn btn-primary";
+                    BtnRepa.CssClass = "DisnBotn btn btn-primary";
                     LblSnRepa.Visible = true; TxtSnRepa.Visible = true; break;
                 default:
-                    BtnInterc.CssClass = "btn btn-primary"; break;
+                    BtnInterc.CssClass = "DisnBotn btn btn-primary"; break;
             }
         }
         protected void BtnCompra_Click(object sender, EventArgs e)

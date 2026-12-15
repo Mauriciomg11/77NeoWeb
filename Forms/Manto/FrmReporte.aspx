@@ -224,7 +224,7 @@
                             <asp:TableCell>
                                 <asp:DropDownList ID="DdlLicGene" runat="server" CssClass="heightCampo" Enabled="false" Width="95%" />
                             </asp:TableCell>
-                            <asp:TableCell ColumnSpan="4">
+                            <asp:TableCell ColumnSpan="5">
                                 <table style="width: 100%;">
                                     <tr>
                                         <td>
@@ -240,7 +240,7 @@
                                     </tr>
                                 </table>
                             </asp:TableCell>
-                            <asp:TableCell ColumnSpan="2">
+                            <asp:TableCell ColumnSpan="1">
                                 <asp:Label ID="LblOtRte" runat="server" CssClass="LblEtiquet" Text="OT Ppal:" />
                                 <asp:DropDownList ID="DdlOtRte" runat="server" CssClass="heightCampo" Enabled="false" Width="66%" />
                             </asp:TableCell>
