@@ -1312,7 +1312,6 @@
     <Compile Include="Prg\ClsConexion.cs" />
     <Compile Include="Prg\ClsPermisos.cs" />
     <Compile Include="Prg\ControlSesiones.cs" />
-    <Compile Include="Prg\IntervTaHSvc.cs" />
     <Compile Include="Prg\PrgAlmacen\CsInsertElementoAlmacen.cs" />
     <Compile Include="Prg\PrgIngenieria\ClsTypOrdenTrabajo.cs" />
     <Compile Include="Prg\PrgIngenieria\ClsTypAeronaveVirtualCrearElem.cs" />

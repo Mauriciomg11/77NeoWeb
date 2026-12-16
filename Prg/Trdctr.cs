@@ -21,7 +21,7 @@ public static class Trdctr
     public static void Cargar(string idioma)
     {
         var dic = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        string  cnx= string.Format(ConfigurationManager.ConnectionStrings["PConexDBPpalPrmtr"].ConnectionString, "23.102.100.143", "DbConfigWeb", "sa", "Medellin2021**");
+        string  cnx= string.Format(ConfigurationManager.ConnectionStrings["PConexDBPpalPrmtr"].ConnectionString, "20.1.170.14", "DbConfigWeb", "sa", "Medellin2021**");
         using (var cn = new SqlConnection(cnx))
         using (var cmd = new SqlCommand("IdiomaALL", cn))
         {

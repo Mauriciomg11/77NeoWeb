@@ -114,7 +114,7 @@ namespace _77NeoWeb.Forms.Configuracion.ConfigManto
             string LtxtSql = string.Format("EXEC SP_TablasGeneral 7,'','','','','','','','CatgrMel','DdlBus',0,0,0,0,0,{0},'01-01-1','02-01-1','03-01-1'", Session["!dC!@"]);
             DdlBusq.DataSource = Cnx.DSET(LtxtSql);
             DdlBusq.DataMember = "Datos";
-            DdlBusq.DataTextField = "NomModelo";
+            DdlBusq.DataTextField = "Descripcion";
             DdlBusq.DataValueField = "CodModelo";
             DdlBusq.DataBind();
         }
