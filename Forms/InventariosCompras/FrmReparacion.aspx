@@ -122,16 +122,17 @@
                             </asp:TableCell>
                         </asp:TableRow>
                     </asp:Table>
-                    <table>
-                        <tr>
-                            <td>
-                                <asp:Label ID="LblModalBusq" runat="server" Text="Busqueda: " CssClass="LblTextoBusq" /></td>
-                            <td>
-                                <asp:TextBox ID="TxtModalBusq" runat="server" Width="550px" Height="28px" CssClass="form-control" placeholder="Ingrese el dato a consultar" /></td>
-                            <td>
+                    <div id="Busqueda" class="container-fluid px-2">
+                        <div id="TxtBusq" class="row DisnFila mt-2" style="--tam-btn: 10px; --alt-btn: 24px; --pad-btn: 2px;">
+                            <div class="col-6 col-md-3 col-lg-5 d-flex align-items-center gap-2">
+                                <asp:Label ID="LblModalBusq" runat="server" Text="Busqueda: " CssClass="LblTextoBusq" />
+                                <asp:TextBox ID="TxtModalBusq" runat="server" CssClass="heightCampo form-control" placeholder="Ingrese el dato a consultar" />
+                            </div>
+                            <div class="col-6 col-md-3 col-lg">
                                 <asp:ImageButton ID="IbtModalBusq" runat="server" ToolTip="Consultar" CssClass="BtnImagenBusqueda" ImageUrl="~/images/FindV2.png" OnClick="IbtModalBusq_Click" /></td>
-                        </tr>
-                    </table>
+                            </div>
+                        </div>
+                    </div>
                     <div class="CentrarGrid pre-scrollable">
                         <asp:GridView ID="GrdModalBusqRepa" runat="server" EmptyDataText="No existen registros ..!" AutoGenerateColumns="false" DataKeyNames="CodReparacion"
                             CssClass="GridControl DiseñoGrid" GridLines="Both" AllowPaging="true" OnRowCommand="GrdBusq_RowCommand" OnRowDataBound="GrdBusq_RowDataBound"
@@ -301,7 +302,7 @@
             <asp:MultiView ID="MultVw" runat="server">
                 <asp:View ID="Vw0Datos" runat="server">
                     <div id="Botones" class="container-fluid px-2">
-                        <div id="Boton" class="row DisnFila mt-2" style="--tam-btn: 10px; --alt-btn: 24px; --pad-btn: 2px;">
+                        <div id="Boton" class="row DisnFila mt-2" style="--tam-btn: 11px; --alt-btn: 24px; --pad-btn: 2px;">
                             <div class="col-6 col-md-3 col-lg">
                                 <asp:Button ID="BtnConsultar" runat="server" CssClass="DisnBotn btn btn-primary" Width="100%" OnClick="BtnConsultar_Click" OnClientClick="target ='';" Text="consultar" />
                             </div>

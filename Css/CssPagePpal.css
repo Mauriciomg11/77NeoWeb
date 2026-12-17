@@ -11,18 +11,18 @@
 
 
 
-.ImagenFondoLoging {
+/*.ImagenFondoLoging {
     background: url("../images/ImagenLoginV3.png") no-repeat fixed center;
     -webkit-background-size: cover;
     -webkit-backgr -moz-background-size: cover;
     -o-background-size: cover;
     background-size: cover;
     height: 100%;
-    width: 100%;
+    width: 100%;*/
     /*text-align: center;*/
-    color: black;
+    /*color: black;
     font-weight: 800;
-}
+}*/
 
 .LblCia {
     position: absolute;

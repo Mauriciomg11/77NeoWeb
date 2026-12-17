@@ -26,6 +26,7 @@ namespace _77NeoWeb
         protected void Session_Start(object sender, EventArgs e)
         {
             /*
+            10.02.05.48 | 17/12/2026 | Mejoras en el diseño de los FrmInicio, FrmCotizacion, FrmSolicitudPedido retirando las barras horizontal con la clase MenuInicio 
             10.02.05.47 | 16/12/2026 | FrmTipoAeronave y FrmTaller realiza la validacion para que no se ingrese una descripcion existente | FrmCategoriaMel el DropDownList de la busqueda muestre la descripcion de modelo no el nombre | FrmReporte Numero de la OT principal corto WO-X
             10.02.05.46 | 15/12/2026 | FrmAcceso se agrega mensaje si un usuario ya tiene una sesion activa
             10.02.05.45 | 14/12/2026 | FrmAcceso se agrega mensaje cuando se supera el numero de usaurios permitidos
@@ -56,7 +57,7 @@ namespace _77NeoWeb
             10.02.05.21 | 04/02/2025 | corrección formularios Incoming y Movimientos Almacen, no se visualizaba el detalle
             10.02.05.21 | 28/01/2025 | implementacion Menu
              */
-            Session["77Version"] = "10.02.05.47";
+            Session["77Version"] = "10.02.05.48";
             Session["77Act"] = "1";
             Session["$VR"] = "";
             Session["Nit77Cia"] = ""; // Nita cia 811035879-1

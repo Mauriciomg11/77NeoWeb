@@ -80,8 +80,8 @@
 <asp:Content ID="Content3" ContentPlaceHolderID="TituloPagina" runat="server">
     <asp:Label ID="TitForm" runat="server" CssClass="CsTitulo" />
 </asp:Content>
-<asp:Content ID="Content4" ContentPlaceHolderID="CuerpoPagina" runat="server">
-    <h2 id="alertText">Estado: <span id="statusSpan">Esperando...</span></h2>   
+<asp:Content ID="Content4" ContentPlaceHolderID="CuerpoPagina" runat="server">    
+    <br />
     <div class="container-fluid px-2">
         <div id="Botones" class="row justify-content-center  DisnFila mt-2" style="--tam-btn: 11px; --alt-btn: 24px; --pad-btn: 2px;">
             <div class="col-6 col-md-3 col-lg-2">

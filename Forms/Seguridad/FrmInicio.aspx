@@ -3,21 +3,20 @@
 <%@ MasterType VirtualPath="~/MasterTransac.master" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <title>Inicio</title>
-    <style type="text/css">
-        .posicionVersion {
-            position: absolute;
-            top: 144px;
-            left: 86%;
-            width: 255px; /**/
-            /*height: 600px;*/
-            padding: 5px; /**/
-            text-align: left; /**/
-            color: antiquewhite;
+    <style type="text/css">       
+        .body {
+            background: none;
+            margin-top: 42px;
+            min-height: 0;
+        }
+
+        .ImagenFondoLoging {
+            margin-top: 0;
         }
     </style>
     <script type="text/jscript">
         function myFuncionddl() { }
-    </script> 
+    </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="EncScriptDdl" runat="server">
 </asp:Content>
@@ -25,7 +24,6 @@
     <asp:Label ID="TitForm" runat="server" CssClass="CsTitulo" />
 </asp:Content>
 <asp:Content ID="Content4" ContentPlaceHolderID="CuerpoPagina" runat="server">
-
     <div class="ImagenFondoLoging">
         <br />
         <br />

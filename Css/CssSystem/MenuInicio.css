@@ -1,12 +1,53 @@
-﻿body {
-    background: url("/images/77Fondo.jpg") no-repeat fixed center;
-    position: relative !important;
-    /*height: 100vh;*/
-    /*    background-image: url('tu-imagen-de-fondo.jpg');*/
+﻿html, body {
+    margin: 0;
+    padding: 0;
+}
+#form1 {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.body {
+    flex: 1 0 auto; /* ocupa lo que sobra y crece si hay más contenido */
+    position: relative;
+    margin-top: 42px;
+    min-height: calc(100vh - 141px); /* navbar + altura de TextoSuperior */
+    background: url("/images/77Fondo.jpg") no-repeat center center fixed;
     background-size: cover;
-    padding: 0 !important;
-    margin: 0 !important;
-    margin-top: 160px;
+    box-sizing: border-box;
+}
+/*.body {
+    position: relative;
+    margin-top: 42px;
+    background: url("/images/77Fondo.jpg") no-repeat center fixed;
+    background-size: cover;
+    min-height: calc(100vh - 141px);*/ /* navbar + altura de TextoSuperior */
+    /*box-sizing: border-box;
+}*/
+.container-fluid > .row {
+    margin-left: 0;
+    margin-right: 0;
+}
+.ImagenFondoLoging {
+    position: relative;
+    margin-top: 42px; /* altura del navbar */
+    background: url("/images/ImagenLoginV3.png") no-repeat center center;
+    background-size: cover;
+    width: 100%;
+    height: calc(100vh - 139px); /* navbar + altura de TextoSuperior */
+    box-sizing: border-box;
+}
+
+
+.posicionVersion {
+    position: absolute;
+    top: 114px;
+    right: 20px; /* en vez de left: 86% */
+    width: 255px;
+    padding: 5px;
+    text-align: left;
+    color: antiquewhite;
 }
 
 .no-bullets {
@@ -17,13 +58,16 @@
 
 
 .menuSalir {
-    position: relative;
+    /*position: relative;*/
+    position: static;
     width: 30px;
     height: 30px;
-    left: 95%;
+    /*left: 95%;*/
+    margin-left: auto;
     top: 1%;
-    /*text-align: right;*/
 }
+
+
 .DivGrid {
     position: relative;
     top: 100px;
@@ -34,11 +78,18 @@
     /* Opcional: Si el contenido del Grid supera los 400px, añade barra de desplazamiento */
     margin: 0 auto;
     overflow: auto;
-    /* Estilos estéticos opcionales */
+   
     border-collapse: collapse;
     border: 1px solid #ccc;
 }
+.chosen-container {
+    width: 100% !important;
+    max-width: 100% !important;
+}
 
+    .chosen-container .chosen-drop {
+        max-width: 100%;
+    }
 .CsTitulo {
     position: relative;
     background-color: cadetblue; /*bg-info text-center*/
@@ -50,7 +101,7 @@
 
 .TextoSuperior {
     position: relative;
-    background-color: cadetblue; /*bg-info text-center*/
+    background-color: cadetblue;
     text-align: center;
     color: aliceblue;
     font-size: 1em;
@@ -61,21 +112,6 @@
     text-align: right;
     width: 100%;
 }
-
-.ImagenFondoLoging {
-    background: url("/images/ImagenLoginV3.png") no-repeat fixed center;
-    background-size: cover;
-    width: 100%;
-    height: 100vh; /* Asegura que cubra toda la altura de la pantalla */
-    display: flex; /* Si es necesario, utiliza flexbox para centrar el contenido */
-    justify-content: center; /* Centra el contenido horizontalmente */
-    align-items: center; /* Centra el contenido verticalmente */
-    box-sizing: border-box;
-}
-
-
-
-
 
 .navbar {
     position: absolute;

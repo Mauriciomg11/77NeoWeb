@@ -725,18 +725,18 @@ namespace _77NeoWeb.Forms.InventariosCompras
             Idioma = (DataTable)ViewState["TablaIdioma"];
             Page.Title = ViewState["PageTit"].ToString().Trim();
             ViewState["TtlRegDet"] = 0; //LimpiarCampos("DEL"); 
-            BtnCompra.CssClass = "btn btn-outline-primary";
-            BtnInterc.CssClass = "btn btn-outline-primary";
+            BtnCompra.CssClass = "DisnBotn btn btn-outline-primary";
+            BtnInterc.CssClass = "DisnBotn btn btn-outline-primary";
             ViewState["EsCompra_Intercb"] = Tipo;
             if (Tipo.Equals("C"))
             {
-                BtnCompra.CssClass = "btn btn-primary";
+                BtnCompra.CssClass = "DisnBotn btn btn-primary";
                 DataRow[] Result = Idioma.Select("Objeto= 'LblNumCompraC'");
                 foreach (DataRow row in Result) { LblNumCompra.Text = row["Texto"].ToString().Trim() + " No."; RdbOpcMdlBusqCompra.Text = "&nbsp" + row["Texto"].ToString().Trim() + " No."; }
             }
             else
             {
-                BtnInterc.CssClass = "btn btn-primary";
+                BtnInterc.CssClass = "DisnBotn btn btn-primary";
                 DataRow[] Result = Idioma.Select("Objeto= 'LblNumCompraI'");
                 foreach (DataRow row in Result) { LblNumCompra.Text = row["Texto"].ToString().Trim() + " No."; RdbOpcMdlBusqCompra.Text = "&nbsp" + row["Texto"].ToString().Trim() + " No."; }
             }

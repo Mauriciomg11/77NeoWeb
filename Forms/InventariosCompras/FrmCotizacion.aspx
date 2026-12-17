@@ -15,7 +15,7 @@
             margin-left: -30%;
             height: 85%;
             padding: 5px;
-            top: 290px
+            top: 200px
         }
 
         .TextR {
@@ -91,24 +91,23 @@
                     <h4 class="modal-title">
                         <asp:Label ID="LblTitModalBusqPN" runat="server" Text="pedidos" /></h4>
                 </div>
-                <div class="modal-body">
-                    <table>
-                        <tr>
-                            <td colspan="3">
-                                <asp:RadioButton ID="RdbMOdalBusqSP" runat="server" CssClass="LblEtiquet" Text="&nbsp pedido" GroupName="BusqSP" />&nbsp&nbsp&nbsp                               
+                <div class="modal-body">                   
+                     <div id="Opciones" class="container-fluid px-3 mt-3">
+                        <div id="RdbOpcBusq" class="row justify-content-center DisnFila mt-2" style="--tam-btn: 10px; --alt-btn: 24px; --pad-btn: 2px;">
+                            <div class="col-6 col-md-3 col-lg-6">
+                               <asp:RadioButton ID="RdbMOdalBusqSP" runat="server" CssClass="LblEtiquet" Text="&nbsp pedido" GroupName="BusqSP" />&nbsp&nbsp&nbsp                               
                                 <asp:RadioButton ID="RdbMOdalBusqPPT" runat="server" CssClass="LblEtiquet" Text="&nbsp propuesta" GroupName="BusqSP" />&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
                                 <asp:RadioButton ID="RdbMOdalBusqPet" runat="server" CssClass="LblEtiquet" Text="&nbsp peticion" GroupName="BusqSP" />
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <asp:Label ID="LblModalBusq" runat="server" Text="Busqueda: " CssClass="LblTextoBusq" /></td>
-                            <td>
-                                <asp:TextBox ID="TxtModalBusq" runat="server" Width="550px" Height="28px" CssClass="form-control" placeholder="Ingrese el dato a consultar" /></td>
-                            <td>
-                                <asp:ImageButton ID="IbtModalBusq" runat="server" ToolTip="Consultar" CssClass="BtnImagenBusqueda" ImageUrl="~/images/FindV2.png" OnClick="IbtModalBusq_Click" /></td>
-                        </tr>
-                    </table>
+                            </div>
+                        </div>
+                        <div id="Busq" class="row justify-content-center DisnFila mt-2" style="--tam-btn: 10px; --alt-btn: 24px; --pad-btn: 2px;">
+                            <div class="col-6 col-md-3 col-lg-12 d-flex align-items-center gap-2">
+                                <asp:Label ID="LblModalBusq" runat="server" Text="Busqueda: " CssClass="LblTextoBusq" />
+                                <asp:TextBox ID="TxtModalBusq" runat="server" Width="550px" Height="28px" CssClass="form-control heightCampo" placeholder="Ingrese el dato a consultar" />
+                                <asp:ImageButton ID="IbtModalBusq" runat="server" ToolTip="Consultar" CssClass="BtnImagenBusqueda" ImageUrl="~/images/FindV2.png" OnClick="IbtModalBusq_Click" />
+                            </div>                         
+                        </div>
+                    </div>
                     <div class="CentrarGrid pre-scrollable">
                         <asp:ImageButton ID="IbtAprDetAll" runat="server" ImageUrl="~/images/Check1.png" ImageAlign="AbsBottom" Height="30px" Width="30px" OnClick="IbtAprDetAll_Click" />
                         <asp:GridView ID="GrdModalBusqCot" runat="server" EmptyDataText="No existen registros ..!" AutoGenerateColumns="false"
@@ -458,7 +457,6 @@
                                 <asp:ImageButton ID="IbtBusqueda" runat="server" ToolTip="Consultar" CssClass="BtnImagenBusqueda" ImageUrl="~/images/FindV2.png" OnClick="IbtBusqueda_Click" /></td>
                         </tr>
                     </table>
-                    <br />
                     <div class="CentrarBusq DivMarco">
                         <div class="CentrarGrid pre-scrollable">
                             <asp:GridView ID="GrdBusq" runat="server" EmptyDataText="No existen registros ..!" AutoGenerateColumns="false" DataKeyNames="IdCotizacion"
