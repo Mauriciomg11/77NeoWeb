@@ -1,17 +1,8 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MasterTransac.Master" AutoEventWireup="true" CodeBehind="FrmEntradaCompraMat.aspx.cs" Inherits="_77NeoWeb.Forms.Almacen.frmEntradaCompraMat" %>
+
 <%@ MasterType VirtualPath="~/MasterTransac.master" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style type="text/css">
-        .CentrarCntndr {
-            position: absolute;
-            left: 50%;
-            width: 98%;
-            margin-left: -49%;
-            height: 85%;
-            padding: 5px;
-            top: 150px
-        }
-
         .Interna {
             position: absolute;
             top: 15%;
@@ -132,41 +123,32 @@
         <ContentTemplate>
             <asp:MultiView ID="MultVw" runat="server">
                 <asp:View ID="Vw0Datos" runat="server">
-                    <div class="CentrarCntndr">
-                        <div id="Almacen" class="row">
-                            <div id="Almacenes" class="col-sm-3">
+                    <div class="CentrarContenedor">
+                        <div id="Boton" class="row DisnFila mt-2" style="--tam-btn: 10px; --alt-btn: 24px; --pad-btn: 2px;">
+                            <div class="col-6 col-md-3 col-lg-3">
                                 <asp:Label ID="LblAlmacen" runat="server" CssClass="LblEtiquet" Text="almacen" />
                                 <asp:DropDownList ID="DdlAlmacen" runat="server" CssClass="heightCampo" Width="100%" />
                             </div>
-                            <div id="Observaciones" class="col-sm-6">
+                            <div class="col-6 col-md-3 col-lg-6">
                                 <asp:Label ID="LblObserv" runat="server" CssClass="LblEtiquet" Text="observaciones" />
-                                <asp:TextBox ID="TxtObserv" runat="server" CssClass="form-control-sm" Width="100%" MaxLength="350" TextMode="MultiLine" Text="" />
+                                <asp:TextBox ID="TxtObserv" runat="server" CssClass="form-control-sm" MaxLength="350" Width ="100%" TextMode="MultiLine" Text="" />
                             </div>
                         </div>
-                        <div id="TipoCompra" class="row">
-                            <div id="Tipo" class="col-sm-2">
-                                <table width="100%">
-                                    <tr>
-                                        <td>
-                                            <asp:RadioButton ID="RdbNacional" runat="server" CssClass="LblEtiquet" GroupName="TipComp" Checked="true" Text="nacional &nbsp" OnCheckedChanged="RdbNacional_CheckedChanged" AutoPostBack="true" />&nbsp&nbsp&nbsp
-                                            <asp:RadioButton ID="RdbInter" runat="server" CssClass="LblEtiquet" GroupName="TipComp" Text="internacional &nbsp" OnCheckedChanged="RdbInter_CheckedChanged" AutoPostBack="true" />
-                                        &nbsp&nbsp&nbsp
-                                        <td>
-                                    </tr>
-                                </table>
+                        <div id="Tipo-Visualizar" class="row DisnFila mt-2" style="--tam-btn: 12px; --alt-btn: 24px; --pad-btn: 2px;">
+                            <div class="col-6 col-md-3 col-lg-2">
+                                <asp:RadioButton ID="RdbNacional" runat="server" CssClass="LblEtiquet" GroupName="TipComp" Checked="true" Text="nacional &nbsp" OnCheckedChanged="RdbNacional_CheckedChanged" AutoPostBack="true" />
+                                <asp:RadioButton ID="RdbInter" runat="server" CssClass="LblEtiquet" GroupName="TipComp" Text="internacional &nbsp" OnCheckedChanged="RdbInter_CheckedChanged" AutoPostBack="true" />
                             </div>
-                            <div id="Num_Compra" class="col-sm-2">
+                            <div class="col-6 col-md-3 col-lg-3">
                                 <asp:Label ID="LblNumCompra" runat="server" CssClass="LblEtiquet" Text="documento" />
-                                <asp:DropDownList ID="DdlNumCompra" runat="server" CssClass="heightCampo" Width="100%" OnTextChanged="DdlNumCompra_TextChanged" AutoPostBack="true" />
+                                <asp:DropDownList ID="DdlNumCompra" runat="server" CssClass="heightCampo"  OnTextChanged="DdlNumCompra_TextChanged" AutoPostBack="true" />
                             </div>
-                            <div id="Moneda" class="col-sm-1">
+                            <div class="col-6 col-md-3 col-lg-2">
                                 <asp:Label ID="LblMoneda" runat="server" CssClass="LblEtiquet" Text="moneda" />
                                 <asp:TextBox ID="TxtMoneda" runat="server" CssClass="form-control-sm heightCampo" Enabled="false" Width="100%" />
-                            </div>
-                            <div id="Disponible" class="col-sm-5">
-                            </div>
-                            <div id="BotVisualizar" class="col-sm-2">
-                                <asp:Button ID="BtnVisualizar" runat="server" CssClass="btn btn-primary" Width="100%" OnClick="BtnVisualizar_Click" Text="visualizar" />
+                            </div>                            
+                            <div class="col-6 col-md-3 col-lg-2">
+                                <asp:Button ID="BtnVisualizar" runat="server" CssClass="DisnBotn  btn btn-primary" OnClick="BtnVisualizar_Click" Text="visualizar" />
                             </div>
                         </div>
                         <div class="row">
@@ -280,7 +262,7 @@
                         <asp:Label ID="LblTitAsigFis" runat="server" Text="asignar elementos" />
                     </h6>
                     <asp:ImageButton ID="IbtCerrarAsing" runat="server" ToolTip="Cerrar" CssClass="BtnCerrar" ImageAlign="Right" ImageUrl="~/images/CerrarV1.png" OnClick="IbtCerrarAsing_Click" />
-                    <div class="CentrarCntndr">
+                    <div class="CentrarContenedor">
                         <div class="ScrollGrid pre-scrollable">
                             <br />
                             <asp:Button ID="BtnAsignr" runat="server" CssClass="btn btn-success Font_btnCrud" Width="120px" OnClick="BtnAsignr_Click" OnClientClick="target ='';" Text="asignar" />
@@ -350,7 +332,7 @@
                         <asp:Label ID="LblTitVisualizaGuarda" runat="server" Text="Visualizar los elementos de recibo" />
                     </h6>
                     <asp:ImageButton ID="IbtCloseGuardar" runat="server" ToolTip="Cerrar" CssClass="BtnCerrar" ImageAlign="Right" ImageUrl="~/images/CerrarV1.png" OnClick="IbtCloseGuardar_Click" />
-                    <div class="CentrarCntndr">
+                    <div class="CentrarContenedor">
                         <div class="ScrollGrid pre-scrollable">
                             <br />
                             <asp:Button ID="BtnGuardar" runat="server" CssClass="btn btn-success Font_btnCrud" Width="120px" OnClick="BtnGuardar_Click" OnClientClick="target ='';" Text="guardar" />
@@ -385,7 +367,7 @@
                                             <asp:Label ID="LblLot" Text='<%# Eval("NumLote") %>' runat="server" />
                                         </ItemTemplate>
                                     </asp:TemplateField>
-                                   <%-- <asp:TemplateField HeaderText="modelo P/N">
+                                    <%-- <asp:TemplateField HeaderText="modelo P/N">
                                         <ItemTemplate>
                                             <asp:Label ID="LblModelPN" Text='<%# Eval("NSN") %>' runat="server" />
                                         </ItemTemplate>

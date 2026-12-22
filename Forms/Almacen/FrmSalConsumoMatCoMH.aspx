@@ -1,27 +1,7 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MasterTransac.Master" AutoEventWireup="true" CodeBehind="FrmSalConsumoMatCoMH.aspx.cs" Inherits="_77NeoWeb.Forms.Almacen.FrmSalConsumoMatCoMH" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <style type="text/css">
-        .CentrarCntndrPpl {
-            position: relative;
-            left: 50%;
-            width: 98%;
-            margin-left: -49%;
-            height: 85%;
-            padding: 5px;
-            top: 60px
-        }
-
-        .CentrarCntndr {
-
-            position: absolute;
-            left: 50%;
-            width: 98%;
-            margin-left: -49%;
-            height: 85%;
-            padding: 5px;
-            top: 150px
-        }
+    <style type="text/css">              
 
         .Interna {
             position: absolute;
@@ -153,7 +133,7 @@
         <ContentTemplate>
             <asp:MultiView ID="MultVw" runat="server">
                 <asp:View ID="Vw0Datos" runat="server">
-                    <div class="CentrarCntndrPpl">
+                    <div class="CentrarContenedor">
                         <div id="Almacen" class="row">
                             <div class="col-sm-3">
                                 <asp:Label ID="LblAlmacen" runat="server" CssClass="LblEtiquet" Text="almacen" />
@@ -288,7 +268,7 @@
                         <asp:Label ID="LblTitAsigFis" runat="server" Text="Asignar elemento a la reserva" />
                     </h6>
                     <asp:ImageButton ID="IbtCerrarAsing" runat="server" ToolTip="Cerrar" CssClass="BtnCerrar" ImageAlign="Right" ImageUrl="~/images/CerrarV1.png" OnClick="IbtCerrarAsing_Click" />
-                    <div class="CentrarCntndr">
+                    <div class="CentrarContenedor">
                         <div class="ScrollRsva pre-scrollable">
                             <br />
                             <asp:Button ID="BtnAsignr" runat="server" CssClass="btn btn-success Font_btnCrud" Width="120px" OnClick="BtnAsignr_Click" OnClientClick="target ='';" Text="asignar" />
@@ -382,7 +362,7 @@
                     <br />
                     <br />
                     <br />
-                    <div class="CentrarCntndr">
+                    <div class="CentrarContenedor">
                         <div class="col-sm-8 Interna">
                             <div class="ScrollRsva pre-scrollable">
                                 <br />

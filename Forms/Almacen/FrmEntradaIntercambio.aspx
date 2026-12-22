@@ -2,16 +2,7 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style type="text/css">
-        .CentrarCntndr {
-            position: relative;
-            left: 50%;
-            width: 99%;
-            margin-left: -49%;
-            height: 85%;
-            padding: 40px;
-            top: 5px
-        }
-
+     
         .Interna {
             position: relative;
             top: 10%;
@@ -126,7 +117,7 @@
         <ContentTemplate>
             <asp:MultiView ID="MultVw" runat="server">
                 <asp:View ID="Vw0Datos" runat="server">
-                    <div class="CentrarCntndr">
+                    <div class="CentrarContenedor">
                         <div id="Almacen" class="row">
                             <div id="Almacenes" class="col-sm-3">
                                 <asp:Label ID="LblAlmacen" runat="server" CssClass="LblEtiquet" Text="almacen" />
@@ -283,7 +274,7 @@
                     <asp:ImageButton ID="IbtCerrarAsing" runat="server" ToolTip="Cerrar" CssClass="BtnCerrar" ImageAlign="Right" ImageUrl="~/images/CerrarV1.png" OnClick="IbtCerrarAsing_Click" />
                     <br />
                     <br />
-                    <div class="CentrarCntndr">
+                    <div class="CentrarContenedor">
                         <br />
                         <asp:Label ID="LblPNDescripcAsig" runat="server" CssClass="LblEtiquet" Text="" />
                         <asp:Label ID="LblAsigCantSol" runat="server" CssClass="LblEtiquet" Text="cantidad solic: " />

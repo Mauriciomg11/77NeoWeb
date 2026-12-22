@@ -101,7 +101,7 @@
                             <div class="col-6 col-md-3 col-lg-12 d-flex align-items-center gap-2">
                                 <asp:Label ID="LblModalBusq" runat="server" Text="Busqueda: " CssClass="LblTextoBusq" />
                                 <asp:TextBox ID="TxtModalBusq" runat="server" CssClass="form-control heightCampo" placeholder="Ingrese el dato a consultar" />
-                                 <asp:ImageButton ID="IbtModalBusq" runat="server" ToolTip="Consultar" CssClass="BtnImagenBusqueda" ImageUrl="~/images/FindV2.png" OnClick="IbtModalBusq_Click" />
+                                <asp:ImageButton ID="IbtModalBusq" runat="server" ToolTip="Consultar" CssClass="BtnImagenBusqueda" ImageUrl="~/images/FindV2.png" OnClick="IbtModalBusq_Click" />
                             </div>
                         </div>
                     </div>
@@ -153,8 +153,6 @@
         <ContentTemplate>
             <asp:MultiView ID="MultVw" runat="server">
                 <asp:View ID="Vw0Datos" runat="server">
-                    <br />
-                    <br />
                     <div id="BotonesCrd" class="container-fluid px-2">
                         <div id="Boton" class="row justify-content-center DisnFila mt-2" style="--tam-btn: 12px; --alt-btn: 24px; --pad-btn: 2px;">
                             <div class="col-6 col-md-3 col-lg-1">
@@ -349,85 +347,80 @@
                     </div>
                 </asp:View>
                 <asp:View ID="Vw1Busq" runat="server">
-                    <br />
-                    <br />
                     <div class="CentrarContenedor">
                         <h6 class="TextoSuperior">
                             <asp:Label ID="LblTitOpcBusq" runat="server" Text="Opciones de búsq." />
                         </h6>
                         <asp:ImageButton ID="IbtCerrarBusq" runat="server" ToolTip="Cerrar" CssClass="BtnCerrar" ImageAlign="Right" ImageUrl="~/images/CerrarV1.png" OnClick="IbtCerrarBusq_Click" />
 
-                        <div id="BusqSP" class="container-fluid px-2">
-                            <div id="BusqOpc" class="row justify-content-center DisnFila mt-2" style="--tam-btn: 12px; --alt-btn: 24px; --pad-btn: 2px;">
-                                <div class="col-6 col-md-3 col-lg-2 d-flex align-items-center gap-2">
+                        <div id="BusqSP" class="container-fluid px-3">
+                            <div id="OpcPed-PN" class="row justify-content-center DisnFila mt-2" style="--tam-btn: 10px; --alt-btn: 24px; --pad-btn: 2px;">
+                                <div class="col-6 col-md-3 col-lg-4 d-flex align-items-center gap-2">
                                     <asp:RadioButton ID="RdbBusqNumSlPd" runat="server" CssClass="LblEtiquet" Text="&nbsp solicitud" GroupName="Busq" />&nbsp&nbsp&nbsp
                                     <asp:RadioButton ID="RdbBusqPN" runat="server" CssClass="LblEtiquet" Text="&nbsp P/N:" GroupName="Busq" />
                                 </div>
-                                <div class="col-6 col-md-4 col-lg-4 d-flex align-items-center gap-2">
+                            </div>
+                            <div id="BusqC" class="row justify-content-center DisnFila mt-2" style="--tam-btn: 10px; --alt-btn: 24px; --pad-btn: 2px;">
+                                <div class="col-6 col-md-3 col-lg-6">
                                     <asp:Label ID="LblBusqueda" runat="server" Text="Busqueda: " CssClass="LblTextoBusq" />
                                     <asp:TextBox ID="TxtBusqueda" runat="server" CssClass="form-control heightCampo" placeholder="Ingrese el dato a consultar" />
                                 </div>
-                                <div class="col-6 col-md-3 col-lg">
+                                <div class="col-6 col-md-3 col-lg-1">
                                     <asp:ImageButton ID="IbtBusqueda" runat="server" ToolTip="Consultar" CssClass="BtnImagenBusqueda" ImageUrl="~/images/FindV2.png" OnClick="IbtBusqueda_Click" />
                                 </div>
                             </div>
                         </div>
-                        <br />
-                        <div class="CentrarGrid pre-scrollable">
-                            <asp:GridView ID="GrdBusq" runat="server" EmptyDataText="No existen registros ..!" AutoGenerateColumns="false" DataKeyNames="IdPedido"
-                                CssClass="GridControl DiseñoGrid table table-sm" GridLines="Both" OnRowCommand="GrdBusq_RowCommand" OnRowDataBound="GrdBusq_RowDataBound">
-                                <Columns>
-                                    <asp:TemplateField HeaderText="Select">
-                                        <ItemTemplate>
-                                            <asp:UpdatePanel ID="UplAbrir" runat="server" UpdateMode="Conditional">
-                                                <ContentTemplate>
-                                                    <asp:ImageButton ID="IbtIr" Width="30px" Height="30px" ImageUrl="~/images/IrV2.png" runat="server" CommandName="Ir" ToolTip="Ir" />
-                                                </ContentTemplate>
-                                                <Triggers>
-                                                    <asp:PostBackTrigger ControlID="IbtIr" />
-                                                </Triggers>
-                                            </asp:UpdatePanel>
-                                        </ItemTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="pedido">
-                                        <ItemTemplate>
-                                            <asp:Label ID="LblCodPedP" Text='<%# Eval("CodPedido") %>' runat="server" />
-                                        </ItemTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="referencia">
-                                        <ItemTemplate>
-                                            <asp:Label Text='<%# Eval("CodReferencia") %>' runat="server" />
-                                        </ItemTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="P/N">
-                                        <ItemTemplate>
-                                            <asp:Label ID="LblPnP" Text='<%# Eval("PN") %>' runat="server" />
-                                        </ItemTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="fecha">
-                                        <ItemTemplate>
-                                            <asp:Label ID="LblFechPedP" Text='<%# Eval("FechaPedido") %>' runat="server" />
-                                        </ItemTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="estado">
-                                        <ItemTemplate>
-                                            <asp:Label ID="LblEstado" Text='<%# Eval("Estado") %>' runat="server" />
-                                        </ItemTemplate>
-                                    </asp:TemplateField>
-                                </Columns>
-                                <HeaderStyle CssClass="GridCabecera" />
-                                <RowStyle CssClass="GridRowStyle" />
-                                <AlternatingRowStyle CssClass="GridFilasIntercaladas" />
-                            </asp:GridView>
-                        </div>
                     </div>
-
-                    <div class="CentrarBusq DivMarco">
+                    <br />
+                    <div class="CentrarGrid pre-scrollable">
+                        <asp:GridView ID="GrdBusq" runat="server" EmptyDataText="No existen registros ..!" AutoGenerateColumns="false" DataKeyNames="IdPedido"
+                            CssClass="GridControl DiseñoGrid table table-sm" GridLines="Both" OnRowCommand="GrdBusq_RowCommand" OnRowDataBound="GrdBusq_RowDataBound">
+                            <Columns>
+                                <asp:TemplateField HeaderText="Select">
+                                    <ItemTemplate>
+                                        <asp:UpdatePanel ID="UplAbrir" runat="server" UpdateMode="Conditional">
+                                            <ContentTemplate>
+                                                <asp:ImageButton ID="IbtIr" Width="30px" Height="30px" ImageUrl="~/images/IrV2.png" runat="server" CommandName="Ir" ToolTip="Ir" />
+                                            </ContentTemplate>
+                                            <Triggers>
+                                                <asp:PostBackTrigger ControlID="IbtIr" />
+                                            </Triggers>
+                                        </asp:UpdatePanel>
+                                    </ItemTemplate>
+                                </asp:TemplateField>
+                                <asp:TemplateField HeaderText="pedido">
+                                    <ItemTemplate>
+                                        <asp:Label ID="LblCodPedP" Text='<%# Eval("CodPedido") %>' runat="server" />
+                                    </ItemTemplate>
+                                </asp:TemplateField>
+                                <asp:TemplateField HeaderText="referencia">
+                                    <ItemTemplate>
+                                        <asp:Label Text='<%# Eval("CodReferencia") %>' runat="server" />
+                                    </ItemTemplate>
+                                </asp:TemplateField>
+                                <asp:TemplateField HeaderText="P/N">
+                                    <ItemTemplate>
+                                        <asp:Label ID="LblPnP" Text='<%# Eval("PN") %>' runat="server" />
+                                    </ItemTemplate>
+                                </asp:TemplateField>
+                                <asp:TemplateField HeaderText="fecha">
+                                    <ItemTemplate>
+                                        <asp:Label ID="LblFechPedP" Text='<%# Eval("FechaPedido") %>' runat="server" />
+                                    </ItemTemplate>
+                                </asp:TemplateField>
+                                <asp:TemplateField HeaderText="estado">
+                                    <ItemTemplate>
+                                        <asp:Label ID="LblEstado" Text='<%# Eval("Estado") %>' runat="server" />
+                                    </ItemTemplate>
+                                </asp:TemplateField>
+                            </Columns>
+                            <HeaderStyle CssClass="GridCabecera" />
+                            <RowStyle CssClass="GridRowStyle" />
+                            <AlternatingRowStyle CssClass="GridFilasIntercaladas" />
+                        </asp:GridView>
                     </div>
                 </asp:View>
                 <asp:View ID="Vw2CargaMasiva" runat="server">
-                    <br />
-                    <br />
                     <asp:Label ID="LblCargaMasvNumPed" runat="server" CssClass="LblEtiquet" Text="pedido:"></asp:Label>
                     <asp:TextBox ID="TxtCargaMasvNumPed" runat="server" CssClass="Form-control-sm heightCampo" Width="7%" Enabled="false" />
                     <asp:ImageButton ID="IbtCerrarSubMaxivo" runat="server" ToolTip="regresar" CssClass="BtnCerrar" ImageUrl="~/images/CerrarV1.png" OnClick="IbtCerrarSubMaxivo_Click" ImageAlign="Right" />

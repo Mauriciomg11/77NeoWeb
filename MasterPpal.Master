@@ -14,21 +14,14 @@
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" />
     <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/chosen/1.8.7/chosen.min.css" rel="stylesheet" />
-
-    <style type="text/css">
-        .TextoSuperior {
-            background-color: cadetblue; /*bg-info text-center*/
-            text-align: center;
-            color: aliceblue;
-            font-size: 1em;
-        }
+    <style type="text/css">      
     </style>
     <asp:ContentPlaceHolder ID="head" runat="server">
     </asp:ContentPlaceHolder>
 </head>
-<body onload="myFuncionddlP()" class="ImagenFondoLoging">
+<body onload="myFuncionddlP()" class="ImagenFondoPagAcceso">
     <form id="form1" runat="server">
-        <asp:Label ID="LblCia" runat="server" Text="Cia" CssClass="LblCia"></asp:Label>
+        <asp:Label ID="LblCia" runat="server" Text="Cia" CssClass="LblCia" Visible="false"></asp:Label>
         <asp:ScriptManager ID="ScriptManager1" runat="server" EnableScriptGlobalization="true" EnableScriptLocalization="true"></asp:ScriptManager>
         <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
         </asp:ContentPlaceHolder>

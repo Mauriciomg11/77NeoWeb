@@ -126,27 +126,27 @@
 <asp:Content ID="Content4" ContentPlaceHolderID="CuerpoPagina" runat="server">
     <asp:UpdatePanel ID="UplDatosPpal" runat="server" UpdateMode="Conditional">
         <ContentTemplate>
-            <br />
-            <br />
-            <div runat="server" class="table-responsive">
-                <asp:Label ID="LblOt" runat="server" CssClass="LblEtiquet" Text="O.T.:" />
-                <asp:TextBox ID="TxtOt" runat="server" CssClass="Form-control-sm heightCampo" Width="10%" step="0.01" Enabled="false" Visible="false" />
-                <asp:TextBox ID="TxtCodOt" runat="server" CssClass="Form-control-sm heightCampo" Width="10%" step="0.01" Enabled="false" />
-                <asp:Label ID="LblOtPpal" runat="server" CssClass="LblEtiquet" Text="O.T. Master:" />
-                <asp:TextBox ID="TxtOtPpal" runat="server" CssClass="Form-control-sm heightCampo" Width="7%" step="0.01" Enabled="false" Visible="false" />
-                <asp:TextBox ID="TxtOtCodOTPpal" runat="server" CssClass="Form-control-sm heightCampo" Width="7%" step="0.01" Enabled="false" />
-                <asp:Label ID="LblOtReporte" runat="server" CssClass="LblEtiquet" Text="Reporte:" />
-                <asp:TextBox ID="TxtOtReporte" runat="server" CssClass="Form-control-sm heightCampo" Width="7%" step="0.01" Enabled="false" Visible="false" />
-                <asp:TextBox ID="TxtOtCodRTE" runat="server" CssClass="Form-control-sm heightCampo" Width="7%" step="0.01" Enabled="false" />
-                <asp:Label ID="LblOtRepacion" runat="server" CssClass="LblEtiquet" Text="Reparación:" />
-                <asp:TextBox ID="TxtOtRepacion" runat="server" CssClass="Form-control-sm heightCampo" Width="10%" Enabled="false" />
-                <asp:Label ID="LblOtPrioridad" runat="server" CssClass="LblEtiquet" Text="Prioridad:" />
-                <asp:TextBox ID="TxtlOtPrioridad" runat="server" CssClass="Form-control-sm heightCampo" Width="7%" Enabled="false" />
-                <asp:Label ID="LblOtWS" runat="server" CssClass="LblEtiquet" Text="Work Sheet:" />
-                <asp:TextBox ID="TxtOtWS" runat="server" CssClass="Form-control-sm heightCampo" Width="10%" Enabled="false" />
-                <asp:Label ID="LblTitCancel" runat="server" CssClass="LblEtiquet" Text="CANCELADA" ForeColor="#800000" Font-Size="20px" Font-Bold="true" Visible="false" />
-                <h6 class="TextoSuperior">
-                    <asp:Label ID="LblTitoTGral" runat="server" Text="Datos Generales" /></h6>
+            <div class="CentrarContenedor">
+                <div runat="server" class="table-responsive">
+                    <asp:Label ID="LblOt" runat="server" CssClass="LblEtiquet" Text="O.T.:" />
+                    <asp:TextBox ID="TxtOt" runat="server" CssClass="Form-control-sm heightCampo" Width="10%" step="0.01" Enabled="false" Visible="false" />
+                    <asp:TextBox ID="TxtCodOt" runat="server" CssClass="Form-control-sm heightCampo" Width="10%" step="0.01" Enabled="false" />
+                    <asp:Label ID="LblOtPpal" runat="server" CssClass="LblEtiquet" Text="O.T. Master:" />
+                    <asp:TextBox ID="TxtOtPpal" runat="server" CssClass="Form-control-sm heightCampo" Width="7%" step="0.01" Enabled="false" Visible="false" />
+                    <asp:TextBox ID="TxtOtCodOTPpal" runat="server" CssClass="Form-control-sm heightCampo" Width="7%" step="0.01" Enabled="false" />
+                    <asp:Label ID="LblOtReporte" runat="server" CssClass="LblEtiquet" Text="Reporte:" />
+                    <asp:TextBox ID="TxtOtReporte" runat="server" CssClass="Form-control-sm heightCampo" Width="7%" step="0.01" Enabled="false" Visible="false" />
+                    <asp:TextBox ID="TxtOtCodRTE" runat="server" CssClass="Form-control-sm heightCampo" Width="7%" step="0.01" Enabled="false" />
+                    <asp:Label ID="LblOtRepacion" runat="server" CssClass="LblEtiquet" Text="Reparación:" />
+                    <asp:TextBox ID="TxtOtRepacion" runat="server" CssClass="Form-control-sm heightCampo" Width="10%" Enabled="false" />
+                    <asp:Label ID="LblOtPrioridad" runat="server" CssClass="LblEtiquet" Text="Prioridad:" />
+                    <asp:TextBox ID="TxtlOtPrioridad" runat="server" CssClass="Form-control-sm heightCampo" Width="7%" Enabled="false" />
+                    <asp:Label ID="LblOtWS" runat="server" CssClass="LblEtiquet" Text="Work Sheet:" />
+                    <asp:TextBox ID="TxtOtWS" runat="server" CssClass="Form-control-sm heightCampo" Width="10%" Enabled="false" />
+                    <asp:Label ID="LblTitCancel" runat="server" CssClass="LblEtiquet" Text="CANCELADA" ForeColor="#800000" Font-Size="20px" Font-Bold="true" Visible="false" />
+                    <%--<h6 class="TextoSuperior">
+                        <asp:Label ID="LblTitoTGral" runat="server" Text="Datos Generales" /></h6>--%>
+                </div>
             </div>
         </ContentTemplate>
     </asp:UpdatePanel>
@@ -154,69 +154,112 @@
         <ContentTemplate>
             <asp:MultiView ID="MlVwOT" runat="server">
                 <asp:View ID="Vw0OT" runat="server">
-                    <div class="TitMRO">
-                        <h6 class="TextoSuperior">
-                            <asp:Label ID="LblTitCrearEDatosE" runat="server" Text="Datos MRO" /></h6>
-                    </div>
-                    <div class="table-responsive">
-                        <asp:CheckBox ID="CkbEjePasos" runat="server" CssClass="LblEtiquet" Text="&nbspEjecutar pasos" Enabled="false" Visible="false" />
-                        <asp:Button ID="BtnMroInsPre" CssClass="btn btn-outline-primary" runat="server" Text="Inspección Preliminar" OnClick="BtnMroInsPre_Click" Font-Size="11px" Visible="false" />
-                        <asp:Button ID="BtnMroPrDes" CssClass="btn btn-outline-primary" runat="server" Text="Pruebas antes de desarme" OnClick="BtnMroPrDes_Click" Font-Size="11px" Visible="false" />
-                        <asp:Button ID="BtnMroRteDes" CssClass="btn btn-outline-primary" runat="server" Text="Reporte del desarme" OnClick="BtnMroRteDes_Click" Font-Size="11px" Visible="false" />
-                        <asp:Button ID="BtnMroDanOc" CssClass="btn btn-outline-primary" runat="server" Text="Daños Escondidos" OnClick="BtnMroDanOc_Click" Font-Size="11px" Visible="false" />
-                        <asp:Button ID="BtnMroAccCorr" CssClass="btn btn-outline-primary" runat="server" Text="Acción Correctiva" OnClick="BtnMroAccCorr_Click" Font-Size="11px" Visible="false" />
-                        <asp:Button ID="BtnMroPrueF" CssClass="btn btn-outline-primary" runat="server" Text="Prueba final" OnClick="BtnMroPrueF_Click" Font-Size="11px" Visible="false" />
-                        <asp:Button ID="BtnMroCumpl" CssClass="btn btn-outline-primary" runat="server" Text="Cumplido / Verificado" OnClick="BtnMroCumpl_Click" Font-Size="11px" Visible="false" />
-                        <asp:Button ID="BtnMroTrabEje" CssClass="btn btn-info" runat="server" Text="Trabajo ejecutado" OnClick="BtnMroTrabEje_Click" Font-Size="11px" Visible="false" />
-                    </div>
-                    <div>
-                        <asp:Label ID="LblMroPpt" runat="server" CssClass="LblEtiquet" Text="Propuesta:" Visible="true" />&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
-                        <asp:TextBox ID="TxtMroPpt" runat="server" CssClass="Form-control-sm heightCampo" Width="8%" step="0.01" Enabled="false" Visible="true" />
-                        <asp:Label ID="LblMroCliente" runat="server" CssClass="LblEtiquet" Text="Cliente:" Visible="false" />
-                        <asp:TextBox ID="TxtMroCliente" runat="server" CssClass="Form-control-sm heightCampo" Width="40%" Enabled="false" Visible="true" />
-                        <asp:Label ID="LblMroTaller" runat="server" CssClass="LblEtiquet" Text="Taller:" Visible="true" />
-                        <asp:DropDownList ID="DdlMroTaller" runat="server" CssClass="heightCampo" Width="15%" Enabled="false" Visible="true" />
-                    </div>
-                    <br />
-                    <div class="TitDatosOT">
-                        <h6 class="TextoSuperior">
-                            <asp:Label ID="LblTitDatosGener" runat="server" Text="Datos Orden de Trabajo" /></h6>
-                    </div>
-                    <div>
-                        <asp:Label ID="LblBusqOT" runat="server" CssClass="LblEtiquet" ForeColor="#800000" Font-Bold="true" Text="Consultar:" />
-                        <asp:DropDownList ID="DdlBusqOT" runat="server" CssClass="heightCampo" Width="10%" OnTextChanged="DdlBusqOT_TextChanged" AutoPostBack="true" />&nbsp&nbsp
-                        <asp:Label ID="LblAplicab" runat="server" CssClass="LblEtiquet" Text="Aplicabilidad:" />
-                        <asp:TextBox ID="TxtAplicab" runat="server" CssClass="Form-control-sm heightCampo" Width="18%" Enabled="false" />
-                        <asp:Label ID="LblOtPN" runat="server" CssClass="LblEtiquet" Text="P/N:" />
-                        <asp:TextBox ID="TxtOtPN" runat="server" CssClass="Form-control-sm heightCampo" Width="18%" Enabled="false" />
-                        <asp:Label ID="LblOTAero" runat="server" CssClass="LblEtiquet" Text="Aeronave:" />
-                        <asp:DropDownList ID="DdlOTAero" runat="server" CssClass="heightCampo" Width="10%" Enabled="false" />
-                        <asp:Label ID="LblOtCCosto" runat="server" CssClass="LblEtiquet" Text="C.costo:" />
-                        <asp:DropDownList ID="DdlOtCCosto" runat="server" CssClass="heightCampo" Width="16%" Enabled="false" />
-                    </div>
-                    <div>
-                        <asp:Label ID="LblOtEstado" runat="server" CssClass="LblEtiquet" Text="Estado:" />
-                        <asp:DropDownList ID="DdlOtEstado" runat="server" CssClass="heightCampo" Width="16%" Enabled="false" OnTextChanged="DdlOtEstado_TextChanged" AutoPostBack="true" />
-                        <asp:Label ID="LblOtEstaSec" runat="server" CssClass="LblEtiquet" Text="Estado Secundario:" />
-                        <asp:DropDownList ID="DdlOtEstaSec" runat="server" CssClass="heightCampo" Width="10%" Enabled="false" />
-                        <asp:Label ID="LblOTFechReg" runat="server" CssClass="LblEtiquet" Text="Fecha Registro:" />
-                        <asp:TextBox ID="TxtOTFechReg" runat="server" CssClass="form-control-sm heightCampo" TextMode="Date" Enabled="false" Width="11%" />
-                        <asp:Label ID="LblOTFechini" runat="server" CssClass="LblEtiquet" Text="Fecha Inicial:" />
-                        <asp:TextBox ID="TxtOTFechini" runat="server" CssClass="form-control-sm heightCampo" TextMode="Date" Enabled="false" Width="11%" />
-                        <asp:Label ID="LblOTFechFin" runat="server" CssClass="LblEtiquet" Text="Fecha Final:" />
-                        <asp:TextBox ID="TxtOTFechFin" runat="server" CssClass="form-control-sm heightCampo" TextMode="Date" Enabled="false" Width="11%" />
-                    </div>
-                    <div>
-                        <asp:Label ID="lblOtInsp" runat="server" CssClass="LblEtiquet" Text="Inspector:" />
-                        <asp:DropDownList ID="DdlOtInsp" runat="server" CssClass="heightCampo" Width="20%" Enabled="false" OnTextChanged="DdlOtInsp_TextChanged" AutoPostBack="true" />
-                        <asp:Label ID="lblOtLicInsp" runat="server" CssClass="LblEtiquet" Text="Licencia:" />
-                        <asp:DropDownList ID="DdlOtLicInsp" runat="server" CssClass="heightCampo" Width="8%" Enabled="false" />
-                        <asp:Label ID="lblOtRespons" runat="server" CssClass="LblEtiquet" Text="Responsable:" />
-                        <asp:DropDownList ID="DdlOtRespons" runat="server" CssClass="heightCampo" Width="20%" Enabled="false" />
-                        <asp:Label ID="LblOTBase" runat="server" CssClass="LblEtiquet" Text="Base:" />
-                        <asp:DropDownList ID="DdlOTBase" runat="server" CssClass="heightCampo" Width="16%" Enabled="false" />
-                        <asp:CheckBox ID="CkbCancel" runat="server" CssClass="LblEtiquet" Text="&nbspCancelar O.T." Enabled="false" />&nbsp&nbsp
-                        <asp:CheckBox ID="CkbOtBloqDet" runat="server" CssClass="LblEtiquet" Text="&nbspRercurso Bloqueado" Enabled="false" />
+                    <div class="CentrarContenedor">
+                        <div class="TitMRO">
+                            <h6 class="TextoSuperior">
+                                <asp:Label ID="LblTitCrearEDatosE" runat="server" Text="Datos MRO" /></h6>
+                        </div>
+                        <div class="table-responsive">
+                            <asp:CheckBox ID="CkbEjePasos" runat="server" CssClass="LblEtiquet" Text="&nbspEjecutar pasos" Enabled="false" Visible="false" />
+                            <asp:Button ID="BtnMroInsPre" CssClass="btn btn-outline-primary" runat="server" Text="Inspección Preliminar" OnClick="BtnMroInsPre_Click" Font-Size="11px" Visible="false" />
+                            <asp:Button ID="BtnMroPrDes" CssClass="btn btn-outline-primary" runat="server" Text="Pruebas antes de desarme" OnClick="BtnMroPrDes_Click" Font-Size="11px" Visible="false" />
+                            <asp:Button ID="BtnMroRteDes" CssClass="btn btn-outline-primary" runat="server" Text="Reporte del desarme" OnClick="BtnMroRteDes_Click" Font-Size="11px" Visible="false" />
+                            <asp:Button ID="BtnMroDanOc" CssClass="btn btn-outline-primary" runat="server" Text="Daños Escondidos" OnClick="BtnMroDanOc_Click" Font-Size="11px" Visible="false" />
+                            <asp:Button ID="BtnMroAccCorr" CssClass="btn btn-outline-primary" runat="server" Text="Acción Correctiva" OnClick="BtnMroAccCorr_Click" Font-Size="11px" Visible="false" />
+                            <asp:Button ID="BtnMroPrueF" CssClass="btn btn-outline-primary" runat="server" Text="Prueba final" OnClick="BtnMroPrueF_Click" Font-Size="11px" Visible="false" />
+                            <asp:Button ID="BtnMroCumpl" CssClass="btn btn-outline-primary" runat="server" Text="Cumplido / Verificado" OnClick="BtnMroCumpl_Click" Font-Size="11px" Visible="false" />
+                            <asp:Button ID="BtnMroTrabEje" CssClass="btn btn-info" runat="server" Text="Trabajo ejecutado" OnClick="BtnMroTrabEje_Click" Font-Size="11px" Visible="false" />
+                        </div>
+                        <div id="PPT-Taller" class="container-fluid px-3">
+                            <div id="PPT-Cliente" class="row DisnFila mt-2" style="--tam-btn: 10px; --alt-btn: 24px; --pad-btn: 2px;">
+                                <div class="col-6 col-md-3 col-lg-7 d-flex align-items-center gap-2">
+                                    <asp:Label ID="LblMroPpt" runat="server" CssClass="LblEtiquet" Text="Propuesta:" Visible="true" />
+                                    <asp:TextBox ID="TxtMroPpt" runat="server" CssClass="Form-control-sm heightCampo" Width="20%" step="0.01" Enabled="false" Visible="true" />
+                                    <asp:Label ID="LblMroCliente" runat="server" CssClass="LblEtiquet" Text="Cliente:" Visible="false" />
+                                    <asp:TextBox ID="TxtMroCliente" runat="server" CssClass="Form-control-sm heightCampo" Enabled="false" Visible="true" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg-5">
+                                    <asp:Label ID="LblMroTaller" runat="server" CssClass="LblEtiquet" Text="Taller:" Visible="true" />
+                                    <asp:DropDownList ID="DdlMroTaller" runat="server" CssClass="heightCampo" Enabled="false" Visible="true" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="TitDatosOT">
+                            <h6 class="TextoSuperior">
+                                <asp:Label ID="LblTitDatosGener" runat="server" Text="Datos Orden de Trabajo" /></h6>
+                        </div>
+                        <div id="Datos OT" class="px-3">
+                            <div id="Busq-Ccosto" class="row mt-2" style="--tam-btn: 10px; --alt-btn: 24px; --pad-btn: 2px;">
+                                <div class="col-6 col-md-3 col-lg-2 ConLabel">
+                                    <asp:Label ID="LblBusqOT" runat="server" CssClass="LblEtiquet" ForeColor="#800000" Font-Bold="true" Text="Consultar:" />
+                                    <asp:DropDownList ID="DdlBusqOT" runat="server" CssClass="heightCampo" OnTextChanged="DdlBusqOT_TextChanged" AutoPostBack="true" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg-3 ConLabel">
+                                    <asp:Label ID="LblAplicab" runat="server" CssClass="LblEtiquet" Text="Aplicabilidad:" />
+                                    <asp:TextBox ID="TxtAplicab" runat="server" CssClass="Form-control-sm heightCampo" Enabled="false" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg-3 ConLabel">
+                                    <asp:Label ID="LblOtPN" runat="server" CssClass="LblEtiquet" Text="P/N:" />
+                                    <asp:TextBox ID="TxtOtPN" runat="server" CssClass="Form-control-sm heightCampo" Enabled="false" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg-2 ConLabel">
+                                    <asp:Label ID="LblOTAero" runat="server" CssClass="LblEtiquet" Text="Aeronave:" />
+                                    <asp:DropDownList ID="DdlOTAero" runat="server" CssClass="heightCampo" Enabled="false" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg-2 ConLabel">
+                                    <asp:Label ID="LblOtCCosto" runat="server" CssClass="LblEtiquet" Text="C.costo:" />
+                                    <asp:DropDownList ID="DdlOtCCosto" runat="server" CssClass="heightCampo" Enabled="false" />
+                                </div>
+                            </div>
+                            <div id="Estado-FechaF" class="row mt-2" style="--tam-btn: 10px; --alt-btn: 24px; --pad-btn: 2px;">
+                                <div class="col-6 col-md-3 col-lg-2 ConLabel">
+                                    <asp:Label ID="LblOtEstado" runat="server" CssClass="LblEtiquet" Text="Estado:" />
+                                    <asp:DropDownList ID="DdlOtEstado" runat="server" CssClass="heightCampo" Enabled="false" OnTextChanged="DdlOtEstado_TextChanged" AutoPostBack="true" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg-2 ConLabel">
+                                    <asp:Label ID="LblOtEstaSec" runat="server" CssClass="LblEtiquet" Text="Estado Secundario:" />
+                                    <asp:DropDownList ID="DdlOtEstaSec" runat="server" CssClass="heightCampo" Width="10%" Enabled="false" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg-2 ConLabel">
+                                    <asp:Label ID="LblOTFechReg" runat="server" CssClass="LblEtiquet" Text="Fecha Registro:" />
+                                    <asp:TextBox ID="TxtOTFechReg" runat="server" CssClass="form-control-sm heightCampo" TextMode="Date" Enabled="false" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg-2 ConLabel">
+                                    <asp:Label ID="LblOTFechini" runat="server" CssClass="LblEtiquet" Text="Fecha Inicial:" />
+                                    <asp:TextBox ID="TxtOTFechini" runat="server" CssClass="form-control-sm heightCampo" TextMode="Date" Enabled="false" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg-2 ConLabel">
+                                    <asp:Label ID="LblOTFechFin" runat="server" CssClass="LblEtiquet" Text="Fecha Final:" />
+                                    <asp:TextBox ID="TxtOTFechFin" runat="server" CssClass="form-control-sm heightCampo" TextMode="Date" Enabled="false" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg-2 ConLabel">
+                                    <asp:Label ID="LblOTFechVenc" runat="server" CssClass="LblEtiquet" Text="Fecha Vence:" />
+                                    <asp:TextBox ID="TxtOTFechVenc" runat="server" CssClass="form-control-sm heightCampo" TextMode="Date" Enabled="false" />
+                                </div>
+                            </div>
+                        </div>
+                        <div id="Insp-Cancel" class="row mt-2" style="--tam-btn: 10px; --alt-btn: 24px; --pad-btn: 2px;">
+                            <div class="col-6 col-md-3 col-lg-3 ConLabel">
+                                <asp:Label ID="lblOtInsp" runat="server" CssClass="LblEtiquet" Text="Inspector:" />
+                                <asp:DropDownList ID="DdlOtInsp" runat="server" CssClass="heightCampo" Enabled="false" OnTextChanged="DdlOtInsp_TextChanged" AutoPostBack="true" />
+                            </div>
+                            <div class="col-6 col-md-3 col-lg-1 ConLabel">
+                                <asp:Label ID="lblOtLicInsp" runat="server" CssClass="LblEtiquet" Text="Licencia:" />
+                                <asp:DropDownList ID="DdlOtLicInsp" runat="server" CssClass="heightCampo" Enabled="false" />
+                            </div>
+                            <div class="col-6 col-md-3 col-lg-3 ConLabel">
+                                <asp:Label ID="lblOtRespons" runat="server" CssClass="LblEtiquet" Text="Responsable:" />
+                                <asp:DropDownList ID="DdlOtRespons" runat="server" CssClass="heightCampo" Enabled="false" />
+                            </div>
+                            <div class="col-6 col-md-3 col-lg-3 ConLabel">
+                                <asp:Label ID="LblOTBase" runat="server" CssClass="LblEtiquet" Text="Base:" />
+                                <asp:DropDownList ID="DdlOTBase" runat="server" CssClass="heightCampo" Enabled="false" />
+                            </div>
+                            <div class="col-6 col-md-3 col-lg-2 ConLabel">
+                                <asp:CheckBox ID="CkbOtBloqDet" runat="server" CssClass="LblEtiquet" Text="&nbspRercurso Bloqueado" Enabled="false" /><br />
+                                <asp:CheckBox ID="CkbCancel" runat="server" CssClass="LblEtiquet" Text="&nbspCancelar O.T." Enabled="false" />
+                            </div>
+                        </div>
                     </div>
                     <div class="table-responsive">
                         <asp:Table runat="server" Width="98%">
@@ -253,8 +296,7 @@
                         <asp:TextBox ID="TxtCSO" runat="server" CssClass="form-control-sm heightCampo" Width="6%" TextMode="Number" step="0.01" onkeypress="return Decimal(event);" Enabled="false" />
                         <asp:Label ID="LblCSR" runat="server" CssClass="LblEtiquet" Text="CSR:" />
                         <asp:TextBox ID="TxtCSR" runat="server" CssClass="form-control-sm heightCampo" Width="6%" TextMode="Number" step="0.01" onkeypress="return Decimal(event);" Enabled="false" />
-                        <asp:Label ID="LblOTFechVenc" runat="server" CssClass="LblEtiquet" Text="Fecha Vence:" />
-                        <asp:TextBox ID="TxtOTFechVenc" runat="server" CssClass="form-control-sm heightCampo" TextMode="Date" Enabled="false" Width="11%" />
+
                     </div>
                     <br />
                     <div id="Botones" class="container-fluid px-2">
@@ -287,6 +329,7 @@
                                 <asp:Button ID="BtnOTAbiertas8PasCump" runat="server" CssClass="DisnBotn btn btn-primary" Width="100%" OnClientClick="target ='';" OnClick="BtnOtAbiertas8PasCump_Click" Text="O.T. Abiertas" ToolTip="O.T. abiertas con el paso 8 cumplido" Visible="false" />
                             </div>
                         </div>
+                    </div>
                     </div>
                 </asp:View>
                 <asp:View ID="Vw1OTDetTec" runat="server">
@@ -762,298 +805,312 @@
                     </div>
                 </asp:View>
                 <asp:View ID="Vw7Manto" runat="server">
-                    <asp:ImageButton ID="IbtCerrarRte" runat="server" ToolTip="regresar" CssClass="BtnCerrar" ImageUrl="~/images/CerrarV1.png" OnClick="IbtCerrarRte_Click" ImageAlign="Right" />
-                    <asp:Label ID="LblRteBusq" runat="server" CssClass="LblEtiquet" ForeColor="#800000" Font-Bold="true" Text="Consultar:" />
-                    <asp:DropDownList ID="DdlBusqRte" runat="server" CssClass="Campos" OnTextChanged="DdlBusqRte_TextChanged" AutoPostBack="true" Width="20%"></asp:DropDownList>
-                    <asp:Label ID="LblAeroRte" runat="server" CssClass="LblEtiquet" Text="Aeronave:"></asp:Label>
-                    <asp:DropDownList ID="DdlAeroRte" runat="server" CssClass="Campos" Width="15%" Enabled="false"></asp:DropDownList>
-                    <asp:Label ID="LblOtSec" runat="server" CssClass="LblEtiquet" Text="Sub OT / Reserva:"></asp:Label>
-                    <asp:TextBox ID="TxtOtSec" runat="server" CssClass="Form-control-sm heightCampo" Width="7%" step="0.01" Enabled="false" Visible="false" />
-                    <asp:TextBox ID="TxtCodigoOtSec" runat="server" CssClass="Form-control-sm heightCampo" Width="7%" step="0.01" Enabled="false" />
-                    <asp:Label ID="LblRteNumPaso" runat="server" CssClass="LblEtiquet" Text="Paso:"></asp:Label>
-                    <asp:TextBox ID="TxtNumPaso" runat="server" CssClass="Form-control-sm heightCampo" Width="7%" step="0.01" Enabled="false" />&nbsp&nbsp&nbsp
-                    <asp:Label ID="LblNotif" runat="server" CssClass="LblEtiquet" Text="Notif:" Visible="false" />
-                    <asp:CheckBox ID="CkbNotif" runat="server" CssClass="LblEtiquet" Font-Size="12px" Text="" Enabled="false" Visible="false" />
-                    <h6 class="TextoSuperior">
-                        <asp:Label ID="LblTitRteManto" runat="server" Text="Reportes de mantenimiento"></asp:Label></h6>
-                    <asp:Table runat="server">
-                        <asp:TableRow>
-                            <asp:TableCell Width="1%">
-                                <asp:Label ID="LblNroRte" runat="server" CssClass="LblEtiquet" Text="Número:"></asp:Label>
-                            </asp:TableCell>
-                            <asp:TableCell Width="4%">
-                                <asp:TextBox ID="TxtNroRte" runat="server" CssClass="form-control heightCampo" Enabled="false" TextMode="Number" onkeypress="return solonumeros(event);" Text="0" Width="100%" Visible="false" />
-                                <asp:TextBox ID="TxtCodigoRte" runat="server" CssClass="form-control heightCampo" Enabled="false" Text="" Width="100%" />
-                            </asp:TableCell>
-                            <asp:TableCell Width="4%">
-                                <asp:TextBox ID="TxtConsTall" runat="server" CssClass="form-control heightCampo" MaxLength="15" Enabled="false" Width="90%"></asp:TextBox>
-                            </asp:TableCell>
-                            <asp:TableCell Width="1%">
-                                <asp:Label ID="LblTipRte" runat="server" CssClass="LblEtiquet" Text="Tipo Reporte:"></asp:Label>
-                            </asp:TableCell>
-                            <asp:TableCell Width="5%">
-                                <asp:DropDownList ID="DdlTipRte" runat="server" CssClass="heightCampo" Enabled="false" Width="95%"></asp:DropDownList>
-                            </asp:TableCell>
-                            <asp:TableCell Width="1%">
-                                <asp:Label ID="LblFuente" runat="server" CssClass="LblEtiquet" Text="Fuente:"></asp:Label>
-                            </asp:TableCell>
-                            <asp:TableCell Width="4%">
-                                <asp:DropDownList ID="DdlFuente" runat="server" CssClass="heightCampo" Enabled="false" Width="95%"></asp:DropDownList>
-                            </asp:TableCell>
-                            <asp:TableCell Width="1%">
-                                <asp:Label ID="LblCasi" runat="server" CssClass="LblEtiquet" Text="Casilla:"></asp:Label>
-                            </asp:TableCell>
-                            <asp:TableCell Width="3%">
-                                <asp:TextBox ID="TxtCas" runat="server" CssClass="form-control heightCampo" Enabled="false" TextMode="Number" onkeypress="return solonumeros(event);" Text="0" Width="100%" Font-Size="10px"></asp:TextBox>
-                            </asp:TableCell>
-                            <asp:TableCell Width="1%">
-                                <asp:Label ID="LblTall" runat="server" CssClass="LblEtiquet" Text="Taller:"></asp:Label>
-                            </asp:TableCell>
-                            <asp:TableCell Width="7%">
-                                <asp:DropDownList ID="DdlTall" runat="server" CssClass="heightCampo" Enabled="false" Width="95%" />
-                            </asp:TableCell>
-                            <asp:TableCell Width="1%">
-                                <asp:Label ID="LblEstad" runat="server" CssClass="LblEtiquet" Text="Estado:" />
-                            </asp:TableCell>
-                            <asp:TableCell ColumnSpan="3" Width="6%">
-                                <asp:DropDownList ID="DdlRteEstad" runat="server" CssClass="heightCampo" Enabled="false" Width="95%" OnTextChanged="DdlRteEstad_TextChanged" AutoPostBack="true" />
-                            </asp:TableCell>
+                    <div class="CentrarContenedor">
+                        <asp:ImageButton ID="IbtCerrarRte" runat="server" ToolTip="regresar" CssClass="BtnCerrar" ImageUrl="~/images/CerrarV1.png" OnClick="IbtCerrarRte_Click" ImageAlign="Right" />
+                        <div id="OT-WS" class="container-fluid px-3">
+                            <div id="Busq-Not" class="row DisnFila mt-2" style="--tam-btn: 10px; --alt-btn: 24px; --pad-btn: 2px;">
+                                <div class="col-6 col-md-3 col-lg-3">
+                                    <asp:Label ID="LblRteBusq" runat="server" CssClass="LblEtiquet" ForeColor="#800000" Font-Bold="true" Text="Consultar:" />
+                                    <asp:DropDownList ID="DdlBusqRte" runat="server" CssClass="Campos" OnTextChanged="DdlBusqRte_TextChanged" AutoPostBack="true" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg-3">
+                                    <asp:Label ID="LblAeroRte" runat="server" CssClass="LblEtiquet" Text="Aeronave:" />
+                                    <asp:DropDownList ID="DdlAeroRte" runat="server" CssClass="Campos" Enabled="false" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg-3">
+                                    <asp:Label ID="LblOtSec" runat="server" CssClass="LblEtiquet" Text="Sub OT / Reserva:"></asp:Label>
+                                    <asp:TextBox ID="TxtOtSec" runat="server" CssClass="Form-control-sm heightCampo" Width="1%" step="0.01" Enabled="false" Visible="false" />
+                                    <asp:TextBox ID="TxtCodigoOtSec" runat="server" CssClass="Form-control-sm heightCampo" Width="60%" step="0.01" Enabled="false" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg-1">
+                                    <asp:Label ID="LblRteNumPaso" runat="server" CssClass="LblEtiquet" Text="Paso:"></asp:Label>
+                                    <asp:TextBox ID="TxtNumPaso" runat="server" CssClass="Form-control-sm heightCampo" step="0.01" Enabled="false" />
+                                </div>
+                                <div class="col-6 col-md-3 col-lg-1 ConLabel">                                   
+                                    <asp:CheckBox ID="CkbNotif" runat="server" CssClass="LblEtiquet" Font-Size="12px" Text="" Enabled="false" Visible="false" />
+                                </div>
+                            </div>
+                        </div>
+                        <h6 class="TextoSuperior">
+                            <asp:Label ID="LblTitRteManto" runat="server" Text="Reportes de mantenimiento" /></h6>
+                        <asp:Table runat="server">
+                            <asp:TableRow>
+                                <asp:TableCell Width="1%">
+                                    <asp:Label ID="LblNroRte" runat="server" CssClass="LblEtiquet" Text="Número:"></asp:Label>
+                                </asp:TableCell>
+                                <asp:TableCell Width="4%">
+                                    <asp:TextBox ID="TxtNroRte" runat="server" CssClass="form-control heightCampo" Enabled="false" TextMode="Number" onkeypress="return solonumeros(event);" Text="0" Width="100%" Visible="false" />
+                                    <asp:TextBox ID="TxtCodigoRte" runat="server" CssClass="form-control heightCampo" Enabled="false" Text="" Width="100%" />
+                                </asp:TableCell>
+                                <asp:TableCell Width="4%">
+                                    <asp:TextBox ID="TxtConsTall" runat="server" CssClass="form-control heightCampo" MaxLength="15" Enabled="false" Width="90%"></asp:TextBox>
+                                </asp:TableCell>
+                                <asp:TableCell Width="1%">
+                                    <asp:Label ID="LblTipRte" runat="server" CssClass="LblEtiquet" Text="Tipo Reporte:"></asp:Label>
+                                </asp:TableCell>
+                                <asp:TableCell Width="5%">
+                                    <asp:DropDownList ID="DdlTipRte" runat="server" CssClass="heightCampo" Enabled="false" Width="95%"></asp:DropDownList>
+                                </asp:TableCell>
+                                <asp:TableCell Width="1%">
+                                    <asp:Label ID="LblFuente" runat="server" CssClass="LblEtiquet" Text="Fuente:"></asp:Label>
+                                </asp:TableCell>
+                                <asp:TableCell Width="4%">
+                                    <asp:DropDownList ID="DdlFuente" runat="server" CssClass="heightCampo" Enabled="false" Width="95%"></asp:DropDownList>
+                                </asp:TableCell>
+                                <asp:TableCell Width="1%">
+                                    <asp:Label ID="LblCasi" runat="server" CssClass="LblEtiquet" Text="Casilla:"></asp:Label>
+                                </asp:TableCell>
+                                <asp:TableCell Width="3%">
+                                    <asp:TextBox ID="TxtCas" runat="server" CssClass="form-control heightCampo" Enabled="false" TextMode="Number" onkeypress="return solonumeros(event);" Text="0" Width="100%" Font-Size="10px"></asp:TextBox>
+                                </asp:TableCell>
+                                <asp:TableCell Width="1%">
+                                    <asp:Label ID="LblTall" runat="server" CssClass="LblEtiquet" Text="Taller:"></asp:Label>
+                                </asp:TableCell>
+                                <asp:TableCell Width="7%">
+                                    <asp:DropDownList ID="DdlTall" runat="server" CssClass="heightCampo" Enabled="false" Width="95%" />
+                                </asp:TableCell>
+                                <asp:TableCell Width="1%">
+                                    <asp:Label ID="LblEstad" runat="server" CssClass="LblEtiquet" Text="Estado:" />
+                                </asp:TableCell>
+                                <asp:TableCell ColumnSpan="3" Width="6%">
+                                    <asp:DropDownList ID="DdlRteEstad" runat="server" CssClass="heightCampo" Enabled="false" Width="95%" OnTextChanged="DdlRteEstad_TextChanged" AutoPostBack="true" />
+                                </asp:TableCell>
 
-                        </asp:TableRow>
-                        <asp:TableRow>
-                            <asp:TableCell>
-                                <asp:Label ID="LblClasf" runat="server" CssClass="LblEtiquet" Text="Clasificación:" />
-                            </asp:TableCell><asp:TableCell ColumnSpan="2">
-                                <asp:DropDownList ID="DdlRteClasf" runat="server" CssClass="heightCampo" Enabled="false" Width="95%" OnTextChanged="DdlRteClasf_TextChanged" AutoPostBack="true" />
-                            </asp:TableCell><asp:TableCell>
-                                <asp:Label ID="LblCatgr" runat="server" CssClass="LblEtiquet" Text="Categoria:" />
-                            </asp:TableCell><asp:TableCell>
-                                <asp:DropDownList ID="DdlCatgr" runat="server" CssClass="heightCampo" Enabled="false" Width="95%" OnTextChanged="DdlCatgr_TextChanged" AutoPostBack="true" />
-                            </asp:TableCell><asp:TableCell>
-                                <asp:Label ID="LblDocRef" runat="server" CssClass="LblEtiquet" Text="Docum. Referenc.:" />
-                            </asp:TableCell><asp:TableCell>
-                                <asp:TextBox ID="TxtDocRef" runat="server" CssClass="form-control heightCampo" MaxLength="20" Enabled="false" Width="95%" />
-                            </asp:TableCell><asp:TableCell>
-                                <asp:Label ID="LblPosRte" runat="server" CssClass="LblEtiquet" Text="Posición:" />
-                            </asp:TableCell><asp:TableCell ColumnSpan="2">
-                                <asp:DropDownList ID="DdlPosRte" runat="server" CssClass="heightCampo" Enabled="false" Width="100%" />
-                            </asp:TableCell><asp:TableCell ColumnSpan="5">
-                                <asp:Table runat="server">
-                                    <asp:TableRow>
-                                        <asp:TableCell>
-                                            <asp:Label ID="LblAta" runat="server" CssClass="LblEtiquet" Text="Ata:" />
-                                        </asp:TableCell>
-                                        <asp:TableCell Width="99%">
-                                            <asp:DropDownList ID="DdlAtaRte" runat="server" CssClass="heightCampo" Enabled="false" Width="100%" />
-                                        </asp:TableCell>
-                                    </asp:TableRow>
-                                </asp:Table>
-                            </asp:TableCell>
-                        </asp:TableRow>
-                        <asp:TableRow>
-                            <asp:TableCell>
-                                <asp:Label ID="Generado" runat="server" CssClass="LblEtiquet" Text="Generado:" />
-                            </asp:TableCell>
-                            <asp:TableCell ColumnSpan="2">
-                                <asp:DropDownList ID="DdlGenerado" runat="server" CssClass="heightCampo" Enabled="false" Width="95%" OnTextChanged="DdlGenerado_TextChanged" AutoPostBack="true" />
-                            </asp:TableCell>
-                            <asp:TableCell>
-                                <asp:Label ID="LblLicGene" runat="server" CssClass="LblEtiquet" Text="Licencia:" />
-                            </asp:TableCell>
-                            <asp:TableCell>
-                                <asp:DropDownList ID="DdlLicGene" runat="server" CssClass="heightCampo" Enabled="false" Width="95%" />
-                            </asp:TableCell>
-                            <asp:TableCell ColumnSpan="5">
-                                <table style="width: 100%;">
-                                    <tr>
-                                        <td>
-                                            <asp:Label ID="LblFecDet" runat="server" CssClass="LblEtiquet" Text="Fecha:" /></td>
-                                        <td>
-                                            <asp:TextBox ID="TxtRteFecDet" runat="server" CssClass="form-control heightCampo" Enabled="false" onKeyDown="return false" TextMode="Date" Width="90%" Font-Size="11px" OnTextChanged="TxtRteFecDet_TextChanged" AutoPostBack="true" />
-                                        </td>
-                                        <td>
-                                            <asp:Label ID="LblFecProy" runat="server" CssClass="LblEtiquet" Text="Proyec.:" /></td>
-                                        <td>
-                                            <asp:TextBox ID="TxtFecPry" runat="server" CssClass="form-control heightCampo" Enabled="false" TextMode="Date" Width="90%" Font-Size="10.5px" />
+                            </asp:TableRow>
+                            <asp:TableRow>
+                                <asp:TableCell>
+                                    <asp:Label ID="LblClasf" runat="server" CssClass="LblEtiquet" Text="Clasificación:" />
+                                </asp:TableCell><asp:TableCell ColumnSpan="2">
+                                    <asp:DropDownList ID="DdlRteClasf" runat="server" CssClass="heightCampo" Enabled="false" Width="95%" OnTextChanged="DdlRteClasf_TextChanged" AutoPostBack="true" />
+                                </asp:TableCell><asp:TableCell>
+                                    <asp:Label ID="LblCatgr" runat="server" CssClass="LblEtiquet" Text="Categoria:" />
+                                </asp:TableCell><asp:TableCell>
+                                    <asp:DropDownList ID="DdlCatgr" runat="server" CssClass="heightCampo" Enabled="false" Width="95%" OnTextChanged="DdlCatgr_TextChanged" AutoPostBack="true" />
+                                </asp:TableCell><asp:TableCell>
+                                    <asp:Label ID="LblDocRef" runat="server" CssClass="LblEtiquet" Text="Docum. Referenc.:" />
+                                </asp:TableCell><asp:TableCell>
+                                    <asp:TextBox ID="TxtDocRef" runat="server" CssClass="form-control heightCampo" MaxLength="20" Enabled="false" Width="95%" />
+                                </asp:TableCell><asp:TableCell>
+                                    <asp:Label ID="LblPosRte" runat="server" CssClass="LblEtiquet" Text="Posición:" />
+                                </asp:TableCell><asp:TableCell ColumnSpan="2">
+                                    <asp:DropDownList ID="DdlPosRte" runat="server" CssClass="heightCampo" Enabled="false" Width="100%" />
+                                </asp:TableCell><asp:TableCell ColumnSpan="5">
+                                    <asp:Table runat="server">
+                                        <asp:TableRow>
+                                            <asp:TableCell>
+                                                <asp:Label ID="LblAta" runat="server" CssClass="LblEtiquet" Text="Ata:" />
+                                            </asp:TableCell>
+                                            <asp:TableCell Width="99%">
+                                                <asp:DropDownList ID="DdlAtaRte" runat="server" CssClass="heightCampo" Enabled="false" Width="100%" />
+                                            </asp:TableCell>
+                                        </asp:TableRow>
+                                    </asp:Table>
+                                </asp:TableCell>
+                            </asp:TableRow>
+                            <asp:TableRow>
+                                <asp:TableCell>
+                                    <asp:Label ID="Generado" runat="server" CssClass="LblEtiquet" Text="Generado:" />
+                                </asp:TableCell>
+                                <asp:TableCell ColumnSpan="2">
+                                    <asp:DropDownList ID="DdlGenerado" runat="server" CssClass="heightCampo" Enabled="false" Width="95%" OnTextChanged="DdlGenerado_TextChanged" AutoPostBack="true" />
+                                </asp:TableCell>
+                                <asp:TableCell>
+                                    <asp:Label ID="LblLicGene" runat="server" CssClass="LblEtiquet" Text="Licencia:" />
+                                </asp:TableCell>
+                                <asp:TableCell>
+                                    <asp:DropDownList ID="DdlLicGene" runat="server" CssClass="heightCampo" Enabled="false" Width="95%" />
+                                </asp:TableCell>
+                                <asp:TableCell ColumnSpan="5">
+                                    <table style="width: 100%;">
+                                        <tr>
+                                            <td>
+                                                <asp:Label ID="LblFecDet" runat="server" CssClass="LblEtiquet" Text="Fecha:" /></td>
+                                            <td>
+                                                <asp:TextBox ID="TxtRteFecDet" runat="server" CssClass="form-control heightCampo" Enabled="false" onKeyDown="return false" TextMode="Date" Width="90%" Font-Size="11px" OnTextChanged="TxtRteFecDet_TextChanged" AutoPostBack="true" />
+                                            </td>
+                                            <td>
+                                                <asp:Label ID="LblFecProy" runat="server" CssClass="LblEtiquet" Text="Proyec.:" /></td>
+                                            <td>
+                                                <asp:TextBox ID="TxtFecPry" runat="server" CssClass="form-control heightCampo" Enabled="false" TextMode="Date" Width="90%" Font-Size="10.5px" />
 
-                                        </td>
-                                    </tr>
-                                </table>
-                            </asp:TableCell>
-                            <asp:TableCell ColumnSpan="1">
-                                <asp:Label ID="LblOtRte" runat="server" CssClass="LblEtiquet" Text="OT Ppal:" />
-                                <asp:TextBox ID="TxtRteOt" runat="server" CssClass="heightCampo" Enabled="false" Width="66%" Visible="false" />
-                                <asp:TextBox ID="TxtRteCodOt" runat="server" CssClass="heightCampo" Enabled="false" Width="66%" />
-                            </asp:TableCell>
-                            <asp:TableCell>
-                                <asp:Label ID="LblBasRte" runat="server" CssClass="LblEtiquet" Text="Base:" />
-                            </asp:TableCell>
-                            <asp:TableCell ColumnSpan="3">
-                                <asp:DropDownList ID="DdlBasRte" runat="server" CssClass="heightCampo" Enabled="false" Width="80%" />
-                            </asp:TableCell>
-                        </asp:TableRow>
-                        <asp:TableRow>
-                            <asp:TableCell>
-                                <asp:Label ID="LblCumpl" runat="server" CssClass="LblEtiquet" Text="Cumplido:" />
-                            </asp:TableCell>
-                            <asp:TableCell ColumnSpan="2">
-                                <asp:DropDownList ID="DdlCumpl" runat="server" CssClass="heightCampo" Enabled="false" Width="95%" OnTextChanged="DdlCumpl_TextChanged" AutoPostBack="true" />
-                            </asp:TableCell>
-                            <asp:TableCell>
-                                <asp:Label ID="LblLicCump" runat="server" CssClass="LblEtiquet" Text="Licencia:" />
-                            </asp:TableCell>
-                            <asp:TableCell>
-                                <asp:DropDownList ID="DdlLicCump" runat="server" CssClass="heightCampo" Enabled="false" Width="95%" />
-                            </asp:TableCell>
-                            <asp:TableCell>
-                                <asp:Label ID="LblFecCump" runat="server" CssClass="LblEtiquet" Text="Fecha Cumplim.:" />
-                            </asp:TableCell>
-                            <asp:TableCell ID="TbClFecCump">
-                                <asp:Table runat="server">
-                                    <asp:TableRow>
-                                        <asp:TableCell>
-                                            <asp:TextBox ID="TxtFecCump" runat="server" CssClass="form-control heightCampo" Enabled="false" TextMode="Date" Width="90%" Font-Size="11px" />
-                                        </asp:TableCell>
-                                    </asp:TableRow>
-                                </asp:Table>
-                            </asp:TableCell>
-                            <asp:TableCell ColumnSpan="6">
-                                <asp:Table runat="server">
-                                    <asp:TableRow>
-                                        <asp:TableCell>
-                                            <asp:Label ID="lblProgr" runat="server" CssClass="LblEtiquet" Text="Programado:" />
-                                            &nbsp
-                                        </asp:TableCell>
-                                        <asp:TableCell>
-                                            <asp:Label ID="LblPgSi" runat="server" CssClass="LblEtiquet" Text="Sí" />
-                                        </asp:TableCell>
-                                        <asp:TableCell>
-                                            <asp:RadioButton ID="RdbPgSi" runat="server" TextAlign="Left" GroupName="Prog" Enabled="false" />
-                                        </asp:TableCell>
-                                        <asp:TableCell>
-                                            <asp:Label ID="LblPgNo" runat="server" CssClass="LblEtiquet" Text="No" />
-                                        </asp:TableCell>
-                                        <asp:TableCell>
-                                            <asp:RadioButton ID="RdbPgNo" runat="server" TextAlign="Left" GroupName="Prog" Enabled="false" />
-                                        </asp:TableCell>
-                                        <asp:TableCell>
-                                            &nbsp;&nbsp;&nbsp;&nbsp<asp:Label ID="LblFallC" runat="server" CssClass="LblEtiquet" Text="Falla Confirmada:" />&nbsp
-                                        </asp:TableCell>
-                                        <asp:TableCell>
-                                            <asp:Label ID="LblSi" runat="server" CssClass="LblEtiquet" Text="Sí" />
-                                        </asp:TableCell>
-                                        <asp:TableCell>
-                                            <asp:RadioButton ID="RdbFlCSi" runat="server" TextAlign="Left" GroupName="FallaC" Enabled="false" />
-                                        </asp:TableCell>
-                                        <asp:TableCell>
-                                            <asp:Label ID="LblNo" runat="server" CssClass="LblEtiquet" Text="No" />
-                                        </asp:TableCell>
-                                        <asp:TableCell>
-                                            <asp:RadioButton ID="RdbFlCNo" runat="server" TextAlign="Left" GroupName="FallaC" Enabled="false" />
-                                        </asp:TableCell>
-                                        <asp:TableCell>
-                                            &nbsp;&nbsp<asp:Label ID="LblRII" runat="server" CssClass="LblEtiquet" Text="R.I.I.:" />
-                                        </asp:TableCell>
-                                        <asp:TableCell>
-                                            <asp:CheckBox ID="CkbRII" runat="server" CssClass="LblEtiquet" Text="" Enabled="false" />
-                                        </asp:TableCell>
-                                    </asp:TableRow>
-                                </asp:Table>
-                            </asp:TableCell>
-                        </asp:TableRow>
-                        <asp:TableRow>
-                            <asp:TableCell>
-                                <asp:Label ID="LblPnRte" runat="server" CssClass="LblEtiquet" Text="P/N:" />
-                            </asp:TableCell>
-                            <asp:TableCell ColumnSpan="2">
-                                <asp:DropDownList ID="DdlPnRte" runat="server" CssClass="heightCampo" Enabled="false" Width="95%" />
-                            </asp:TableCell>
-                            <asp:TableCell>
-                                <asp:Label ID="LblSnRte" runat="server" CssClass="LblEtiquet" Text="S/N:" />
-                            </asp:TableCell>
-                            <asp:TableCell>
-                                <asp:TextBox ID="TxtSnRte" runat="server" CssClass="form-control heightCampo" MaxLength="20" Enabled="false" Width="95%" />
-                            </asp:TableCell>
-                            <asp:TableCell>
-                                <asp:Label ID="LblTtlAKSN" runat="server" CssClass="LblEtiquet" Text="TT AK/Comp:" Visible="false" />
-                            </asp:TableCell>
-                            <asp:TableCell>
-                                <asp:TextBox ID="TxtTtlAKSN" runat="server" CssClass="form-control heightCampo" Width="85%" step="0.01" TextMode="Number" onkeypress="return Decimal(event);" Enabled="false" Visible="false" OnTextChanged="TxtTtlAKSN_TextChanged" AutoPostBack="true" />
-                            </asp:TableCell>
-                            <asp:TableCell>
-                                <asp:Label ID="LblHPrxCu" runat="server" CssClass="LblEtiquet" Text="H. Prox. Cumpl.:" Visible="false" />
-                            </asp:TableCell>
-                            <asp:TableCell ColumnSpan="2">
-                                <asp:TextBox ID="TxtHPrxCu" runat="server" CssClass="form-control heightCampo" Width="85%" TextMode="Number" step="0.01" onkeypress="return Decimal(event);" Enabled="false" Visible="false" OnTextChanged="TxtHPrxCu_TextChanged" AutoPostBack="true" />
-                            </asp:TableCell>
-                            <asp:TableCell ColumnSpan="2">
-                                <asp:Label ID="LblNexDue" runat="server" CssClass="LblEtiquet" Text="Next Due:" Visible="false" />
-                                <asp:TextBox ID="TxtNexDue" runat="server" CssClass="Form-control-sm heightCampo" Width="55%" step="0.01" onkeypress="return Decimal(event);" Enabled="false" Visible="false" />
-                            </asp:TableCell>
-                            <asp:TableCell>                               
-                            </asp:TableCell>
-                        </asp:TableRow>
-                        <asp:TableRow>
-                            <asp:TableCell></asp:TableCell>
-                        </asp:TableRow>
-                        <asp:TableRow>
-                            <asp:TableCell></asp:TableCell>
-                        </asp:TableRow>
-                        <asp:TableRow>
-                            <asp:TableCell>
-                                <asp:Label ID="LblDescRte" runat="server" CssClass="LblEtiquet" Text="Descripción Reporte:" />
-                            </asp:TableCell>
-                            <asp:TableCell ColumnSpan="5">
-                                <asp:TextBox ID="TxtDescRte" runat="server" CssClass=" form-control-sm TextMultiLine" Enabled="false" TextMode="MultiLine" MaxLength="1000" Width="80%" />
-                            </asp:TableCell>
-                            <asp:TableCell>
-                                <asp:Label ID="LblAccCorr" runat="server" CssClass="LblEtiquet" Text="Acción Correctiva:" />
-                            </asp:TableCell>
-                            <asp:TableCell ColumnSpan="6">
-                                <asp:TextBox ID="txtAccCrr" runat="server" CssClass="form-control-sm TextMultiLine" Enabled="false" TextMode="MultiLine" MaxLength="1000" Width="80%" />
-                            </asp:TableCell>
-                        </asp:TableRow>
-                        <asp:TableRow>
-                            <asp:TableCell></asp:TableCell>
-                        </asp:TableRow>
-                        <asp:TableRow>
-                            <asp:TableCell></asp:TableCell>
-                        </asp:TableRow>
-                        <asp:TableRow>
-                            <asp:TableCell>
-                                <asp:Label ID="AcciParc" runat="server" CssClass="LblEtiquet" Text="Acción parcial:" />
-                            </asp:TableCell>
-                            <asp:TableCell ColumnSpan="4">
-                                <asp:TextBox ID="TxtAcciParc" runat="server" CssClass="form-control TextMultiLine" Enabled="false" TextMode="MultiLine" MaxLength="254" />
-                            </asp:TableCell>
-                            <asp:TableCell>
-                                <asp:Label ID="LblTecDif" runat="server" CssClass="LblEtiquet" Text="Técnico Difiere:" />
-                            </asp:TableCell>
-                            <asp:TableCell ColumnSpan="2">
-                                <asp:DropDownList ID="DdlTecDif" runat="server" CssClass="heightCampo" Enabled="false" />
-                            </asp:TableCell>
-                            <asp:TableCell ColumnSpan="7">
-                                <h6 class="TextoSuperior">
-                                    <asp:Label ID="LblTitDatosVer" runat="server" Text="Datos de verificación" /></h6>
-                                <asp:Table runat="server" Width="100%">
-                                    <asp:TableRow>
-                                        <asp:TableCell>
-                                            <asp:Label ID="LblVerif" runat="server" CssClass="LblEtiquet" Text="Verifica:" />
-                                        </asp:TableCell>
-                                        <asp:TableCell Width="53%">
-                                            <asp:DropDownList ID="DdlVerif" runat="server" CssClass="heightCampo" Enabled="false" />
-                                        </asp:TableCell>
-                                        <asp:TableCell Width="30%">
-                                            <asp:DropDownList ID="DdlLicVer" runat="server" CssClass="heightCampo" Enabled="false" Font-Size="10px" />
-                                        </asp:TableCell>
-                                        <asp:TableCell Width="17%">
-                                            <asp:CheckBox ID="CkbTearDown" runat="server" CssClass="LblEtiquet" Text="Teardown" Enabled="false" />
-                                        </asp:TableCell>
-                                    </asp:TableRow>
-                                </asp:Table>
-                            </asp:TableCell>
-                        </asp:TableRow>
-                        <%-- <asp:TableRow>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </asp:TableCell>
+                                <asp:TableCell ColumnSpan="1">
+                                    <asp:Label ID="LblOtRte" runat="server" CssClass="LblEtiquet" Text="OT Ppal:" />
+                                    <asp:TextBox ID="TxtRteOt" runat="server" CssClass="heightCampo" Enabled="false" Width="66%" Visible="false" />
+                                    <asp:TextBox ID="TxtRteCodOt" runat="server" CssClass="heightCampo" Enabled="false" Width="66%" />
+                                </asp:TableCell>
+                                <asp:TableCell>
+                                    <asp:Label ID="LblBasRte" runat="server" CssClass="LblEtiquet" Text="Base:" />
+                                </asp:TableCell>
+                                <asp:TableCell ColumnSpan="3">
+                                    <asp:DropDownList ID="DdlBasRte" runat="server" CssClass="heightCampo" Enabled="false" Width="80%" />
+                                </asp:TableCell>
+                            </asp:TableRow>
+                            <asp:TableRow>
+                                <asp:TableCell>
+                                    <asp:Label ID="LblCumpl" runat="server" CssClass="LblEtiquet" Text="Cumplido:" />
+                                </asp:TableCell>
+                                <asp:TableCell ColumnSpan="2">
+                                    <asp:DropDownList ID="DdlCumpl" runat="server" CssClass="heightCampo" Enabled="false" Width="95%" OnTextChanged="DdlCumpl_TextChanged" AutoPostBack="true" />
+                                </asp:TableCell>
+                                <asp:TableCell>
+                                    <asp:Label ID="LblLicCump" runat="server" CssClass="LblEtiquet" Text="Licencia:" />
+                                </asp:TableCell>
+                                <asp:TableCell>
+                                    <asp:DropDownList ID="DdlLicCump" runat="server" CssClass="heightCampo" Enabled="false" Width="95%" />
+                                </asp:TableCell>
+                                <asp:TableCell>
+                                    <asp:Label ID="LblFecCump" runat="server" CssClass="LblEtiquet" Text="Fecha Cumplim.:" />
+                                </asp:TableCell>
+                                <asp:TableCell ID="TbClFecCump">
+                                    <asp:Table runat="server">
+                                        <asp:TableRow>
+                                            <asp:TableCell>
+                                                <asp:TextBox ID="TxtFecCump" runat="server" CssClass="form-control heightCampo" Enabled="false" TextMode="Date" Width="90%" Font-Size="11px" />
+                                            </asp:TableCell>
+                                        </asp:TableRow>
+                                    </asp:Table>
+                                </asp:TableCell>
+                                <asp:TableCell ColumnSpan="6">
+                                    <asp:Table runat="server">
+                                        <asp:TableRow>
+                                            <asp:TableCell>
+                                                <asp:Label ID="lblProgr" runat="server" CssClass="LblEtiquet" Text="Programado:" />
+                                                &nbsp
+                                            </asp:TableCell>
+                                            <asp:TableCell>
+                                                <asp:Label ID="LblPgSi" runat="server" CssClass="LblEtiquet" Text="Sí" />
+                                            </asp:TableCell>
+                                            <asp:TableCell>
+                                                <asp:RadioButton ID="RdbPgSi" runat="server" TextAlign="Left" GroupName="Prog" Enabled="false" />
+                                            </asp:TableCell>
+                                            <asp:TableCell>
+                                                <asp:Label ID="LblPgNo" runat="server" CssClass="LblEtiquet" Text="No" />
+                                            </asp:TableCell>
+                                            <asp:TableCell>
+                                                <asp:RadioButton ID="RdbPgNo" runat="server" TextAlign="Left" GroupName="Prog" Enabled="false" />
+                                            </asp:TableCell>
+                                            <asp:TableCell>
+                                                &nbsp;&nbsp;&nbsp;&nbsp<asp:Label ID="LblFallC" runat="server" CssClass="LblEtiquet" Text="Falla Confirmada:" />&nbsp
+                                            </asp:TableCell>
+                                            <asp:TableCell>
+                                                <asp:Label ID="LblSi" runat="server" CssClass="LblEtiquet" Text="Sí" />
+                                            </asp:TableCell>
+                                            <asp:TableCell>
+                                                <asp:RadioButton ID="RdbFlCSi" runat="server" TextAlign="Left" GroupName="FallaC" Enabled="false" />
+                                            </asp:TableCell>
+                                            <asp:TableCell>
+                                                <asp:Label ID="LblNo" runat="server" CssClass="LblEtiquet" Text="No" />
+                                            </asp:TableCell>
+                                            <asp:TableCell>
+                                                <asp:RadioButton ID="RdbFlCNo" runat="server" TextAlign="Left" GroupName="FallaC" Enabled="false" />
+                                            </asp:TableCell>
+                                            <asp:TableCell>
+                                                &nbsp;&nbsp<asp:Label ID="LblRII" runat="server" CssClass="LblEtiquet" Text="R.I.I.:" />
+                                            </asp:TableCell>
+                                            <asp:TableCell>
+                                                <asp:CheckBox ID="CkbRII" runat="server" CssClass="LblEtiquet" Text="" Enabled="false" />
+                                            </asp:TableCell>
+                                        </asp:TableRow>
+                                    </asp:Table>
+                                </asp:TableCell>
+                            </asp:TableRow>
+                            <asp:TableRow>
+                                <asp:TableCell>
+                                    <asp:Label ID="LblPnRte" runat="server" CssClass="LblEtiquet" Text="P/N:" />
+                                </asp:TableCell>
+                                <asp:TableCell ColumnSpan="2">
+                                    <asp:DropDownList ID="DdlPnRte" runat="server" CssClass="heightCampo" Enabled="false" Width="95%" />
+                                </asp:TableCell>
+                                <asp:TableCell>
+                                    <asp:Label ID="LblSnRte" runat="server" CssClass="LblEtiquet" Text="S/N:" />
+                                </asp:TableCell>
+                                <asp:TableCell>
+                                    <asp:TextBox ID="TxtSnRte" runat="server" CssClass="form-control heightCampo" MaxLength="20" Enabled="false" Width="95%" />
+                                </asp:TableCell>
+                                <asp:TableCell>
+                                    <asp:Label ID="LblTtlAKSN" runat="server" CssClass="LblEtiquet" Text="TT AK/Comp:" Visible="false" />
+                                </asp:TableCell>
+                                <asp:TableCell>
+                                    <asp:TextBox ID="TxtTtlAKSN" runat="server" CssClass="form-control heightCampo" Width="85%" step="0.01" TextMode="Number" onkeypress="return Decimal(event);" Enabled="false" Visible="false" OnTextChanged="TxtTtlAKSN_TextChanged" AutoPostBack="true" />
+                                </asp:TableCell>
+                                <asp:TableCell>
+                                    <asp:Label ID="LblHPrxCu" runat="server" CssClass="LblEtiquet" Text="H. Prox. Cumpl.:" Visible="false" />
+                                </asp:TableCell>
+                                <asp:TableCell ColumnSpan="2">
+                                    <asp:TextBox ID="TxtHPrxCu" runat="server" CssClass="form-control heightCampo" Width="85%" TextMode="Number" step="0.01" onkeypress="return Decimal(event);" Enabled="false" Visible="false" OnTextChanged="TxtHPrxCu_TextChanged" AutoPostBack="true" />
+                                </asp:TableCell>
+                                <asp:TableCell ColumnSpan="2">
+                                    <asp:Label ID="LblNexDue" runat="server" CssClass="LblEtiquet" Text="Next Due:" Visible="false" />
+                                    <asp:TextBox ID="TxtNexDue" runat="server" CssClass="Form-control-sm heightCampo" Width="55%" step="0.01" onkeypress="return Decimal(event);" Enabled="false" Visible="false" />
+                                </asp:TableCell>
+                                <asp:TableCell>                               
+                                </asp:TableCell>
+                            </asp:TableRow>
+                            <asp:TableRow>
+                                <asp:TableCell></asp:TableCell>
+                            </asp:TableRow>
+                            <asp:TableRow>
+                                <asp:TableCell></asp:TableCell>
+                            </asp:TableRow>
+                            <asp:TableRow>
+                                <asp:TableCell>
+                                    <asp:Label ID="LblDescRte" runat="server" CssClass="LblEtiquet" Text="Descripción Reporte:" />
+                                </asp:TableCell>
+                                <asp:TableCell ColumnSpan="5">
+                                    <asp:TextBox ID="TxtDescRte" runat="server" CssClass=" form-control-sm TextMultiLine" Enabled="false" TextMode="MultiLine" MaxLength="1000" Width="80%" />
+                                </asp:TableCell>
+                                <asp:TableCell>
+                                    <asp:Label ID="LblAccCorr" runat="server" CssClass="LblEtiquet" Text="Acción Correctiva:" />
+                                </asp:TableCell>
+                                <asp:TableCell ColumnSpan="6">
+                                    <asp:TextBox ID="txtAccCrr" runat="server" CssClass="form-control-sm TextMultiLine" Enabled="false" TextMode="MultiLine" MaxLength="1000" Width="80%" />
+                                </asp:TableCell>
+                            </asp:TableRow>
+                            <asp:TableRow>
+                                <asp:TableCell></asp:TableCell>
+                            </asp:TableRow>
+                            <asp:TableRow>
+                                <asp:TableCell></asp:TableCell>
+                            </asp:TableRow>
+                            <asp:TableRow>
+                                <asp:TableCell>
+                                    <asp:Label ID="AcciParc" runat="server" CssClass="LblEtiquet" Text="Acción parcial:" />
+                                </asp:TableCell>
+                                <asp:TableCell ColumnSpan="4">
+                                    <asp:TextBox ID="TxtAcciParc" runat="server" CssClass="form-control TextMultiLine" Enabled="false" TextMode="MultiLine" MaxLength="254" />
+                                </asp:TableCell>
+                                <asp:TableCell>
+                                    <asp:Label ID="LblTecDif" runat="server" CssClass="LblEtiquet" Text="Técnico Difiere:" />
+                                </asp:TableCell>
+                                <asp:TableCell ColumnSpan="2">
+                                    <asp:DropDownList ID="DdlTecDif" runat="server" CssClass="heightCampo" Enabled="false" />
+                                </asp:TableCell>
+                                <asp:TableCell ColumnSpan="7">
+                                    <h6 class="TextoSuperior">
+                                        <asp:Label ID="LblTitDatosVer" runat="server" Text="Datos de verificación" /></h6>
+                                    <asp:Table runat="server" Width="100%">
+                                        <asp:TableRow>
+                                            <asp:TableCell>
+                                                <asp:Label ID="LblVerif" runat="server" CssClass="LblEtiquet" Text="Verifica:" />
+                                            </asp:TableCell>
+                                            <asp:TableCell Width="53%">
+                                                <asp:DropDownList ID="DdlVerif" runat="server" CssClass="heightCampo" Enabled="false" />
+                                            </asp:TableCell>
+                                            <asp:TableCell Width="30%">
+                                                <asp:DropDownList ID="DdlLicVer" runat="server" CssClass="heightCampo" Enabled="false" Font-Size="10px" />
+                                            </asp:TableCell>
+                                            <asp:TableCell Width="17%">
+                                                <asp:CheckBox ID="CkbTearDown" runat="server" CssClass="LblEtiquet" Text="Teardown" Enabled="false" />
+                                            </asp:TableCell>
+                                        </asp:TableRow>
+                                    </asp:Table>
+                                </asp:TableCell>
+                            </asp:TableRow>
+                            <%-- <asp:TableRow>
                             <asp:TableCell ColumnSpan="8">
                                 <asp:Table ID="Botnes" runat="server">
                                     <asp:TableRow>
@@ -1088,115 +1145,116 @@
                                 </asp:Table>
                             </asp:TableCell>
                         </asp:TableRow>--%>
-                    </asp:Table>
-                    <div class="row">
-                        <div class="col-sm-9">
-                            <div id="BotonesRte" class="container-fluid px-2">
-                                <div id="Boton" class="row DisnFila mt-2" style="--tam-btn: 10px; --alt-btn: 24px; --pad-btn: 2px;">
-                                    <div class="col-6 col-md-3 col-lg">
-                                        <asp:Button ID="BtnIngresar" runat="server" CssClass="DisnBotn btn btn-success" OnClick="BtnIngresar_Click" Text="Ingresar" />
-                                    </div>
-                                    <div class="col-6 col-md-3 col-lg">
-                                        <asp:Button ID="BtnModificar" runat="server" CssClass="DisnBotn btn btn-success" OnClick="BtnModificar_Click" Text="Modificar" />
-                                    </div>
-                                    <div class="col-6 col-md-3 col-lg">
-                                        <asp:Button ID="BtnEliminar" runat="server" CssClass="DisnBotn btn btn-success" OnClick="BtnEliminar_Click" Text="Eliminar" OnClientClick="return confirm('¿Desea eliminar el registro?');" />
-                                    </div>
-                                    <div class="col-6 col-md-3 col-lg">
-                                        <asp:Button ID="BtnReserva" runat="server" CssClass="DisnBotn btn btn-success" OnClick="BtnReserva_Click" Text="Reserva" />
-                                    </div>
-                                    <div class="col-6 col-md-3 col-lg">
-                                        <asp:Button ID="BtnSnOnOf" runat="server" CssClass="DisnBotn btn btn-success" OnClick="BtnSnOnOf_Click" Text="S/N On/Off" ToolTip="Series removidas - instaladas / Herramientas" />
-                                    </div>
-                                    <div class="col-6 col-md-3 col-lg">
-                                        <asp:Button ID="BtnConsultar" runat="server" CssClass="DisnBotn btn btn-primary" OnClick="BtnConsultar_Click" Text="Consultar" />
-                                    </div>
-                                    <div class="col-6 col-md-3 col-lg">
-                                        <asp:Button ID="BtnImprimir" runat="server" CssClass="DisnBotn btn btn-primary" OnClick="BtnImprimir_Click" Text="Imprimir" />
-                                    </div>
-                                    <div class="col-6 col-md-3 col-lg">
-                                        <asp:Button ID="BtnExporRte" runat="server" CssClass="DisnBotn btn btn-primary" OnClick="BtnExporRte_Click" Text="Exportar" ToolTip="Exportar a Excel todos los reportes" />
-                                    </div>
-                                    <div class="col-6 col-md-3 col-lg">
-                                        <asp:Button ID="BtnNotificar" runat="server" CssClass="DisnBotn btn btn-success" OnClick="BtnNotificar_Click" Text="Notificar" ToolTip="Notificar el reporte" OnClientClick="return confirm('¿Desea notificar el reporte?');" />
+                        </asp:Table>
+                        <div class="row">
+                            <div class="col-sm-9">
+                                <div id="BotonesRte" class="container-fluid px-2">
+                                    <div id="Boton" class="row DisnFila mt-2" style="--tam-btn: 10px; --alt-btn: 24px; --pad-btn: 2px;">
+                                        <div class="col-6 col-md-3 col-lg">
+                                            <asp:Button ID="BtnIngresar" runat="server" CssClass="DisnBotn btn btn-success" OnClick="BtnIngresar_Click" Text="Ingresar" />
+                                        </div>
+                                        <div class="col-6 col-md-3 col-lg">
+                                            <asp:Button ID="BtnModificar" runat="server" CssClass="DisnBotn btn btn-success" OnClick="BtnModificar_Click" Text="Modificar" />
+                                        </div>
+                                        <div class="col-6 col-md-3 col-lg">
+                                            <asp:Button ID="BtnEliminar" runat="server" CssClass="DisnBotn btn btn-success" OnClick="BtnEliminar_Click" Text="Eliminar" OnClientClick="return confirm('¿Desea eliminar el registro?');" />
+                                        </div>
+                                        <div class="col-6 col-md-3 col-lg">
+                                            <asp:Button ID="BtnReserva" runat="server" CssClass="DisnBotn btn btn-success" OnClick="BtnReserva_Click" Text="Reserva" />
+                                        </div>
+                                        <div class="col-6 col-md-3 col-lg">
+                                            <asp:Button ID="BtnSnOnOf" runat="server" CssClass="DisnBotn btn btn-success" OnClick="BtnSnOnOf_Click" Text="S/N On/Off" ToolTip="Series removidas - instaladas / Herramientas" />
+                                        </div>
+                                        <div class="col-6 col-md-3 col-lg">
+                                            <asp:Button ID="BtnConsultar" runat="server" CssClass="DisnBotn btn btn-primary" OnClick="BtnConsultar_Click" Text="Consultar" />
+                                        </div>
+                                        <div class="col-6 col-md-3 col-lg">
+                                            <asp:Button ID="BtnImprimir" runat="server" CssClass="DisnBotn btn btn-primary" OnClick="BtnImprimir_Click" Text="Imprimir" />
+                                        </div>
+                                        <div class="col-6 col-md-3 col-lg">
+                                            <asp:Button ID="BtnExporRte" runat="server" CssClass="DisnBotn btn btn-primary" OnClick="BtnExporRte_Click" Text="Exportar" ToolTip="Exportar a Excel todos los reportes" />
+                                        </div>
+                                        <div class="col-6 col-md-3 col-lg">
+                                            <asp:Button ID="BtnNotificar" runat="server" CssClass="DisnBotn btn btn-success" OnClick="BtnNotificar_Click" Text="Notificar" ToolTip="Notificar el reporte" OnClientClick="return confirm('¿Desea notificar el reporte?');" />
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-sm-3">
-                            <h6 class="TextoSuperior">
-                                <asp:Label ID="LblTitAdju" runat="server" Text="Adjuntos" /></h6>
-                            <asp:GridView ID="GrdAdj" runat="server" AutoGenerateColumns="False" AutoGenerateSelectButton="False" ShowFooter="true" DataKeyNames="IdAdjuntos,Ruta"
-                                CssClass="GridControl DiseñoGrid TablaAdj table-sm" GridLines="Both" AllowPaging="true" PageSize="3"
-                                OnRowCommand="GrdAdj_RowCommand" OnRowEditing="GrdAdj_RowEditing"
-                                OnRowUpdating="GrdAdj_RowUpdating" OnRowCancelingEdit="GrdAdj_RowCancelingEdit"
-                                OnRowDeleting="GrdAdj_RowDeleting" OnRowDataBound="GrdAdj_RowDataBound" OnPageIndexChanging="GrdAdj_PageIndexChanging">
-                                <Columns>
-                                    <asp:TemplateField HeaderText="Descripción" HeaderStyle-Width="30%">
-                                        <ItemTemplate>
-                                            <asp:Label ID="LblDesc" Text='<%# Eval("Descripcion") %>' runat="server" />
-                                        </ItemTemplate>
-                                        <EditItemTemplate>
-                                            <asp:TextBox ID="TxtDesc" Text='<%# Eval("Descripcion") %>' runat="server" Width="100%" />
-                                        </EditItemTemplate>
-                                        <FooterTemplate>
-                                            <asp:TextBox ID="TxtDescPP" runat="server" Width="100%" />
-                                        </FooterTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="Nombre del archivo" HeaderStyle-Width="30%">
-                                        <ItemTemplate>
-                                            <asp:UpdatePanel runat="server" UpdateMode="Conditional" ID="updDown">
-                                                <ContentTemplate>
-                                                    <asp:LinkButton ID="lnkDownload" runat="server" CausesValidation="False" CommandArgument='<%# Eval("Ruta") %>'
-                                                        CommandName="Download" Text='<%# Eval("Ruta") %>' />
-                                                </ContentTemplate>
-                                                <Triggers>
-                                                    <asp:PostBackTrigger ControlID="lnkDownload" />
-                                                </Triggers>
-                                            </asp:UpdatePanel>
-                                        </ItemTemplate>
-                                        <EditItemTemplate>
-                                            <asp:FileUpload ID="FileUp" runat="server" Width="100%" Font-Size="7px" />
-                                        </EditItemTemplate>
-                                        <FooterTemplate>
-                                            <asp:FileUpload ID="FileUpPP" runat="server" Width="100%" Font-Size="7px" />
-                                        </FooterTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField FooterStyle-Width="10%">
-                                        <ItemTemplate>
-                                            <asp:ImageButton ID="IbtEdit" CssClass="BotonEditGrid" ImageUrl="~/images/Edit.png" runat="server" CommandName="Edit" ToolTip="Editar" />
-                                            <asp:ImageButton ID="IbtDelete" CssClass="BotonDeleteGrid" ImageUrl="~/images/deleteV3.png" runat="server" CommandName="Delete" ToolTip="Eliminar" OnClientClick="javascript:return confirm('¿Está seguro de querer eliminar el registro seleccionado?', 'Mensaje de sistema')" />
-                                        </ItemTemplate>
-                                        <EditItemTemplate>
-                                            <asp:UpdatePanel runat="server" UpdateMode="Conditional" ID="updFUMod">
-                                                <ContentTemplate>
-                                                    <asp:ImageButton ID="IbtUpdateAdj" CssClass="BotonUpdateGrid" ImageUrl="~/images/Save.png" runat="server" CommandName="Update" ToolTip="Actualizar" />
-                                                    <asp:ImageButton ID="IbtCancel" CssClass="BotonCancelGrid" ImageUrl="~/images/Cancel.png" runat="server" CommandName="Cancel" ToolTip="Cancelar" />
-                                                </ContentTemplate>
-                                                <Triggers>
-                                                    <asp:PostBackTrigger ControlID="IbtUpdateAdj" />
-                                                    <asp:PostBackTrigger ControlID="IbtCancel" />
-                                                </Triggers>
-                                            </asp:UpdatePanel>
-                                        </EditItemTemplate>
-                                        <FooterTemplate>
-                                            <asp:UpdatePanel runat="server" UpdateMode="Conditional">
-                                                <ContentTemplate>
-                                                    <asp:ImageButton ID="IbtAddNew" CssClass="BotonNewGrid" ImageUrl="~/images/AddNew.png" runat="server" CommandName="AddNew" ToolTip="Nuevo" />
-                                                </ContentTemplate>
-                                                <Triggers>
-                                                    <asp:PostBackTrigger ControlID="IbtAddNew" />
-                                                </Triggers>
-                                            </asp:UpdatePanel>
-                                        </FooterTemplate>
-                                    </asp:TemplateField>
-                                </Columns>
-                                <FooterStyle CssClass="GridFooterStyle" />
-                                <HeaderStyle CssClass="GridCabecera" />
-                                <RowStyle CssClass="GridRowStyle" />
-                                <AlternatingRowStyle CssClass="GridFilasIntercaladas" />
-                                <PagerSettings Mode="NumericFirstLast" PageButtonCount="8" FirstPageText="Primero" LastPageText="Último" />
-                            </asp:GridView>
+                            <div class="col-sm-3">
+                                <h6 class="TextoSuperior">
+                                    <asp:Label ID="LblTitAdju" runat="server" Text="Adjuntos" /></h6>
+                                <asp:GridView ID="GrdAdj" runat="server" AutoGenerateColumns="False" AutoGenerateSelectButton="False" ShowFooter="true" DataKeyNames="IdAdjuntos,Ruta"
+                                    CssClass="GridControl DiseñoGrid TablaAdj table-sm" GridLines="Both" AllowPaging="true" PageSize="3"
+                                    OnRowCommand="GrdAdj_RowCommand" OnRowEditing="GrdAdj_RowEditing"
+                                    OnRowUpdating="GrdAdj_RowUpdating" OnRowCancelingEdit="GrdAdj_RowCancelingEdit"
+                                    OnRowDeleting="GrdAdj_RowDeleting" OnRowDataBound="GrdAdj_RowDataBound" OnPageIndexChanging="GrdAdj_PageIndexChanging">
+                                    <Columns>
+                                        <asp:TemplateField HeaderText="Descripción" HeaderStyle-Width="30%">
+                                            <ItemTemplate>
+                                                <asp:Label ID="LblDesc" Text='<%# Eval("Descripcion") %>' runat="server" />
+                                            </ItemTemplate>
+                                            <EditItemTemplate>
+                                                <asp:TextBox ID="TxtDesc" Text='<%# Eval("Descripcion") %>' runat="server" Width="100%" />
+                                            </EditItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:TextBox ID="TxtDescPP" runat="server" Width="100%" />
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField HeaderText="Nombre del archivo" HeaderStyle-Width="30%">
+                                            <ItemTemplate>
+                                                <asp:UpdatePanel runat="server" UpdateMode="Conditional" ID="updDown">
+                                                    <ContentTemplate>
+                                                        <asp:LinkButton ID="lnkDownload" runat="server" CausesValidation="False" CommandArgument='<%# Eval("Ruta") %>'
+                                                            CommandName="Download" Text='<%# Eval("Ruta") %>' />
+                                                    </ContentTemplate>
+                                                    <Triggers>
+                                                        <asp:PostBackTrigger ControlID="lnkDownload" />
+                                                    </Triggers>
+                                                </asp:UpdatePanel>
+                                            </ItemTemplate>
+                                            <EditItemTemplate>
+                                                <asp:FileUpload ID="FileUp" runat="server" Width="100%" Font-Size="7px" />
+                                            </EditItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:FileUpload ID="FileUpPP" runat="server" Width="100%" Font-Size="7px" />
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
+                                        <asp:TemplateField FooterStyle-Width="10%">
+                                            <ItemTemplate>
+                                                <asp:ImageButton ID="IbtEdit" CssClass="BotonEditGrid" ImageUrl="~/images/Edit.png" runat="server" CommandName="Edit" ToolTip="Editar" />
+                                                <asp:ImageButton ID="IbtDelete" CssClass="BotonDeleteGrid" ImageUrl="~/images/deleteV3.png" runat="server" CommandName="Delete" ToolTip="Eliminar" OnClientClick="javascript:return confirm('¿Está seguro de querer eliminar el registro seleccionado?', 'Mensaje de sistema')" />
+                                            </ItemTemplate>
+                                            <EditItemTemplate>
+                                                <asp:UpdatePanel runat="server" UpdateMode="Conditional" ID="updFUMod">
+                                                    <ContentTemplate>
+                                                        <asp:ImageButton ID="IbtUpdateAdj" CssClass="BotonUpdateGrid" ImageUrl="~/images/Save.png" runat="server" CommandName="Update" ToolTip="Actualizar" />
+                                                        <asp:ImageButton ID="IbtCancel" CssClass="BotonCancelGrid" ImageUrl="~/images/Cancel.png" runat="server" CommandName="Cancel" ToolTip="Cancelar" />
+                                                    </ContentTemplate>
+                                                    <Triggers>
+                                                        <asp:PostBackTrigger ControlID="IbtUpdateAdj" />
+                                                        <asp:PostBackTrigger ControlID="IbtCancel" />
+                                                    </Triggers>
+                                                </asp:UpdatePanel>
+                                            </EditItemTemplate>
+                                            <FooterTemplate>
+                                                <asp:UpdatePanel runat="server" UpdateMode="Conditional">
+                                                    <ContentTemplate>
+                                                        <asp:ImageButton ID="IbtAddNew" CssClass="BotonNewGrid" ImageUrl="~/images/AddNew.png" runat="server" CommandName="AddNew" ToolTip="Nuevo" />
+                                                    </ContentTemplate>
+                                                    <Triggers>
+                                                        <asp:PostBackTrigger ControlID="IbtAddNew" />
+                                                    </Triggers>
+                                                </asp:UpdatePanel>
+                                            </FooterTemplate>
+                                        </asp:TemplateField>
+                                    </Columns>
+                                    <FooterStyle CssClass="GridFooterStyle" />
+                                    <HeaderStyle CssClass="GridCabecera" />
+                                    <RowStyle CssClass="GridRowStyle" />
+                                    <AlternatingRowStyle CssClass="GridFilasIntercaladas" />
+                                    <PagerSettings Mode="NumericFirstLast" PageButtonCount="8" FirstPageText="Primero" LastPageText="Último" />
+                                </asp:GridView>
+                            </div>
                         </div>
                     </div>
                 </asp:View>

@@ -51,27 +51,28 @@
                         <asp:Label ID="LblTitModalBusqPN" runat="server" Text="opciones de busqueda" /></h4>
                 </div>
                 <div class="modal-body">
-                    <table class="TablaBusqueda">
-                        <tr>
-                            <td colspan="3">
+                    <asp:Table ID="TblMdlOpcBus" runat="server">
+                        <asp:TableRow>
+                            <asp:TableCell>
                                 <asp:RadioButton ID="RdbMdlBusqPN" runat="server" CssClass="LblEtiquet" Text="&nbsp P/N" GroupName="BusqSP" />&nbsp&nbsp&nbsp                               
                                 <asp:RadioButton ID="RdbMdlBusqSN" runat="server" CssClass="LblEtiquet" Text="&nbsp S/N" GroupName="BusqSP" />&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
                                 <asp:RadioButton ID="RdbMdlBusqLote" runat="server" CssClass="LblEtiquet" Text="&nbsp lote" GroupName="BusqSP" />&nbsp&nbsp&nbsp
                                 <asp:RadioButton ID="RdbMdlBusqDesc" runat="server" CssClass="LblEtiquet" Text="&nbsp descripcion" GroupName="BusqSP" />
-                            </td>
-                        </tr>
-                        <tr>
-                            <td>
-                                <asp:Label ID="LblModalBusq" runat="server" Text="Busqueda: " CssClass="LblTextoBusq" /></td>
-                            <td>
-                                <asp:TextBox ID="TxtModalBusq" runat="server" Width="550px" Height="28px" CssClass="form-control" placeholder="Ingrese el dato a consultar" /></td>
-                            <td>
-                                <asp:ImageButton ID="IbtModalBusq" runat="server" ToolTip="Consultar" CssClass="BtnImagenBusqueda" ImageUrl="~/images/FindV2.png" OnClick="IbtModalBusq_Click" /></td>
-                        </tr>
-                    </table>
-                    <br />
-                    <br />
-                    <br />
+                            </asp:TableCell>
+                        </asp:TableRow>
+                    </asp:Table>
+                    <div id="Busqueda" class="container-fluid px-2">
+                        <div id="TxtBusq" class="row DisnFila mt-2" style="--tam-btn: 10px; --alt-btn: 24px; --pad-btn: 2px;">
+                            <div class="col-6 col-md-6 col-lg-5 d-flex align-items-center gap-2">
+                                <asp:Label ID="LblModalBusq" runat="server" Text="Busqueda: " CssClass="LblTextoBusq" />
+                                <asp:TextBox ID="TxtModalBusq" runat="server" Width="550px" Height="28px" CssClass="form-control" placeholder="Ingrese el dato a consultar" />
+                            </div>
+                            <div class="col-6 col-md-3 col-lg">
+                                <asp:ImageButton ID="IbtModalBusq" runat="server" ToolTip="Consultar" CssClass="BtnImagenBusqueda" ImageUrl="~/images/FindV2.png" OnClick="IbtModalBusq_Click" />
+                            </div>
+                        </div>
+                    </div>
+
                     <div class="CentrarGrid pre-scrollable">
                         <asp:GridView ID="GrdMdlBusq" runat="server" EmptyDataText="No existen registros ..!" AutoGenerateColumns="false"
                             DataKeyNames="PN, SN, LOTE, CodReferencia"
@@ -122,34 +123,31 @@
     </div>
     <asp:UpdatePanel ID="UplDatos" runat="server" UpdateMode="Conditional">
         <ContentTemplate>
-            <br />
-            <br />
-            <br />
-            <br />
             <div class="CentrarContenedor DivMarco">
-                <div class="row">
-                    <div class="col-sm-3">
-                        <asp:Label ID="LblPN" runat="server" CssClass="LblEtiquet" Text="P/N" />
-                        <asp:DropDownList ID="DdlPN" runat="server" CssClass="heightCampo" Width="100%" OnTextChanged="DdlPN_TextChanged" AutoPostBack="true" />
-                    </div>
-                    <div class="col-sm-3">
-                        <asp:Label ID="LblSN" runat="server" CssClass="LblEtiquet" Text="SN" />
-                        <asp:DropDownList ID="DdlSN" runat="server" CssClass="heightCampo" Width="100%" />
-                    </div>
-                    <div class="col-sm-3">
-                        <asp:Label ID="LblLote" runat="server" CssClass="LblEtiquet" Text="Lote" />
-                        <asp:DropDownList ID="DdlLote" runat="server" CssClass="heightCampo" Width="100%" />
-                    </div>
-                    <div class="col-sm-1">
-                        <asp:Label ID="LblTipo" runat="server" CssClass="LblEtiquet" Text="Tipo" />
-                        <asp:TextBox ID="TxtTipo" runat="server" CssClass="form-control-sm heightCampo" Enabled="false" Width="100%" Font-Size="10px" />
-                    </div>
-                    <div class="col-sm-2">
-                        <asp:Label ID="LblDescrPn" runat="server" CssClass="LblEtiquet" Text="Descripcion" />
-                        <asp:TextBox ID="TxtDescrPn" runat="server" CssClass="form-control-sm" Enabled="false" Width="100%" TextMode="MultiLine" Font-Size="10px" />
+                <div id="Consulta" class="container-fluid px-3">
+                    <div id="PN-Desc" class="row DisnFila mt-2" style="--tam-btn: 10px; --alt-btn: 24px; --pad-btn: 2px;">
+                        <div class="col-6 col-md-3 col-lg-3 ConLabel">
+                            <asp:Label ID="LblPN" runat="server" CssClass="LblEtiquet" Text="P/N" />
+                            <asp:DropDownList ID="DdlPN" runat="server" CssClass="heightCampo" OnTextChanged="DdlPN_TextChanged" AutoPostBack="true" />
+                        </div>
+                        <div class="col-6 col-md-3 col-lg-3 ConLabel">
+                            <asp:Label ID="LblSN" runat="server" CssClass="LblEtiquet" Text="SN" />
+                            <asp:DropDownList ID="DdlSN" runat="server" CssClass="heightCampo" />
+                        </div>
+                        <div class="col-6 col-md-3 col-lg-3 ConLabel">
+                            <asp:Label ID="LblLote" runat="server" CssClass="LblEtiquet" Text="Lote" />
+                            <asp:DropDownList ID="DdlLote" runat="server" CssClass="heightCampo" />
+                        </div>
+                        <div class="col-6 col-md-3 col-lg-1 ConLabel">
+                            <asp:Label ID="LblTipo" runat="server" CssClass="LblEtiquet" Text="Tipo" />
+                            <asp:TextBox ID="TxtTipo" runat="server" CssClass="form-control-sm heightCampo" Enabled="false" Width="100%" Font-Size="10px" />
+                        </div>
+                        <div class="col-6 col-md-3 col-lg-2 ConLabel">
+                            <asp:Label ID="LblDescrPn" runat="server" CssClass="LblEtiquet" Text="Descripcion" />
+                            <asp:TextBox ID="TxtDescrPn" runat="server" CssClass="form-control-sm" Enabled="false" Width="100%" TextMode="MultiLine" Font-Size="10px" />
+                        </div>
                     </div>
                 </div>
-                <br />
                 <div id="Botones" class="container-fluid px-2">
                     <div class="row">
                         <div class="col-sm-6">

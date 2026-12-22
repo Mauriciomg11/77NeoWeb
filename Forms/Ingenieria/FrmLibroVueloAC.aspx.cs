@@ -22,8 +22,6 @@ namespace _77NeoWeb.Forms.Ingenieria
     public partial class FrmLibroVueloAC : System.Web.UI.Page
     {
         ClsConexion Cnx = new ClsConexion();
-        //DataTable Idioma = new DataTable();
-        //DataTable IdiomaAll = new DataTable();
         DataSet DSTGrl = new DataSet();
         DataSet DSTGrDtsRpt = new DataSet();
         DataSet DSTRTE = new DataSet();
@@ -75,7 +73,6 @@ namespace _77NeoWeb.Forms.Ingenieria
                 ViewState["CodAntBaseLV"] = "";
                 ViewState["CodAntBaseRte"] = "";
                 TitForm.Text = "Administración Libro de vuelo";
-                //MultVieLV.ActiveViewIndex = 0;
                 ColorBoton("Vw0LibroVuelo");
                 ModSeguridad();
                 BindDDdl("UPD");
@@ -1599,10 +1596,8 @@ namespace _77NeoWeb.Forms.Ingenieria
                         if (Convert.ToInt32(SDR["NroMotor"]) != Convert.ToInt32(SDR["TtlMotIstalados"]))
                         {
                             ViewState["SinMotor"].Equals("S");
-                            //DataRow[] Result = Idioma.Select("Objeto= 'Mens19LV'");
-                            //foreach (DataRow row in Result)
-                            //{ ScriptManager.RegisterClientScriptBlock(this.UpPnlCampos, UpPnlCampos.GetType(), "alert", "alert('" + row["Texto"].ToString().Trim() + "');", true); }   //"La aeronave tiene pendiente motores por instalar                      
-                            this.Master.SetObjMensj(Trdctr.Mensaje("Mens19LV").Trim());
+                                             
+                            this.Master.SetObjMensj(Trdctr.Mensaje("Mens19LV").Trim());//  "La aeronave tiene pendiente motores por instalar    
                             DdlMatri.SelectedValue = "0";
                             BindDMotor("-1", -1);
                         }

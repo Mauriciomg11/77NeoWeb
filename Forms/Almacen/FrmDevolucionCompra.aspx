@@ -2,16 +2,7 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style type="text/css">
-        .CentrarCntndr {
-            position: absolute;
-            left: 50%;
-            width: 98%;
-            margin-left: -49%;
-            height: 85%;
-            padding: 5px;
-            top: 150px
-        }
-
+        
         .Interna {
             position: relative;
             top: 10%;
@@ -132,7 +123,7 @@
         <ContentTemplate>
             <asp:MultiView ID="MultVw" runat="server">
                 <asp:View ID="Vw0Datos" runat="server">
-                    <div class="CentrarCntndr">
+                    <div class="CentrarContenedor">
                         <div id="Almacen" class="row">
                             <div id="Almacenes" class="col-sm-3">
                                 <asp:Label ID="LblAlmacen" runat="server" CssClass="LblEtiquet" Text="Almacén" />
@@ -271,7 +262,7 @@
                         <asp:Label ID="LblTitAsigFis" runat="server" Text="asignar elementos" />
                     </h6>
                     <asp:ImageButton ID="IbtCerrarAsing" runat="server" ToolTip="Cerrar" CssClass="BtnCerrar" ImageAlign="Right" ImageUrl="~/images/CerrarV1.png" OnClick="IbtCerrarAsing_Click" />
-                    <div class="CentrarCntndr">
+                    <div class="CentrarContenedor">
                         <div class="ScrollGrid pre-scrollable">
                             <br />
                             <asp:Button ID="BtnAsignr" runat="server" CssClass="btn btn-success Font_btnCrud" Width="120px" OnClick="BtnAsignr_Click" OnClientClick="target ='';" Text="asignar" />
@@ -356,7 +347,7 @@
                         <asp:Label ID="LblTitVisualizaGuarda" runat="server" Text="visualizar elementos" />
                     </h6>
                     <asp:ImageButton ID="IbtCloseGuardar" runat="server" ToolTip="Cerrar" CssClass="BtnCerrar" ImageAlign="Right" ImageUrl="~/images/CerrarV1.png" OnClick="IbtCloseGuardar_Click" />
-                    <div class="CentrarCntndr">
+                    <div class="CentrarContenedor">
                         <div class="ScrollGrid pre-scrollable">
                             <br />
                             <asp:Button ID="BtnGuardar" runat="server" CssClass="btn btn-success Font_btnCrud" Width="120px" OnClick="BtnGuardar_Click" OnClientClick="target ='';" Text="guardar" />

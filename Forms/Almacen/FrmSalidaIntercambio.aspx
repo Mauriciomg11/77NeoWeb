@@ -2,16 +2,7 @@
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style type="text/css">
-        .CentrarCntndr {
-            position: relative;
-            left: 50%;
-            width: 99%;
-            margin-left: -49%;
-            height: 85%;
-            padding: 40px;
-            top: 5px
-        }
-
+       
         .Interna {
             position: relative;
             top: 10%;
@@ -133,7 +124,7 @@
         <ContentTemplate>
             <asp:MultiView ID="MultVw" runat="server">
                 <asp:View ID="Vw0Datos" runat="server">
-                    <div class="CentrarCntndr">
+                    <div class="CentrarContenedor">
                         <div id="Almacen" class="row">
                             <div id="Almacenes" class="col-sm-3">
                                 <asp:Label ID="LblAlmacen" runat="server" CssClass="LblEtiquet" Text="almacen" />
@@ -286,7 +277,7 @@
                     <h6 class="TextoSuperior">
                         <asp:Label ID="LblTitAsigFis" runat="server" Text="asignar elemento" />
                     </h6>
-                    <div class="CentrarCntndr">
+                    <div class="CentrarContenedor">
                         <br />
                         <div class="row">
                             <div class="col-sm-8 Interna">

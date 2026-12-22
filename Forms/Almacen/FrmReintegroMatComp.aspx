@@ -1,17 +1,7 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/MasterTransac.Master" AutoEventWireup="true" CodeBehind="FrmReintegroMatComp.aspx.cs" Inherits="_77NeoWeb.Forms.Almacen.FrmReintegroMatComp" %>
 
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
-    <style type="text/css">
-        .CentrarCntndr {
-            position: absolute;
-            left: 50%;
-            width: 98%;
-            margin-left: -49%;
-            height: 85%;
-            padding: 5px;
-            top: 150px
-        }
-
+    <style type="text/css">       
         .Interna {
             position: absolute;
             top: 15%;
@@ -134,12 +124,8 @@
         <ContentTemplate>
             <asp:MultiView ID="MultVw" runat="server">
                 <asp:View ID="Vw0Datos" runat="server">
-                    <div class="CentrarCntndr">
-                        <div class="row">
-                            <%--  <div class="col-sm-3">
-                                <asp:Label ID="LblAlmacen" runat="server" CssClass="LblEtiquet" Text="almacen" />
-                                <asp:DropDownList ID="DdlAlmacen" runat="server" CssClass="heightCampo" Width="100%" Enabled="false" />
-                            </div>--%>
+                    <div class="CentrarContenedor">
+                        <div class="row">                          
                             <div class="col-sm-3">
                                 <asp:Label ID="LblAeronave" runat="server" CssClass="LblEtiquet" Text="aeronave" />
                                 <asp:DropDownList ID="DdlAeronave" runat="server" CssClass="heightCampo" Width="100%" Enabled="false" />
@@ -261,7 +247,7 @@
                         <asp:Label ID="LblTitAsigFis" runat="server" Text="Asignar elemento a la reserva" />
                     </h6>
                     <asp:ImageButton ID="IbtCerrarAsing" runat="server" ToolTip="Cerrar" CssClass="BtnCerrar" ImageAlign="Right" ImageUrl="~/images/CerrarV1.png" OnClick="IbtCerrarAsing_Click" />
-                    <div class="CentrarCntndr">
+                    <div class="CentrarContenedor">
                         <div class="ScrollRsva pre-scrollable">
                             <br />
                             <asp:Button ID="BtnAsignr" runat="server" CssClass="btn btn-success Font_btnCrud" Width="120px" OnClick="BtnAsignr_Click" OnClientClick="target ='';" Text="asignar" />
@@ -360,7 +346,7 @@
                         <asp:Label ID="LblTitVisualizaGuarda" runat="server" Text="Visualizar los elementos de entrega" />
                     </h6>
                     <asp:ImageButton ID="IbtCloseGuardar" runat="server" ToolTip="Cerrar" CssClass="BtnCerrar" ImageAlign="Right" ImageUrl="~/images/CerrarV1.png" OnClick="IbtCloseGuardar_Click" />
-                    <div class="CentrarCntndr">
+                    <div class="CentrarContenedor">
                         <div class="ScrollRsva pre-scrollable">
                             <br />
                             <asp:Button ID="BtnGuardar" runat="server" CssClass="btn btn-success Font_btnCrud" Width="120px" OnClick="BtnGuardar_Click" OnClientClick="target ='';" Text="guardar" />

@@ -124,7 +124,7 @@
                     </asp:Table>
                     <div id="Busqueda" class="container-fluid px-2">
                         <div id="TxtBusq" class="row DisnFila mt-2" style="--tam-btn: 10px; --alt-btn: 24px; --pad-btn: 2px;">
-                            <div class="col-6 col-md-3 col-lg-5 d-flex align-items-center gap-2">
+                            <div class="col-6 col-md-6 col-lg-5 d-flex align-items-center gap-2">
                                 <asp:Label ID="LblModalBusq" runat="server" Text="Busqueda: " CssClass="LblTextoBusq" />
                                 <asp:TextBox ID="TxtModalBusq" runat="server" CssClass="heightCampo form-control" placeholder="Ingrese el dato a consultar" />
                             </div>
@@ -271,9 +271,8 @@
     </div>
     <asp:UpdatePanel ID="UpPnlBtnPpl" runat="server" UpdateMode="Conditional">
         <ContentTemplate>
-            <br />
-            <br />
             <div class="CentrarBotonesRepa DivMarco">
+                <br />
                 <div id="BotonTipoRepa" class="row">
                     <div class="col-sm-2">
                         <asp:Button ID="BtnRepaExterna" CssClass="btn btn-outline-primary" runat="server" Text="externa" Width="100%" OnClick="BtnRepaExterna_Click" />

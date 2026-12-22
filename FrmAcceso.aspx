@@ -23,41 +23,6 @@
             clor: antiquewhite;
         }
 
-
-        /*.ContenedorLogin {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);*/ /* centra sin márgenes negativos */
-        /*width: 400px;
-            height: 280px;
-            text-align: center;
-            border: 1px solid #808080;
-            padding: 5px;
-            box-sizing: border-box;
-        }*/
-
-        /* Solo la marca de agua: sin position, width ni height */
-        /*.contenedor-imagen::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-image: url("../images/Logo_Login_Acceso.jpg");
-            background-size: cover;
-            background-repeat: no-repeat;
-            background-position: center;
-            opacity: 0.08;
-            z-index: 0;
-        }
-
-        .contenedor-imagen > * {
-            position: relative;
-            z-index: 1;
-        }*/
-
         .ddl-fondo {
             background-color: black; /* Un color azul de ejemplo */
             color: black; /* Color del texto */
@@ -211,18 +176,17 @@
     </script>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
-    <div class="TextoSuperior">
+    <div class="TextSuperiorAcceso">
         <h1>
             <asp:Label ID="TitForm" runat="server" CssClass="CsTitulo" Text="77NEO Access" /></h1>
-    </div>   
+    </div>
     <div class="login-page login-card login-logo ContenedorLogin">
-        <%--ContenedorLogin contenedor-imagen--%>
+
         <div>
             <div class="btn-info">
             </div>
         </div>
         <div class="login-field">
-            <%--zona-campos --%>
             <asp:UpdatePanel ID="UpPnlCampos" runat="server" UpdateMode="Conditional">
                 <ContentTemplate>
                     <div class="form-group">

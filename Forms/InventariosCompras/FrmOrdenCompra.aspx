@@ -120,7 +120,7 @@
                     </asp:Table>
                     <div id="Botones" class="container-fluid px-2">
                         <div id="TxtBusq" class="row DisnFila mt-2" style="--tam-btn: 10px; --alt-btn: 24px; --pad-btn: 2px;">
-                            <div class="col-6 col-md-3 col-lg-5 d-flex align-items-center gap-2">
+                            <div class="col-6 col-md-6 col-lg-5 d-flex align-items-center gap-2">
                                 <asp:Label ID="LblModalBusq" runat="server" Text="Busqueda:" CssClass="LblTextoBusq" />
                                 <asp:TextBox ID="TxtModalBusq" runat="server" CssClass="heightCampo form-control" placeholder="Ingrese el dato a consultar" />
                             </div>
@@ -252,9 +252,7 @@
     <asp:UpdatePanel ID="UplDatos" runat="server" UpdateMode="Conditional">
         <ContentTemplate>
             <asp:MultiView ID="MultVw" runat="server">
-                <asp:View ID="Vw0Datos" runat="server">
-                    <br />
-                    <br />
+                <asp:View ID="Vw0Datos" runat="server">                  
                     <div class="CentrarContenedor DivMarco">
                         <div class="row">
                             <div class="col-sm-2">
@@ -274,10 +272,7 @@
                                 <asp:TextBox ID="TxtDatosPpt" runat="server" CssClass="form-control-sm heightCampo" Enabled="false" Width="100%" />
                             </div>
                         </div>
-                    </div>
-                    <br />
-                    <br />
-
+                    </div>                    
                     <div id="BotonesCrud" class="container-fluid px-2">
                         <div id="Boton" class="row DisnFila mt-2" style="--tam-btn: 11px; --alt-btn: 24px; --pad-btn: 2px;">
                             <div class="col-6 col-md-3 col-lg-2">
@@ -508,9 +503,7 @@
                         </div>
                     </div>
                 </asp:View>
-                <asp:View ID="Vw1Imprimir" runat="server">
-                    <br />
-                    <br />
+                <asp:View ID="Vw1Imprimir" runat="server">                    
                     <h6 class="TextoSuperior">
                         <asp:Label ID="LblTitImpresion" runat="server" Text="Impresión" />
                     </h6>
@@ -519,8 +512,6 @@
                     <RpVw:ReportViewer ID="RpVwAll" runat="server" Width="98%" />
                 </asp:View>
                 <asp:View ID="Vw2Exportar" runat="server">
-                    <br />
-                    <br />
                     <h6 class="TextoSuperior">
                         <asp:Label ID="LblTitExport" runat="server" Text="Exportar" />
                     </h6>
@@ -534,8 +525,6 @@
                     </div>
                 </asp:View>
                 <asp:View ID="Vw3Asentar" runat="server">
-                    <br />
-                    <br />
                     <h6 class="TextoSuperior">
                         <asp:Label ID="LblTitAsentar" runat="server" Text="Aprobar / Asentar Compra" />
                     </h6>

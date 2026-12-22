@@ -3,16 +3,6 @@
 <%@ MasterType VirtualPath="~/MasterTransac.master" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
     <style type="text/css">
-        .CentrarCntndr {
-            position: relative;
-            left: 50%;
-            width: 98%;
-            margin-left: -49%;
-            height: 85%;
-            padding: 5px;
-            top: 40px /**/
-        }
-
         .Font_btnCrud {
             font-size: 12px;
             font-stretch: condensed;
@@ -101,7 +91,7 @@
     </div>
     <asp:MultiView ID="MultVw" runat="server">
         <asp:View ID="Vw0Datos" runat="server">
-            <div class="CentrarCntndr">
+            <div class="CentrarContenedor">
                 <div id="Almacen_Usu" class="row">
                     <div id="AlmacenesO" class="col-sm-4">
                         <asp:Label ID="LblAlmacenO" runat="server" CssClass="LblEtiquet" Text="almacen origen" />

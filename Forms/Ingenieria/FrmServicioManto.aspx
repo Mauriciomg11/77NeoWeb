@@ -6,7 +6,7 @@
     <title>ST</title>
     <style type="text/css">
         .CssTblPpal {
-            position: absolute;
+           /* position: absolute;*/
             width: 103%;
             top: 150px
         }

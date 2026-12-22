@@ -58,15 +58,7 @@
             color: aliceblue;
             width: 100%;
             /* font-size: 18px;*/
-        }
-
-        .CentrarCntndr {
-            left: 50%;
-            /*determinamos una anchura*/
-            width: 98%;
-            margin-left: 1%;
-            height: 8%;
-        }
+        }      
     </style>
 </asp:Content>
 <asp:Content ID="Content2" ContentPlaceHolderID="EncScriptDdl" runat="server">
@@ -82,9 +74,8 @@
 <asp:Content ID="Content4" ContentPlaceHolderID="CuerpoPagina" runat="server">
     <asp:UpdatePanel ID="UpPnlCampos" runat="server">
         <ContentTemplate>
-            <asp:Panel ID="PnlCampos" runat="server">
-                   <br /><br />
-                <div class="CentrarCntndr">
+            <asp:Panel ID="PnlCampos" runat="server">                
+                <div class="CentrarContenedor">
                     <div class="row">
                         <div class="col-sm-2">
                             <asp:Label ID="LblCodigo" runat="server" CssClass="LblEtiquet" Text="Código:" />

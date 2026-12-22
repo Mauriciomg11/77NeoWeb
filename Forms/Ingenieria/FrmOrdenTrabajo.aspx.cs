@@ -217,7 +217,7 @@ namespace _77NeoWeb.Forms.Ingenieria
                     if (tbl["Objeto"].ToString().Trim().Equals("TituloOT"))
                     { Page.Title = tbl["Texto"].ToString().Trim(); ViewState["PageTit"] = tbl["Texto"].ToString().Trim(); }
                     TitForm.Text = tbl["Objeto"].ToString().Trim().Equals("CaptionOT") ? tbl["Texto"].ToString().Trim() : TitForm.Text;
-                    LblTitoTGral.Text = tbl["Objeto"].ToString().Trim().Equals("LblTitoTGral") ? tbl["Texto"].ToString().Trim() : LblTitoTGral.Text;
+                    //LblTitoTGral.Text = tbl["Objeto"].ToString().Trim().Equals("LblTitoTGral") ? tbl["Texto"].ToString().Trim() : LblTitoTGral.Text;
                     LblOt.Text = tbl["Objeto"].ToString().Trim().Equals("LblOTMstr") ? tbl["Texto"].ToString().Trim() : LblOt.Text;
                     LblOtReporte.Text = tbl["Objeto"].ToString().Trim().Equals("LblOtReporte") ? tbl["Texto"].ToString().Trim() : LblOtReporte.Text;
                     LblOtPrioridad.Text = tbl["Objeto"].ToString().Trim().Equals("LblOtPrioridad") ? tbl["Texto"].ToString().Trim() : LblOtPrioridad.Text;
@@ -367,7 +367,7 @@ namespace _77NeoWeb.Forms.Ingenieria
                     LblCasi.Text = tbl["Objeto"].ToString().Trim().Equals("LblCasi") ? tbl["Texto"].ToString().Trim() : LblCasi.Text;
                     LblTall.Text = tbl["Objeto"].ToString().Trim().Equals("LblTall") ? tbl["Texto"].ToString().Trim() : LblTall.Text;
                     LblEstad.Text = tbl["Objeto"].ToString().Trim().Equals("LblEstad") ? tbl["Texto"].ToString().Trim() : LblEstad.Text;
-                    LblNotif.Text = tbl["Objeto"].ToString().Trim().Equals("LblNotif") ? tbl["Texto"].ToString().Trim() : LblNotif.Text;
+                    CkbNotif.Text = tbl["Objeto"].ToString().Trim().Equals("LblNotif") ? tbl["Texto"].ToString().Trim() : CkbNotif.Text;
                     LblClasf.Text = tbl["Objeto"].ToString().Trim().Equals("LblClasf") ? tbl["Texto"].ToString().Trim() : LblClasf.Text;
                     LblCatgr.Text = tbl["Objeto"].ToString().Trim().Equals("LblCatgr") ? tbl["Texto"].ToString().Trim() : LblCatgr.Text;
                     LblDocRef.Text = tbl["Objeto"].ToString().Trim().Equals("LblDocRef") ? tbl["Texto"].ToString().Trim() : LblDocRef.Text;
@@ -4004,7 +4004,7 @@ namespace _77NeoWeb.Forms.Ingenieria
                     if (VbCaso == 6 && VbAplica.Equals("S"))
                     {
                         //NOTIFICAR  
-                        LblNotif.Visible = true;
+                        //LblNotif.Visible = true;
                         CkbNotif.Visible = true;
                     }
                     if (VbCaso == 7 && VbAplica.Equals("S"))

@@ -53,7 +53,7 @@ namespace _77NeoWeb.prg
                     SqlDataAdapter SDa = new SqlDataAdapter(sentencia, cnn);
                     SDa.Fill(ds, "Datos");
                 }
-                catch (SqlException ex)
+                catch (SqlException)
                 {
                     return null;
                 }

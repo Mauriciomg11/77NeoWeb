@@ -1,17 +1,31 @@
-﻿.body {
+﻿/*.body {
     background: url("../images/77Fondo.jpg") no-repeat fixed center;
     position: relative !important;
-    /*height: 100vh;*/
-    /*    background-image: url('tu-imagen-de-fondo.jpg');*/
     background-size: cover;
     padding: 0 !important;
     margin: 0 !important;
     margin-top: 160px;
+}*/
+
+.body {
+    flex: 1 0 auto; /* ocupa lo que sobra y crece si hay más contenido */
+    position: relative;
+    margin-top: 42px;
+    min-height: calc(100vh - 141px); /* navbar + altura de TextoSuperior */
+    background: url("/images/77Fondo.jpg") no-repeat center center fixed;
+    background-size: cover;
+    box-sizing: border-box;
 }
 
+.TextSuperiorAcceso {
+    position: relative;
+    background-color: cadetblue;
+    text-align: center;
+    color: aliceblue;
+    font-size: 1em;
+}
 
-
-/*.ImagenFondoLoging {
+.ImagenFondoPagAcceso {
     background: url("../images/ImagenLoginV3.png") no-repeat fixed center;
     -webkit-background-size: cover;
     -webkit-backgr -moz-background-size: cover;
@@ -22,7 +36,7 @@
     /*text-align: center;*/
     /*color: black;
     font-weight: 800;
-}*/
+}/**/
 
 .LblCia {
     position: absolute;

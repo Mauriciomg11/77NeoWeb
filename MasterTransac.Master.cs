@@ -129,7 +129,7 @@ namespace _77NeoWeb
         /// <param name="sender"></param>
         /// <param name="e"></param>
         protected void IbnSalir_Click(object sender, EventArgs e)
-        {            
+        {
             ControlSesiones.Cerrar(Session.SessionID);
             Session["Login77"] = null;
             Session["D[BX"] = "";
@@ -156,60 +156,64 @@ namespace _77NeoWeb
                                         .Select(x => x.Field<string>("Texto")).FirstOrDefault();
             TxtMensjMstr.Text = S_Mensj;
             UpPnlMdlMensj.Update();
-            ScriptManager.RegisterStartupScript(this.Page, this.Page.GetType(), "Pop", "$('#MensjModal').modal({ backdrop: 'static', keyboard: false }); $('#MensjModal').modal('show');", true);
+
+            string script = @"$(function () { $('#MensjModal').modal({ backdrop: 'static', keyboard: false });  $('#MensjModal').modal('show'); });";
+
+            ScriptManager.RegisterStartupScript(this.Page, this.Page.GetType(), "Pop", script, true);
+            //  ScriptManager.RegisterStartupScript(this.Page, this.Page.GetType(), "Pop", "$('#MensjModal').modal({ backdrop: 'static', keyboard: false }); $('#MensjModal').modal('show');", true);
             //ScriptManager.RegisterStartupScript(this.Page, this.Page.GetType(), "Pop", "$('#MensjModal').modal('show');", true); //Se cierra con Esc o clic por fuera 
         }
         //************************************ < Metodos de la alerta de nuevas reservas sin revisar> ************************************
         public void DatosNewRva()
         {
-           /* Cnx.SelecBD();
-            using (SqlConnection sqlConB = new SqlConnection(Cnx.GetConex()))
-            {
-                string VbTxtSql = "EXEC SP_PANTALLA_Reserva 8, @Cs,'','','',0,0,0, @ICC,'01-1-2009','01-01-1900','01-01-1900'";
-                sqlConB.Open();
-                using (SqlCommand SC = new SqlCommand(VbTxtSql, sqlConB))
-                {
-                    SC.Parameters.AddWithValue("@Cs", Session["C77U"].ToString());
-                    SC.Parameters.AddWithValue("@ICC", Session["!dC!@"]);
-                    using (SqlDataAdapter DAB = new SqlDataAdapter())
-                    {
-                        DAB.SelectCommand = SC;
-                        DAB.Fill(DTAlrtNewRva);
-                        if (DTAlrtNewRva.Rows.Count > 0) { GrdAlrtNewRva.DataSource = DTAlrtNewRva; GrdAlrtNewRva.DataBind(); }
-                        else { GrdAlrtNewRva.DataSource = null; GrdAlrtNewRva.DataBind(); }
-                        ViewState["DTAlrtNewRva"] = DTAlrtNewRva;
-                        //ScriptManager.RegisterStartupScript(this, GetType(), "abrirAlerta", "$('#ModalAlertNewRva').modal({backdrop:'static',keyboard:false,show:true});", true);
+            /* Cnx.SelecBD();
+             using (SqlConnection sqlConB = new SqlConnection(Cnx.GetConex()))
+             {
+                 string VbTxtSql = "EXEC SP_PANTALLA_Reserva 8, @Cs,'','','',0,0,0, @ICC,'01-1-2009','01-01-1900','01-01-1900'";
+                 sqlConB.Open();
+                 using (SqlCommand SC = new SqlCommand(VbTxtSql, sqlConB))
+                 {
+                     SC.Parameters.AddWithValue("@Cs", Session["C77U"].ToString());
+                     SC.Parameters.AddWithValue("@ICC", Session["!dC!@"]);
+                     using (SqlDataAdapter DAB = new SqlDataAdapter())
+                     {
+                         DAB.SelectCommand = SC;
+                         DAB.Fill(DTAlrtNewRva);
+                         if (DTAlrtNewRva.Rows.Count > 0) { GrdAlrtNewRva.DataSource = DTAlrtNewRva; GrdAlrtNewRva.DataBind(); }
+                         else { GrdAlrtNewRva.DataSource = null; GrdAlrtNewRva.DataBind(); }
+                         ViewState["DTAlrtNewRva"] = DTAlrtNewRva;
+                         //ScriptManager.RegisterStartupScript(this, GetType(), "abrirAlerta", "$('#ModalAlertNewRva').modal({backdrop:'static',keyboard:false,show:true});", true);
 
 
-                        //ScriptManager.RegisterStartupScript(UpPlAlert, UpPlAlert.GetType(), "MostrarAlerta", "$('#ModalAlertNewRva').modal({ backdrop: 'static', keyboard: false, show: true });", true);
-                        ScriptManager.RegisterStartupScript(UpPlAlert, UpPlAlert.GetType(), "MostrarAlerta", @"var m = $('#ModalAlertNewRva'); m.modal({ backdrop: 'static', keyboard: false }); m.modal('show');", true);
-                    }
-                }
-            }*/
+                         //ScriptManager.RegisterStartupScript(UpPlAlert, UpPlAlert.GetType(), "MostrarAlerta", "$('#ModalAlertNewRva').modal({ backdrop: 'static', keyboard: false, show: true });", true);
+                         ScriptManager.RegisterStartupScript(UpPlAlert, UpPlAlert.GetType(), "MostrarAlerta", @"var m = $('#ModalAlertNewRva'); m.modal({ backdrop: 'static', keyboard: false }); m.modal('show');", true);
+                     }
+                 }
+             }*/
         }
         public void AlrtNewRva()
         {
-           /* IdiomaAll = (DataTable)Session["TblIdmGrl"];
-            DataRow[] DR = IdiomaAll.Select("CodF IN('0','FrmAlertaReservaPenRevisar')");
-            if (Cnx.ValidaDataRowVacio(DR))
-            { Idioma = DR.CopyToDataTable(); ViewState["TablaIdioma"] = Idioma; }
-            LblTitAlrt.Text = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "Titulo").Select(x => x.Field<string>("Texto")).FirstOrDefault();
-            LblTitAlerta.Text = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "LblTitAlerta").Select(x => x.Field<string>("Texto")).FirstOrDefault();
-            IbnNewRvaRevd.ToolTip = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "IbnNewRvaRevd").Select(x => x.Field<string>("Texto")).FirstOrDefault();
-            GrdAlrtNewRva.EmptyDataText = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "SinRegistros").Select(x => x.Field<string>("Texto")).FirstOrDefault();
-            GrdAlrtNewRva.Columns[2].HeaderText = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "LblOTMstr").Select(x => x.Field<string>("Texto")).FirstOrDefault();
-            GrdAlrtNewRva.Columns[3].HeaderText = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "GrdPos").Select(x => x.Field<string>("Texto")).FirstOrDefault();
-            GrdAlrtNewRva.Columns[4].HeaderText = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "ReferenciaMst").Select(x => x.Field<string>("Texto")).FirstOrDefault();
-            GrdAlrtNewRva.Columns[6].HeaderText = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "GrdCantSol").Select(x => x.Field<string>("Texto")).FirstOrDefault();
-            GrdAlrtNewRva.Columns[7].HeaderText = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "GrdCantEnt").Select(x => x.Field<string>("Texto")).FirstOrDefault();
-            GrdAlrtNewRva.Columns[8].HeaderText = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "GrdStok").Select(x => x.Field<string>("Texto")).FirstOrDefault();
-            GrdAlrtNewRva.Columns[9].HeaderText = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "GrdCantInsp").Select(x => x.Field<string>("Texto")).FirstOrDefault();
-            GrdAlrtNewRva.Columns[10].HeaderText = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "GrdSP").Select(x => x.Field<string>("Texto")).FirstOrDefault();
-            GrdAlrtNewRva.Columns[11].HeaderText = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "LblUsrMstr").Select(x => x.Field<string>("Texto")).FirstOrDefault();
-            GrdAlrtNewRva.Columns[12].HeaderText = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "GrdDate").Select(x => x.Field<string>("Texto")).FirstOrDefault();
-            BtnExpModlAlrNewRva.Text = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "BtnExportMstr").Select(x => x.Field<string>("Texto")).FirstOrDefault();
-            BtnCerrarAlerta.Text = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "BtnCerrarMst").Select(x => x.Field<string>("Texto")).FirstOrDefault();
-            IbnNewRvaRevd.Visible = true;*/
+            /* IdiomaAll = (DataTable)Session["TblIdmGrl"];
+             DataRow[] DR = IdiomaAll.Select("CodF IN('0','FrmAlertaReservaPenRevisar')");
+             if (Cnx.ValidaDataRowVacio(DR))
+             { Idioma = DR.CopyToDataTable(); ViewState["TablaIdioma"] = Idioma; }
+             LblTitAlrt.Text = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "Titulo").Select(x => x.Field<string>("Texto")).FirstOrDefault();
+             LblTitAlerta.Text = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "LblTitAlerta").Select(x => x.Field<string>("Texto")).FirstOrDefault();
+             IbnNewRvaRevd.ToolTip = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "IbnNewRvaRevd").Select(x => x.Field<string>("Texto")).FirstOrDefault();
+             GrdAlrtNewRva.EmptyDataText = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "SinRegistros").Select(x => x.Field<string>("Texto")).FirstOrDefault();
+             GrdAlrtNewRva.Columns[2].HeaderText = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "LblOTMstr").Select(x => x.Field<string>("Texto")).FirstOrDefault();
+             GrdAlrtNewRva.Columns[3].HeaderText = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "GrdPos").Select(x => x.Field<string>("Texto")).FirstOrDefault();
+             GrdAlrtNewRva.Columns[4].HeaderText = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "ReferenciaMst").Select(x => x.Field<string>("Texto")).FirstOrDefault();
+             GrdAlrtNewRva.Columns[6].HeaderText = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "GrdCantSol").Select(x => x.Field<string>("Texto")).FirstOrDefault();
+             GrdAlrtNewRva.Columns[7].HeaderText = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "GrdCantEnt").Select(x => x.Field<string>("Texto")).FirstOrDefault();
+             GrdAlrtNewRva.Columns[8].HeaderText = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "GrdStok").Select(x => x.Field<string>("Texto")).FirstOrDefault();
+             GrdAlrtNewRva.Columns[9].HeaderText = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "GrdCantInsp").Select(x => x.Field<string>("Texto")).FirstOrDefault();
+             GrdAlrtNewRva.Columns[10].HeaderText = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "GrdSP").Select(x => x.Field<string>("Texto")).FirstOrDefault();
+             GrdAlrtNewRva.Columns[11].HeaderText = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "LblUsrMstr").Select(x => x.Field<string>("Texto")).FirstOrDefault();
+             GrdAlrtNewRva.Columns[12].HeaderText = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "GrdDate").Select(x => x.Field<string>("Texto")).FirstOrDefault();
+             BtnExpModlAlrNewRva.Text = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "BtnExportMstr").Select(x => x.Field<string>("Texto")).FirstOrDefault();
+             BtnCerrarAlerta.Text = Idioma.AsEnumerable().Where(x => x.Field<string>("Objeto") == "BtnCerrarMst").Select(x => x.Field<string>("Texto")).FirstOrDefault();
+             IbnNewRvaRevd.Visible = true;*/
         }
         protected void BtnExpModlAlrNewRva_Click(object sender, EventArgs e)
         {

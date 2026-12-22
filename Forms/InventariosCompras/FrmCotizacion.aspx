@@ -8,16 +8,6 @@
             font-size: 12px;
         }
 
-        .CentrarBusq {
-            position: absolute;
-            left: 50%;
-            width: 60%;
-            margin-left: -30%;
-            height: 85%;
-            padding: 5px;
-            top: 200px
-        }
-
         .TextR {
             text-align: right;
         }
@@ -91,11 +81,11 @@
                     <h4 class="modal-title">
                         <asp:Label ID="LblTitModalBusqPN" runat="server" Text="pedidos" /></h4>
                 </div>
-                <div class="modal-body">                   
-                     <div id="Opciones" class="container-fluid px-3 mt-3">
+                <div class="modal-body">
+                    <div id="Opciones" class="container-fluid px-3 mt-3">
                         <div id="RdbOpcBusq" class="row justify-content-center DisnFila mt-2" style="--tam-btn: 10px; --alt-btn: 24px; --pad-btn: 2px;">
                             <div class="col-6 col-md-3 col-lg-6">
-                               <asp:RadioButton ID="RdbMOdalBusqSP" runat="server" CssClass="LblEtiquet" Text="&nbsp pedido" GroupName="BusqSP" />&nbsp&nbsp&nbsp                               
+                                <asp:RadioButton ID="RdbMOdalBusqSP" runat="server" CssClass="LblEtiquet" Text="&nbsp pedido" GroupName="BusqSP" />&nbsp&nbsp&nbsp                               
                                 <asp:RadioButton ID="RdbMOdalBusqPPT" runat="server" CssClass="LblEtiquet" Text="&nbsp propuesta" GroupName="BusqSP" />&nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
                                 <asp:RadioButton ID="RdbMOdalBusqPet" runat="server" CssClass="LblEtiquet" Text="&nbsp peticion" GroupName="BusqSP" />
                             </div>
@@ -105,7 +95,7 @@
                                 <asp:Label ID="LblModalBusq" runat="server" Text="Busqueda: " CssClass="LblTextoBusq" />
                                 <asp:TextBox ID="TxtModalBusq" runat="server" Width="550px" Height="28px" CssClass="form-control heightCampo" placeholder="Ingrese el dato a consultar" />
                                 <asp:ImageButton ID="IbtModalBusq" runat="server" ToolTip="Consultar" CssClass="BtnImagenBusqueda" ImageUrl="~/images/FindV2.png" OnClick="IbtModalBusq_Click" />
-                            </div>                         
+                            </div>
                         </div>
                     </div>
                     <div class="CentrarGrid pre-scrollable">
@@ -168,13 +158,10 @@
             </div>
         </div>
     </div>
-
     <asp:UpdatePanel ID="UplDatos" runat="server" UpdateMode="Conditional">
         <ContentTemplate>
             <asp:MultiView ID="MultVw" runat="server">
                 <asp:View ID="Vw0Datos" runat="server">
-                    <br />
-                    <br />
                     <div class="CentrarContenedor">
                         <div class="row">
                             <div class="col-sm-2">
@@ -434,92 +421,88 @@
                     </div>
                 </asp:View>
                 <asp:View ID="Vw1Busq" runat="server">
-                    <br />
-                    <br />
                     <h6 class="TextoSuperior">
                         <asp:Label ID="LblTitOpcBusq" runat="server" Text="opciones de búsq." />
                     </h6>
                     <asp:ImageButton ID="IbtCerrarBusq" runat="server" ToolTip="Cerrar" CssClass="BtnCerrar" ImageAlign="Right" ImageUrl="~/images/CerrarV1.png" OnClick="IbtCerrarBusq_Click" />
-                    <table class="TablaBusqueda">
-                        <tr>
-                            <td colspan="3">
-                                <asp:RadioButton ID="RdbBusqNumCot" runat="server" CssClass="LblEtiquet" Text="&nbsp cotizacion" GroupName="Busq" />&nbsp&nbsp&nbsp
-                                    <asp:RadioButton ID="RdbBusqProvee" runat="server" CssClass="LblEtiquet" Text="&nbsp proveedor" GroupName="Busq" />&nbsp&nbsp&nbsp
-                                    <asp:RadioButton ID="RdbBusqPN" runat="server" CssClass="LblEtiquet" Text="&nbsp P/N:" GroupName="Busq" />&nbsp&nbsp&nbsp
-                                    <asp:RadioButton ID="RdbBusqSN" runat="server" CssClass="LblEtiquet" Text="&nbsp S/N:" GroupName="Busq" />
-                        </tr>
-                        <tr>
-                            <td>
-                                <asp:Label ID="LblBusqueda" runat="server" Text="Busqueda: " CssClass="LblTextoBusq" /></td>
-                            <td>
-                                <asp:TextBox ID="TxtBusqueda" runat="server" Width="550px" Height="28px" CssClass="form-control" placeholder="Ingrese el dato a consultar" /></td>
-                            <td>
-                                <asp:ImageButton ID="IbtBusqueda" runat="server" ToolTip="Consultar" CssClass="BtnImagenBusqueda" ImageUrl="~/images/FindV2.png" OnClick="IbtBusqueda_Click" /></td>
-                        </tr>
-                    </table>
-                    <div class="CentrarBusq DivMarco">
-                        <div class="CentrarGrid pre-scrollable">
-                            <asp:GridView ID="GrdBusq" runat="server" EmptyDataText="No existen registros ..!" AutoGenerateColumns="false" DataKeyNames="IdCotizacion"
-                                CssClass="GridControl DiseñoGrid table table-sm" GridLines="Both" OnRowCommand="GrdBusq_RowCommand" OnRowDataBound="GrdBusq_RowDataBound">
-                                <Columns>
-                                    <asp:TemplateField HeaderText="Select">
-                                        <ItemTemplate>
-                                            <asp:UpdatePanel ID="UplAbrir" runat="server" UpdateMode="Conditional">
-                                                <ContentTemplate>
-                                                    <asp:ImageButton ID="IbtIr" Width="30px" Height="30px" ImageUrl="~/images/IrV2.png" runat="server" CommandName="Ir" ToolTip="Ir" />
-                                                </ContentTemplate>
-                                                <Triggers>
-                                                    <asp:PostBackTrigger ControlID="IbtIr" />
-                                                </Triggers>
-                                            </asp:UpdatePanel>
-                                        </ItemTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="pedido">
-                                        <ItemTemplate>
-                                            <asp:Label ID="LblCodCot" Text='<%# Eval("CodCotizacion") %>' runat="server" />
-                                        </ItemTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="Tipo">
-                                        <ItemTemplate>
-                                            <asp:Label Text='<%# Eval("TipoCotiza") %>' runat="server" />
-                                        </ItemTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="fecha">
-                                        <ItemTemplate>
-                                            <asp:Label Text='<%# Eval("Fecha") %>' runat="server" />
-                                        </ItemTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="proveedor">
-                                        <ItemTemplate>
-                                            <asp:Label Text='<%# Eval("RazonSocial") %>' runat="server" />
-                                        </ItemTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="P/N">
-                                        <ItemTemplate>
-                                            <asp:Label ID="LblPnP" Text='<%# Eval("PN") %>' runat="server" />
-                                        </ItemTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="S/N">
-                                        <ItemTemplate>
-                                            <asp:Label Text='<%# Eval("SN") %>' runat="server" />
-                                        </ItemTemplate>
-                                    </asp:TemplateField>
-                                    <asp:TemplateField HeaderText="Descripcion">
-                                        <ItemTemplate>
-                                            <asp:Label Text='<%# Eval("Descripcion") %>' runat="server" />
-                                        </ItemTemplate>
-                                    </asp:TemplateField>
-                                </Columns>
-                                <HeaderStyle CssClass="GridCabecera" />
-                                <RowStyle CssClass="GridRowStyle" />
-                                <AlternatingRowStyle CssClass="GridFilasIntercaladas" />
-                            </asp:GridView>
+                    <div id="OpcBus" class="container-fluid px-3 mt-3">
+                        <div id="OpcCot-SN" class="row justify-content-center DisnFila mt-2" style="--tam-btn: 10px; --alt-btn: 24px; --pad-btn: 2px;">
+                            <div class="col-6 col-md-3 col-lg-4 d-flex align-items-center gap-2">
+                                <asp:RadioButton ID="RdbBusqNumCot" runat="server" CssClass="LblEtiquet" Text="&nbsp cotizacion" GroupName="Busq" />
+                                <asp:RadioButton ID="RdbBusqProvee" runat="server" CssClass="LblEtiquet" Text="&nbsp proveedor" GroupName="Busq" />
+                                <asp:RadioButton ID="RdbBusqPN" runat="server" CssClass="LblEtiquet" Text="&nbsp P/N:" GroupName="Busq" />
+                                <asp:RadioButton ID="RdbBusqSN" runat="server" CssClass="LblEtiquet" Text="&nbsp S/N:" GroupName="Busq" />
+                            </div>
                         </div>
+                        <div id="BusqC" class="row justify-content-center DisnFila mt-2" style="--tam-btn: 10px; --alt-btn: 24px; --pad-btn: 2px;">
+                            <div class="col-6 col-md-3 col-lg-6">
+                                <asp:Label ID="LblBusqueda" runat="server" Text="Busqueda: " CssClass="LblTextoBusq" />
+                                <asp:TextBox ID="TxtBusqueda" runat="server" Width="550px" Height="28px" CssClass="form-control" placeholder="Ingrese el dato a consultar" />
+                            </div>
+                            <div class="col-6 col-md-3 col-lg-1">
+                                <asp:ImageButton ID="IbtBusqueda" runat="server" ToolTip="Consultar" CssClass="BtnImagenBusqueda" ImageUrl="~/images/FindV2.png" OnClick="IbtBusqueda_Click" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="CentrarGridV2" style="--grid-top: <%= TopGrid %>; --grid-width: <%= AnchoGrid %>; --grid-height: <%= AltoGrid %>;">
+                        <asp:GridView ID="GrdBusq" runat="server" EmptyDataText="No existen registros ..!" AutoGenerateColumns="false" DataKeyNames="IdCotizacion"
+                            CssClass="GridControl DiseñoGrid table table-sm" GridLines="Both" OnRowCommand="GrdBusq_RowCommand" OnRowDataBound="GrdBusq_RowDataBound">
+                            <Columns>
+                                <asp:TemplateField HeaderText="Select">
+                                    <ItemTemplate>
+                                        <asp:UpdatePanel ID="UplAbrir" runat="server" UpdateMode="Conditional">
+                                            <ContentTemplate>
+                                                <asp:ImageButton ID="IbtIr" Width="30px" Height="30px" ImageUrl="~/images/IrV2.png" runat="server" CommandName="Ir" ToolTip="Ir" />
+                                            </ContentTemplate>
+                                            <Triggers>
+                                                <asp:PostBackTrigger ControlID="IbtIr" />
+                                            </Triggers>
+                                        </asp:UpdatePanel>
+                                    </ItemTemplate>
+                                </asp:TemplateField>
+                                <asp:TemplateField HeaderText="pedido">
+                                    <ItemTemplate>
+                                        <asp:Label ID="LblCodCot" Text='<%# Eval("CodCotizacion") %>' runat="server" />
+                                    </ItemTemplate>
+                                </asp:TemplateField>
+                                <asp:TemplateField HeaderText="Tipo">
+                                    <ItemTemplate>
+                                        <asp:Label Text='<%# Eval("TipoCotiza") %>' runat="server" />
+                                    </ItemTemplate>
+                                </asp:TemplateField>
+                                <asp:TemplateField HeaderText="fecha">
+                                    <ItemTemplate>
+                                        <asp:Label Text='<%# Eval("Fecha") %>' runat="server" />
+                                    </ItemTemplate>
+                                </asp:TemplateField>
+                                <asp:TemplateField HeaderText="proveedor">
+                                    <ItemTemplate>
+                                        <asp:Label Text='<%# Eval("RazonSocial") %>' runat="server" />
+                                    </ItemTemplate>
+                                </asp:TemplateField>
+                                <asp:TemplateField HeaderText="P/N">
+                                    <ItemTemplate>
+                                        <asp:Label ID="LblPnP" Text='<%# Eval("PN") %>' runat="server" />
+                                    </ItemTemplate>
+                                </asp:TemplateField>
+                                <asp:TemplateField HeaderText="S/N">
+                                    <ItemTemplate>
+                                        <asp:Label Text='<%# Eval("SN") %>' runat="server" />
+                                    </ItemTemplate>
+                                </asp:TemplateField>
+                                <asp:TemplateField HeaderText="Descripcion">
+                                    <ItemTemplate>
+                                        <asp:Label Text='<%# Eval("Descripcion") %>' runat="server" />
+                                    </ItemTemplate>
+                                </asp:TemplateField>
+                            </Columns>
+                            <HeaderStyle CssClass="GridCabecera" />
+                            <RowStyle CssClass="GridRowStyle" />
+                            <AlternatingRowStyle CssClass="GridFilasIntercaladas" />
+                        </asp:GridView>
                     </div>
                 </asp:View>
                 <asp:View ID="Vw2Exportar" runat="server">
-                    <br />
-                    <br />
                     <h6 class="TextoSuperior">
                         <asp:Label ID="LblTitExport" runat="server" Text="opciones de búsq." />
                     </h6>

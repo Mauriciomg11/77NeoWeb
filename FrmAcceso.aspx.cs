@@ -100,7 +100,7 @@ namespace _77NeoWeb
                 Cnx.SelecBD();
                 using (SqlConnection sqlCon = new SqlConnection(Cnx.GetConex()))
                 {
-                    // valida usuario y Pass
+                    // valida sesion abierta
                     LtxtSql = " EXEC SP_ConfiguracionV2_ 2,@H77,@H775,'','','',@PI,0,0,@ICC,'01-01-1','02-01-1','03-01-1'";
                     string b2 = Session["77IDM"].ToString();
                     SqlCommand Comando = new SqlCommand(LtxtSql, sqlCon);

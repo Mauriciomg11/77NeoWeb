@@ -224,7 +224,7 @@ namespace _77NeoWeb.Forms.Almacen
         { TipoCompra("N"); }
         protected void RdbInter_CheckedChanged(object sender, EventArgs e)
         { TipoCompra("I"); }
-        protected void BindDetCompra(string Accion)
+        protected void BindDetCompra(string Accion, string EnviarMensj)
         {
             try
             {
@@ -245,44 +245,47 @@ namespace _77NeoWeb.Forms.Almacen
                         DataTable DTEC = new DataTable();
                         DataRow[] DREC; DataRow[] Result;
                         string S_AplicaComex = "S";
-                        if (ViewState["TipoCompra"].ToString().Equals("I"))/*Si es internacional valida que este liquidada la orden de embarque*/
+                        if (EnviarMensj.Trim().Equals("S"))
                         {
-                            DREC = DSTDdl.Tables["EjecCodigo"].Select("Caso = 5 AND EjecutarCodigo = 'S'"); /*Si aplica validacion de la liquidacion*/
-                            if (Cnx.ValidaDataRowVacio(DREC))
+                            if (ViewState["TipoCompra"].ToString().Equals("I"))/*Si es internacional valida que este liquidada la orden de embarque*/
                             {
-                                DR = DSTDdl.Tables[S_ComNAL_INTA].Select("EstadoLiquidacion <> 1"); /*Esta liquidada*/
-                                if (Cnx.ValidaDataRowVacio(DR))
+                                DREC = DSTDdl.Tables["EjecCodigo"].Select("Caso = 5 AND EjecutarCodigo = 'S'"); /*Si aplica validacion de la liquidacion*/
+                                if (Cnx.ValidaDataRowVacio(DREC))
                                 {
-                                    DT = DR.CopyToDataTable();
-                                    Result = Idioma.Select("Objeto= 'Msj05EntC'"); /*La orden de embarque no se encuentra liquidada.	*/
-                                    foreach (DataRow row in Result)
-                                    { ScriptManager.RegisterClientScriptBlock(this.Page, this.Page.GetType(), "alert", "alert('" + row["Texto"].ToString() + " | " + DdlNumCompra.Text.Trim() + "');", true); }
-                                    GrdDtlleComp.DataSource = null; GrdDtlleComp.DataBind();
-                                    return;
+                                    DR = DSTDdl.Tables[S_ComNAL_INTA].Select("EstadoLiquidacion <> 1"); /*Esta liquidada*/
+                                    if (Cnx.ValidaDataRowVacio(DR))
+                                    {
+                                        DT = DR.CopyToDataTable();
+                                        Result = Idioma.Select("Objeto= 'Msj05EntC'"); /*La orden de embarque no se encuentra liquidada.	*/
+                                        foreach (DataRow row in Result)
+                                        { ScriptManager.RegisterClientScriptBlock(this.Page, this.Page.GetType(), "alert", "alert('" + row["Texto"].ToString() + " | " + DdlNumCompra.Text.Trim() + "');", true); }
+                                        GrdDtlleComp.DataSource = null; GrdDtlleComp.DataBind();
+                                        return;
+                                    }
                                 }
+                                DREC = DSTDdl.Tables["EjecCodComex"].Select("Caso = 1 AND EjecutarCodigo = 'N'"); /*Aplica COMEX*/
+                                if (Cnx.ValidaDataRowVacio(DREC)) { S_AplicaComex = "N"; }
                             }
-                            DREC = DSTDdl.Tables["EjecCodComex"].Select("Caso = 1 AND EjecutarCodigo = 'N'"); /*Aplica COMEX*/
-                            if (Cnx.ValidaDataRowVacio(DREC)) { S_AplicaComex = "N"; }
-                        }
-                        DR = DSTDdl.Tables[S_ComNAL_INTA].Select("Codigo ='" + DdlNumCompra.Text.Trim() + "' AND Aprobado = 0");
-                        if (Cnx.ValidaDataRowVacio(DR))/* Si la Compra esta aprobada*/
-                        {
-                            DT = DR.CopyToDataTable();
-                            Result = Idioma.Select("Objeto= 'Msj01EntC'"); /*La orden de compra no se encuentra aprobada*/
-                            foreach (DataRow row in Result)
-                            { ScriptManager.RegisterClientScriptBlock(this.Page, this.Page.GetType(), "alert", "alert('" + row["Texto"].ToString() + " | " + DT.Rows[0]["CodOrdenCompra"].ToString().Trim() + "');", true); }
-                            GrdDtlleComp.DataSource = null; GrdDtlleComp.DataBind();
-                            return;
-                        }
-                        DR = DSTDdl.Tables[S_ComNAL_INTA].Select("Codigo ='" + DdlNumCompra.Text.Trim() + "' AND Asentado = 1");
-                        if (Cnx.ValidaDataRowVacio(DR))/* Si la Compra esta asentada*/
-                        {
-                            DT = DR.CopyToDataTable();
-                            Result = Idioma.Select("Objeto= 'Msj02EntC'"); /*La orden de compra se encuentra asentada.*/
-                            foreach (DataRow row in Result)
-                            { ScriptManager.RegisterClientScriptBlock(this.Page, this.Page.GetType(), "alert", "alert('" + row["Texto"].ToString() + " | " + DT.Rows[0]["CodOrdenCompra"].ToString().Trim() + "');", true); }
-                            GrdDtlleComp.DataSource = null; GrdDtlleComp.DataBind();
-                            return;
+                            DR = DSTDdl.Tables[S_ComNAL_INTA].Select("Codigo ='" + DdlNumCompra.Text.Trim() + "' AND Aprobado = 0");
+                            if (Cnx.ValidaDataRowVacio(DR))/* Si la Compra esta aprobada*/
+                            {
+                                DT = DR.CopyToDataTable();
+                                Result = Idioma.Select("Objeto= 'Msj01EntC'"); /*La orden de compra no se encuentra aprobada*/
+                                foreach (DataRow row in Result)
+                                { ScriptManager.RegisterClientScriptBlock(this.Page, this.Page.GetType(), "alert", "alert('" + row["Texto"].ToString() + " | " + DT.Rows[0]["CodOrdenCompra"].ToString().Trim() + "');", true); }
+                                GrdDtlleComp.DataSource = null; GrdDtlleComp.DataBind();
+                                return;
+                            }
+                            DR = DSTDdl.Tables[S_ComNAL_INTA].Select("Codigo ='" + DdlNumCompra.Text.Trim() + "' AND Asentado = 1");
+                            if (Cnx.ValidaDataRowVacio(DR))/* Si la Compra esta asentada*/
+                            {
+                                DT = DR.CopyToDataTable();
+                                Result = Idioma.Select("Objeto= 'Msj02EntC'"); /*La orden de compra se encuentra asentada.*/
+                                foreach (DataRow row in Result)
+                                { ScriptManager.RegisterClientScriptBlock(this.Page, this.Page.GetType(), "alert", "alert('" + row["Texto"].ToString() + " | " + DT.Rows[0]["CodOrdenCompra"].ToString().Trim() + "');", true); }
+                                GrdDtlleComp.DataSource = null; GrdDtlleComp.DataBind();
+                                return;
+                            }
                         }
                         if (Accion.Equals("UPD"))
                         {
@@ -333,7 +336,7 @@ namespace _77NeoWeb.Forms.Almacen
         protected void DdlNumCompra_TextChanged(object sender, EventArgs e)
         {
             Page.Title = ViewState["PageTit"].ToString().Trim();
-            if (!DdlNumCompra.SelectedItem.Value.Equals("")) { BindDetCompra("UPD"); }
+            if (!DdlNumCompra.SelectedItem.Value.Equals("")) { BindDetCompra("UPD","S"); }
         }
         protected void BindCondicManipulac(string CodRef)
         {
@@ -526,7 +529,7 @@ namespace _77NeoWeb.Forms.Almacen
                     }
                 }
                 DSDetalle.Tables["EstadoCompra"].AcceptChanges();
-                BindDetCompra("");
+                BindDetCompra("","S");
                 MultVw.ActiveViewIndex = 0;
             }
             catch (Exception Ex)
@@ -832,7 +835,7 @@ namespace _77NeoWeb.Forms.Almacen
                     DdlNumCompra.Text = "";
                     TraerDatos("UPD");
                     //BindRva();
-                    BindDetCompra("UPD");
+                    BindDetCompra("UPD","N");
                     MultVw.ActiveViewIndex = 0;
                     GrdDtlleComp.DataSource = null;
                     GrdDtlleComp.DataBind();
